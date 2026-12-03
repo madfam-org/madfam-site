@@ -228,8 +228,8 @@ importers:
         specifier: ^3.7.0
         version: 3.7.0
       zod:
-        specifier: 3.24.1
-        version: 3.24.1
+        specifier: 4.6.6
+        version: 4.6.6
     devDependencies:
       '@playwright/test':
         specifier: ^1.63.0
@@ -346,8 +346,8 @@ importers:
         specifier: workspace:*
         version: link:../i18n
       zod:
-        specifier: 3.24.1
-        version: 3.24.1
+        specifier: 4.6.6
+        version: 4.6.6
     devDependencies:
       '@types/node':
         specifier: ^26.6.1
@@ -7431,11 +7431,11 @@ packages:
     peerDependencies:
       zod: ^3.25.28 || ^4
 
-  zod@3.24.1:
-    resolution: {integrity: sha512-muH7gBL9sI1nciMZV67X5fTKKBLtwpZ5VBp1vsOQzj1MhrBZ4wlVCm3gedKZWLp0Oyel8sIGfeiz54Su+OVT+A==}
-
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+
+  zod@4.6.6:
+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
 
 snapshots:
 
@@ -14881,6 +14881,6 @@ snapshots:
     dependencies:
       zod: 3.25.76
 
-  zod@3.24.1: {}
-
   zod@3.25.76: {}
+
+  zod@4.6.6: {}
