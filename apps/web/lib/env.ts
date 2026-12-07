@@ -32,7 +32,6 @@ const serverEnvSchema = z.object({
 
   // External APIs (optional)
   OPENAI_API_KEY: z.string().startsWith('sk-').optional(),
-  CLEARBIT_API_KEY: z.string().optional(),
 
   // Analytics (optional)
   PLAUSIBLE_API_KEY: z.string().optional(),
