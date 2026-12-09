@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "product": "madfam-site",
+  "service": "madfam-site",
+  "owner": "madfam-site",
+  "coverage": "partial",
+  "source_revision": "58f165fd8d3b6f0a2b9f50272191389b68675f94",
+  "observed_at": "2026-12-09T13:18:21+00:00",
+  "capabilities": [
+    {
+      "id": "product-directory",
+      "label": "Explorar los productos de MADFAM",
+      "job": "Localizar un producto en el directorio corporativo.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/58f165fd8d3b6f0a2b9f50272191389b68675f94/apps/web/app/[locale]/products/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/es/products",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/58f165fd8d3b6f0a2b9f50272191389b68675f94/apps/web/app/[locale]/products/page.tsx"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
