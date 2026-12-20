@@ -73,6 +73,7 @@ export default async function ProductsPage({ params }: Props) {
       description: platformsT(`${key}.valueProp`),
       audience: platformsT(`${key}.tagline`),
       badge: trackBadge(p.track),
+      lifecycle: p.lifecycle,
       // Empty string — tiers belong on the actual product domain, not the
       // catalog. This avoids stating "Free + Pro" universally when platforms
       // have heterogeneous pricing models.
@@ -116,7 +117,7 @@ export default async function ProductsPage({ params }: Props) {
             </div>
             <Link
               href={getLocalizedUrl('ecosystem', validLocale)}
-              className="text-sm font-semibold text-leaf hover:text-leaf/80 transition-colors flex items-center gap-1"
+              className="text-sm font-semibold text-forest dark:text-leaf hover:underline underline-offset-4 transition-colors flex items-center gap-1"
             >
               {platformsT('shared.cta.membershipLink')}
               <svg
@@ -199,7 +200,7 @@ export default async function ProductsPage({ params }: Props) {
           {comingSoonProducts.length > 0 && (
             <div className="mt-16">
               <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-8 text-center">
-                {commonT('comingSoon')}
+                {platformsT('shared.lifecycle.incubating')}
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto opacity-75">
                 {comingSoonProducts.map(product => (
@@ -222,7 +223,7 @@ export default async function ProductsPage({ params }: Props) {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href={getLocalizedUrl('ecosystem', validLocale)}>
-                <button className="px-8 py-3 bg-gradient-to-r from-leaf to-lavender text-white rounded-lg hover:from-leaf/90 hover:to-lavender/90 transition-colors font-medium">
+                <button className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium">
                   {productsT('ctaButton')}
                 </button>
               </Link>

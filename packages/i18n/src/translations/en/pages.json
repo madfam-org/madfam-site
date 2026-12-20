@@ -2,30 +2,12 @@
   "about": {
     "title": "We are MADFAM",
     "subtitle": "Innovaciones MADFAM is a Mexican studio that builds and operates an ecosystem of open, interconnected platforms — on its own infrastructure — for creators, makers and businesses in Latin America.",
-    "mission": {
-      "title": "Our Mission",
-      "description": "To democratize access to cutting-edge technology, enabling companies of all sizes to compete in the digital era with creative and accessible solutions."
-    },
-    "vision": {
-      "title": "Our Vision",
-      "description": "To be the catalyst for digital transformation in Latin America, creating a future where AI and human creativity work in perfect harmony."
-    },
-    "values": {
-      "title": "Our Values",
-      "subtitle": "The principles that guide every decision, project, and relationship at MADFAM",
-      "innovation": "Constant innovation",
-      "integrity": "Absolute integrity",
-      "collaboration": "Genuine collaboration",
-      "excellence": "Excellence in everything",
-      "impact": "Positive impact"
-    },
     "team": {
       "title": "The team",
       "subtitle": "A small, multidisciplinary team spanning software, manufacturing and design."
     },
     "cta": {
       "title": "Ready to be part of the family?",
-      "subtitle": "Join us in our mission to transform the future of business",
       "scheduleCall": "Work together",
       "viewOpportunities": "View opportunities",
       "seeWork": "See the platforms",
@@ -188,6 +170,10 @@
     "cookies": {
       "title": "Cookie policy — MADFAM",
       "description": "Which cookies madfam.io uses and how to manage them."
+    },
+    "accessibility": {
+      "title": "Accessibility — MADFAM",
+      "description": "What we aim for, how we check the accessibility of madfam.io, what is missing and how to report a problem."
     },
     "unsubscribe": {
       "title": "Unsubscribe — MADFAM",

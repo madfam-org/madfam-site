@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
-import { Badge } from '@/components/corporate/Badge';
 import { PLATFORMS, hasFreeTier, isComingSoon } from '@/lib/data/platforms';
+import { LifecycleBadge } from './LifecycleBadge';
 
 interface PlatformGridProps {
   /** Optional heading override — defaults to the `ecosystem.platformGrid.title` translation */
@@ -48,18 +48,11 @@ export function PlatformGrid({ title }: PlatformGridProps = {}) {
                 {platform.icon}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
                   <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
                     {platform.name}
                   </h3>
-                  {comingSoon && (
-                    <Badge
-                      variant="program"
-                      className="text-[10px] bg-gray-100 dark:bg-gray-800 text-gray-500 border-gray-300"
-                    >
-                      {t('comingSoon')}
-                    </Badge>
-                  )}
+                  <LifecycleBadge lifecycle={platform.lifecycle} className="text-[10px]" />
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{platform.category}</p>
                 <div className="flex items-center gap-2">
@@ -73,7 +66,7 @@ export function PlatformGrid({ title }: PlatformGridProps = {}) {
                     </span>
                   )}
                   {comingSoon && (
-                    <span className="text-[10px] text-gray-400 italic">
+                    <span className="text-[10px] text-gray-600 dark:text-gray-400 italic">
                       {t('includedOnLaunch')}
                     </span>
                   )}
@@ -112,9 +105,9 @@ export function PlatformGrid({ title }: PlatformGridProps = {}) {
                 {tMaker('title')}
               </h3>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{tMaker('badge')}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">{tMaker('badge')}</p>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-leaf border border-leaf/20">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-forest dark:text-leaf border border-leaf/20">
                 {tMaker('discount')}
               </span>
             </div>

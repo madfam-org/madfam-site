@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
 import { primaryCtaLabelKey, type Platform } from '@/lib/data/platforms';
-import { Newsletter } from '@/components/ui/Newsletter';
 import { cn } from '@/components/ui/utils';
 import { siteLink } from '@/lib/ecosystem-links';
 import { contactHref } from '@/lib/contact-link';
@@ -52,16 +51,22 @@ export function PlatformCTA({ platform, i18nKey, locale, comingSoon }: PlatformC
               {t(`${i18nKey}.valueProp`)}
             </p>
 
-            {/* Waitlist Newsletter */}
-            <div className="max-w-md mx-auto mb-10">
-              <Newsletter
-                title=""
-                description=""
-                placeholder="email@example.com"
-                buttonText={t('shared.joinWaitlist')}
-                variant="inline"
-                className="[&_h3]:hidden [&_p]:hidden [&_input]:bg-white/10 [&_input]:border-white/20 [&_input]:text-white [&_input]:placeholder-gray-400"
-              />
+            {/* Waitlist: the contact form, which stores the request */}
+            <div className="mb-10">
+              <Link
+                href={contactHref(locale as Locale, {
+                  intent: 'platform',
+                  product: platform.slug,
+                })}
+                className={cn(
+                  'inline-flex items-center justify-center rounded-lg font-medium',
+                  'bg-white text-obsidian hover:bg-gray-100 min-h-[48px] px-8 py-3 text-base',
+                  'transition-all duration-200',
+                  'focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-obsidian'
+                )}
+              >
+                {t('shared.joinWaitlist')}
+              </Link>
             </div>
 
             {/* Explore ecosystem link */}

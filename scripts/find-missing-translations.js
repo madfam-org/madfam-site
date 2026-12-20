@@ -37,6 +37,7 @@ function mergeRuntimeMessages(modules) {
     ...system,
     legal: modules.legal || {},
     cookies: modules.cookies || {},
+    accessibility: modules.accessibility || {},
     impact: modules.impact || {},
     ecosystem: modules.ecosystem || {},
     home: modules.home || {},
@@ -46,6 +47,7 @@ function mergeRuntimeMessages(modules) {
     platformsRegistry: modules['platforms.registry'] || {},
     valueLadder: modules.valueLadder || {},
     nauta: modules.nauta || {},
+    company: modules.company || {},
   };
 }
 

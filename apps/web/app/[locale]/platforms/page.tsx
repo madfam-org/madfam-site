@@ -4,13 +4,8 @@ import { getTranslations } from 'next-intl/server';
 import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
 import { Container } from '@/components/ui';
 import { Badge } from '@/components/corporate/Badge';
-import {
-  PLATFORMS,
-  LAYERS,
-  isComingSoon,
-  hasFreeTier,
-  lifecycleLabelKey,
-} from '@/lib/data/platforms';
+import { LifecycleBadge } from '@/components/ecosystem/LifecycleBadge';
+import { PLATFORMS, LAYERS, isComingSoon, hasFreeTier } from '@/lib/data/platforms';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo-urls';
 
 type Props = {
@@ -133,9 +128,10 @@ export default async function PlatformsPage({ params }: Props) {
                                   )
                                 : platformsT(`shared.access.${platform.track}`)}
                             </span>
-                            <Badge variant="program" className="text-[10px]">
-                              {platformsT(lifecycleLabelKey(platform))}
-                            </Badge>
+                            <LifecycleBadge
+                              lifecycle={platform.lifecycle}
+                              className="text-[10px]"
+                            />
                           </div>
                         </Link>
                       );
@@ -150,7 +146,7 @@ export default async function PlatformsPage({ params }: Props) {
           {comingSoonPlatforms.length > 0 && (
             <div className="mt-16 max-w-6xl mx-auto">
               <h2 className="text-xl font-bold text-neutral-900 dark:text-white mb-6 text-center">
-                {platformsT('shared.status.comingSoon')}
+                {platformsT('shared.lifecycle.incubating')}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 opacity-75">
                 {comingSoonPlatforms.map(platform => {
@@ -179,11 +175,10 @@ export default async function PlatformsPage({ params }: Props) {
                       <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4 flex-1">
                         {platformsT(`${key}.tagline`)}
                       </p>
-                      <Badge variant="program" className="text-[10px] w-fit">
-                        {platformsT(
-                          `shared.status.${platform.status === 'coming-soon' ? 'comingSoon' : 'inDevelopment'}`
-                        )}
-                      </Badge>
+                      <LifecycleBadge
+                        lifecycle={platform.lifecycle}
+                        className="text-[10px] w-fit"
+                      />
                     </div>
                   );
                 })}
@@ -202,7 +197,7 @@ export default async function PlatformsPage({ params }: Props) {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href={getLocalizedUrl('ecosystem', validLocale)}>
-                <button className="px-8 py-3 bg-gradient-to-r from-leaf to-lavender text-white rounded-lg hover:from-leaf/90 hover:to-lavender/90 transition-colors font-medium">
+                <button className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium">
                   {t('ctaButton')}
                 </button>
               </Link>

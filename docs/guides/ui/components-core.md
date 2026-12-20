@@ -98,7 +98,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 - **Creative**: `bg-gradient-to-r from-lavender to-sun` - Special CTAs
 - **Outline**: `border-2 border-obsidian` - Alternative style
 - **Danger**: `bg-red-600 text-white` - Destructive actions
-- **Success**: `bg-leaf text-white` - Success states
+- **Success**: `bg-leaf text-obsidian` - Success states
 
 #### Usage Examples
 

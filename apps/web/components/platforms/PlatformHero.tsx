@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { type Locale } from '@madfam-site/i18n';
 import { lifecycleLabelKey, primaryCtaLabelKey, type Platform } from '@/lib/data/platforms';
 import { Badge } from '@/components/corporate/Badge';
-import { Newsletter } from '@/components/ui/Newsletter';
 import { cn } from '@/components/ui/utils';
 import { siteLink } from '@/lib/ecosystem-links';
 import { contactHref } from '@/lib/contact-link';
@@ -60,21 +59,8 @@ function CTAButton({
   const secondaryStyles =
     'border border-white/30 text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-obsidian';
 
-  if (cta.type === 'waitlist') {
-    return (
-      <div className="w-full max-w-md">
-        <Newsletter
-          title=""
-          description=""
-          placeholder="email@example.com"
-          buttonText={t(cta.labelKey)}
-          variant="inline"
-          className="[&_h3]:hidden [&_p]:hidden"
-        />
-      </div>
-    );
-  }
-
+  // `waitlist` needs no case of its own: like `contact`, it opens the contact
+  // form with the product already set, and that form stores the request.
   const href =
     cta.type === 'external' && cta.url
       ? cta.url
@@ -179,9 +165,9 @@ export function PlatformHero({ platform, i18nKey, locale }: PlatformHeroProps) {
                 key={metricKey}
                 className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm px-6 py-5"
               >
-                <p className={cn('text-2xl sm:text-3xl font-bold', platform.accentColor.text)}>
-                  {value}
-                </p>
+                {/* White, not the accent: this hero is dark in both themes, and
+                    the accent's light-theme shade is too dark on it. */}
+                <p className="text-2xl sm:text-3xl font-bold text-white">{value}</p>
                 <p className="text-sm text-gray-400 mt-1 capitalize">{metricKey}</p>
               </div>
             ))}

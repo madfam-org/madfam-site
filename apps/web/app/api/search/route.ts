@@ -95,10 +95,10 @@ function getStaticContent(locale: Locale): Omit<SearchResult, 'score'>[] {
       title: l === 'en' ? 'About MADFAM' : l === 'pt' ? 'Sobre MADFAM' : 'Acerca de MADFAM',
       description:
         l === 'en'
-          ? 'Learn about our mission, vision and team'
+          ? 'What we do, what we believe and who we are'
           : l === 'pt'
-            ? 'Conheça nossa missão, visão e equipe'
-            : 'Conoce nuestra misión, visión y equipo',
+            ? 'O que fazemos, no que acreditamos e quem somos'
+            : 'Lo que hacemos, en qué creemos y quiénes somos',
       type: 'page',
       url: `/${l}/${l === 'es' ? 'nosotros' : l === 'pt' ? 'sobre' : 'about'}`,
     },

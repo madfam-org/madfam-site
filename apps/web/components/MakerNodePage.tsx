@@ -17,21 +17,21 @@ const SERVICES = [
     key: 'printing',
     accentColor: 'border-lavender/40 hover:border-lavender',
     iconBg: 'bg-lavender/10',
-    badgeColor: 'bg-lavender/10 text-purple-700 border-lavender/30',
+    badgeColor: 'bg-lavender/10 text-purple-700 dark:text-purple-300 border-lavender/30',
   },
   {
     icon: '⚙️',
     key: 'cnc',
     accentColor: 'border-sun/40 hover:border-sun',
     iconBg: 'bg-sun/10',
-    badgeColor: 'bg-sun/10 text-amber-700 border-sun/30',
+    badgeColor: 'bg-sun/10 text-amber-700 dark:text-amber-300 border-sun/30',
   },
   {
     icon: '✂️',
     key: 'laser',
     accentColor: 'border-leaf/40 hover:border-leaf',
     iconBg: 'bg-leaf/10',
-    badgeColor: 'bg-leaf/10 text-green-700 border-leaf/30',
+    badgeColor: 'bg-leaf/10 text-green-700 dark:text-green-300 border-leaf/30',
   },
 ] as const;
 
@@ -42,7 +42,7 @@ const WORKFLOW_STEPS = [
     platform: 'Yantra4D',
     platformColor: 'from-purple-500/20 to-purple-600/10',
     platformBorder: 'border-lavender/40',
-    platformText: 'text-purple-600 dark:text-purple-400',
+    platformText: 'text-purple-700 dark:text-purple-400',
     stepNumber: '01',
   },
   {
@@ -51,7 +51,7 @@ const WORKFLOW_STEPS = [
     platform: 'Cotiza',
     platformColor: 'from-amber-500/20 to-amber-600/10',
     platformBorder: 'border-sun/40',
-    platformText: 'text-amber-600 dark:text-amber-400',
+    platformText: 'text-amber-800 dark:text-amber-400',
     stepNumber: '02',
   },
   {
@@ -60,7 +60,7 @@ const WORKFLOW_STEPS = [
     platform: 'Maker Node',
     platformColor: 'from-leaf/20 to-emerald-600/10',
     platformBorder: 'border-leaf/40',
-    platformText: 'text-leaf',
+    platformText: 'text-forest dark:text-leaf',
     stepNumber: '03',
   },
   {
@@ -69,7 +69,7 @@ const WORKFLOW_STEPS = [
     platform: 'Pravara MES',
     platformColor: 'from-blue-500/20 to-blue-600/10',
     platformBorder: 'border-blue-400/40',
-    platformText: 'text-blue-600 dark:text-blue-400',
+    platformText: 'text-blue-700 dark:text-blue-400',
     stepNumber: '04',
   },
 ] as const;
@@ -81,7 +81,7 @@ const ECOSYSTEM_CONNECTIONS = [
     descriptionKey: 'yantra4d',
     color: 'from-purple-500/20 to-purple-600/10',
     border: 'border-lavender/40',
-    accent: 'text-purple-600 dark:text-purple-400',
+    accent: 'text-purple-700 dark:text-purple-400',
   },
   {
     name: 'Cotiza',
@@ -89,7 +89,7 @@ const ECOSYSTEM_CONNECTIONS = [
     descriptionKey: 'cotiza',
     color: 'from-amber-500/20 to-amber-600/10',
     border: 'border-sun/40',
-    accent: 'text-amber-600 dark:text-amber-400',
+    accent: 'text-amber-800 dark:text-amber-400',
   },
   {
     name: 'Pravara MES',
@@ -97,7 +97,7 @@ const ECOSYSTEM_CONNECTIONS = [
     descriptionKey: 'pravara',
     color: 'from-blue-500/20 to-blue-600/10',
     border: 'border-blue-400/40',
-    accent: 'text-blue-600 dark:text-blue-400',
+    accent: 'text-blue-700 dark:text-blue-400',
   },
   {
     name: 'Enclii',
@@ -105,7 +105,7 @@ const ECOSYSTEM_CONNECTIONS = [
     descriptionKey: 'enclii',
     color: 'from-leaf/20 to-emerald-600/10',
     border: 'border-leaf/40',
-    accent: 'text-leaf',
+    accent: 'text-forest dark:text-leaf',
   },
 ] as const;
 
@@ -185,7 +185,7 @@ export function MakerNodePage() {
               <a href={QUOTE_LINK.href} target="_blank" rel={QUOTE_LINK.rel}>
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold px-8 py-3 text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 min-w-[180px]"
+                  className="bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold px-8 py-3 text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 min-w-[180px]"
                   aria-label={t('cta.primary')}
                 >
                   {t('cta.primary')}
@@ -250,7 +250,7 @@ export function MakerNodePage() {
 
                 {/* Materials badge */}
                 <div>
-                  <p className="text-xs font-medium text-gray-500 dark:text-gray-500 uppercase tracking-wide mb-2">
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
                     Materials
                   </p>
                   <span
@@ -300,7 +300,7 @@ export function MakerNodePage() {
                     >
                       {/* Step number */}
                       <span
-                        className={`text-xs font-bold tracking-widest uppercase mb-3 ${platformText} opacity-60`}
+                        className={`text-xs font-bold tracking-widest uppercase mb-3 ${platformText}`}
                       >
                         {stepNumber}
                       </span>
@@ -413,7 +413,7 @@ export function MakerNodePage() {
               <div className="text-center sm:text-left flex-1">
                 <Badge
                   variant="program"
-                  className="bg-leaf text-white border-transparent text-xs mb-2 inline-flex"
+                  className="bg-leaf text-obsidian border-transparent text-xs mb-2 inline-flex"
                 >
                   Ecosystem Member Benefit
                 </Badge>
@@ -425,7 +425,7 @@ export function MakerNodePage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-leaf text-leaf hover:bg-leaf/10 whitespace-nowrap"
+                  className="border-leaf text-forest dark:text-leaf hover:bg-leaf/10 whitespace-nowrap"
                 >
                   Join Ecosystem
                   <svg
@@ -476,7 +476,7 @@ export function MakerNodePage() {
               <a href={QUOTE_LINK.href} target="_blank" rel={QUOTE_LINK.rel}>
                 <Button
                   size="xl"
-                  className="bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 min-w-[200px]"
+                  className="bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 min-w-[200px]"
                   aria-label={t('cta.primary')}
                 >
                   {t('cta.primary')}

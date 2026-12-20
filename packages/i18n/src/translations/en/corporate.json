@@ -1,7 +1,5 @@
 {
   "purpose": "We build intelligent manufacturing and digital systems that turn efficiency and circularity into measurable, regenerative impact.",
-  "mission": "To democratize AI and advanced manufacturing across LATAM—accelerating productivity, circular material flows, and trustworthy data practices—so every project delivers business value and measurable social and environmental gains.",
-  "vision": "An industrial ecosystem in Latin America that is net-positive—where AI amplifies human creativity, supply chains regenerate local economies, and materials cycle with near-zero waste.",
   "pillars": {
     "circularity": {
       "title": "Circular by Design",
@@ -115,7 +113,7 @@
     },
     "hero": {
       "title": "Our Solutions",
-      "subtitle": "Physical fabrication, collaborative innovation, and entertainment technology — powered by the MADFAM ecosystem",
+      "subtitle": "Physical fabrication and collaborative innovation — powered by the MADFAM ecosystem",
       "badge": "Solutions"
     },
     "meta": {

@@ -1,31 +1,13 @@
 {
   "about": {
-    "title": "Sobre a MADFAM",
+    "title": "Somos a MADFAM",
     "subtitle": "A Innovaciones MADFAM é um estúdio mexicano que constrói e opera um ecossistema de plataformas abertas e interconectadas — sobre infraestrutura própria — para criadores, makers e negócios da América Latina.",
-    "mission": {
-      "title": "Nossa missão",
-      "description": "Capacitar empresas a alcançar seu potencial máximo através de soluções inovadoras de IA que amplificam a criatividade e eficiência humana."
-    },
-    "vision": {
-      "title": "Nossa visão",
-      "description": "Ser o parceiro de transformação digital mais confiável da América Latina, criando um futuro onde tecnologia e humanidade trabalham em perfeita harmonia."
-    },
-    "values": {
-      "title": "Nossos valores",
-      "subtitle": "Os princípios que guiam cada decisão, projeto e relacionamento na MADFAM",
-      "innovation": "Inovação constante",
-      "integrity": "Integridade absoluta",
-      "collaboration": "Colaboração genuína",
-      "excellence": "Excelência em tudo",
-      "impact": "Impacto positivo"
-    },
     "team": {
       "title": "A equipe",
       "subtitle": "Uma equipe pequena e multidisciplinar entre software, manufatura e design."
     },
     "cta": {
       "title": "Pronto para transformar seu negócio?",
-      "subtitle": "Junte-se a nós na missão de transformar o futuro dos negócios",
       "scheduleCall": "Agendar uma conversa",
       "viewOpportunities": "Ver oportunidades",
       "seeWork": "Ver as plataformas",
@@ -188,6 +170,10 @@
     "cookies": {
       "title": "Política de cookies — MADFAM",
       "description": "Quais cookies madfam.io usa e como gerenciá-los."
+    },
+    "accessibility": {
+      "title": "Acessibilidade — MADFAM",
+      "description": "O que buscamos, como verificamos a acessibilidade de madfam.io, o que falta e como nos avisar de um problema."
     },
     "unsubscribe": {
       "title": "Cancelar inscrição — MADFAM",

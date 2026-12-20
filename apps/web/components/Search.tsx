@@ -120,10 +120,10 @@ export function Search() {
 
   const getTypeColor = (type: SearchResult['type']) => {
     const colors = {
-      service: 'text-sun bg-sun/10',
-      product: 'text-lavender bg-lavender/10',
-      page: 'text-leaf bg-leaf/10',
-      article: 'text-obsidian bg-obsidian/10',
+      service: 'text-amber-800 dark:text-sun bg-sun/10',
+      product: 'text-purple-700 dark:text-purple-300 bg-lavender/10',
+      page: 'text-forest dark:text-leaf bg-leaf/10',
+      article: 'text-obsidian dark:text-pearl bg-obsidian/10 dark:bg-white/10',
     };
     return colors[type];
   };
@@ -216,12 +216,12 @@ export function Search() {
                     <p className="text-gray-500 dark:text-gray-400">
                       {t('noResultsFor', { query })}
                     </p>
-                    <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
                       {t('tryDifferentTerms')}
                     </p>
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-gray-400 dark:text-gray-500">
+                  <div className="p-8 text-center text-gray-600 dark:text-gray-400">
                     <p>{t('startTyping')}</p>
                     <div className="flex items-center justify-center gap-4 mt-4 text-sm">
                       <span className="flex items-center gap-1">

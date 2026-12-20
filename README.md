@@ -133,7 +133,6 @@ Three conversion paths into the MADFAM ecosystem:
 
 - **Primavera Maker Node** - Physical fabrication hub (3D printing, CNC, laser cutting)
 - **MADFAM Co-Labs** - Collaborations & co-creations
-- **Showtech** - Technology showcase & events (Coming Soon)
 
 ### Programs
 
@@ -178,6 +177,7 @@ Every route is locale-prefixed (`/es`, `/en`, `/pt`); `apps/web/app/[locale]/` i
 **Legal and email**
 
 - `/privacy`, `/terms`, `/cookies` - Legal notices
+- `/accessibility` - Accessibility statement
 - `/unsubscribe` - Email opt-out
 
 **Removed routes** redirect. Permanent (308): `/case-studies`, `/docs`, `/api`, `/guides` → `/platforms`;

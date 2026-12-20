@@ -30,6 +30,7 @@ const ROUTES = [
   '/es/careers',
   '/es/solutions/maker-node',
   '/es/privacy',
+  '/es/accessibility',
 ];
 
 const VARIANTS = [

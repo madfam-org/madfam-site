@@ -21,7 +21,6 @@ export {
 export { Hero } from './Hero';
 export { ROICalculator, type ROIResults } from './ROICalculator';
 export { TestimonialGrid, type TestimonialData } from './TestimonialGrid';
-export { Newsletter } from './Newsletter';
 export { CTA } from './CTA';
 export { Features } from './Features';
 export { ProductCard } from './ProductCard';

@@ -8,6 +8,7 @@ import pages from './pages.json';
 import forms from './forms.json';
 import system from './system.json';
 import cookies from './cookies.json';
+import accessibility from './accessibility.json';
 import impact from './impact.json';
 import ecosystem from './ecosystem.json';
 import home from './home.json';
@@ -15,6 +16,7 @@ import platforms from './platforms.json';
 import platformsRegistry from './platforms.registry.json';
 import valueLadder from './valueLadder.json';
 import nauta from './nauta.json';
+import company from './company.json';
 
 export default {
   common,
@@ -27,6 +29,7 @@ export default {
   ...system,
   legal, // Legal namespace must come AFTER pages to prevent overwrite
   cookies, // Must come AFTER spreads to prevent pages.cookies overwrite
+  accessibility,
   impact,
   ecosystem,
   home,
@@ -34,4 +37,5 @@ export default {
   platformsRegistry,
   valueLadder,
   nauta,
+  company,
 };
