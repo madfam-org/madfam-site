@@ -9,7 +9,6 @@ export { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 export { BrandThemeProvider, useBrandTheme } from './BrandThemeProvider';
 export { LogoSystem, LoadingLogo, LogoWithTagline } from './Logo';
 export { StaticBrandPattern } from './BrandPattern';
-export { AnimatedLogo } from './AnimatedLogo';
 export { BrandParticles } from './BrandParticles';
 export { ThemeModeSelector } from './ThemeModeSelector';
 export { LeadForm, type LeadFormData } from './LeadForm';

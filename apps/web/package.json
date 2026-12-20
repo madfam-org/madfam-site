@@ -29,6 +29,7 @@
     "test:a11y": "playwright test --grep @accessibility",
     "test:security": "node ../../scripts/security-check.js",
     "team-cards": "tsx scripts/team-cards/cli.ts",
+    "garden": "tsx scripts/garden/build.mjs",
     "serve:standalone": "cp -R .next/static .next/standalone/apps/web/.next/ && cp -R public .next/standalone/apps/web/ && HOSTNAME=127.0.0.1 PORT=${PORT:-3000} node .next/standalone/apps/web/server.js"
   },
   "dependencies": {

@@ -12,9 +12,10 @@ import {
 } from '@/lib/seo-urls';
 import './globals.css';
 
-// No web fonts are loaded. Inter, Poppins and Space Mono were preloaded on
+// No web fonts are loaded here. Inter, Poppins and Space Mono were preloaded on
 // every page (8 files) while every element rendered in the system stack, because
-// nothing applied them. The brand typeface is chosen with the visual direction.
+// nothing applied them. The garden block's two fonts load only with the pages
+// that use them (components/home/garden-fonts.ts).
 
 export const metadata: Metadata = {
   // Resolves the file-based opengraph-image / twitter-image URLs.

@@ -271,38 +271,6 @@
       }
     }
   },
-  "whyMadfam": {
-    "title": "Por que MADFAM?",
-    "latamFirst": {
-      "title": "LATAM-first",
-      "description": "Construído de e para a América Latina, com alcance global."
-    },
-    "privacyFirst": {
-      "title": "Privacy-first",
-      "description": "Segurança e privacidade de dados como princípio fundamental."
-    },
-    "designExcellence": {
-      "title": "Excelência em Design",
-      "description": "Onde a IA encontra a criatividade humana."
-    },
-    "subtitle": "O que você ganha ao nos integrar — tanto em produtos self-service quanto em projetos white-glove.",
-    "sovereign": {
-      "title": "Infraestrutura soberana",
-      "description": "Nossos produtos rodam em Kubernetes bare-metal que nós mesmos operamos, sem lock-in de fornecedor. Dados hospedados em infraestrutura que operamos. {open} das {total} plataformas do catálogo publicam seu código; cada página indica sua licença."
-    },
-    "fullStack": {
-      "title": "Ecossistema full-stack",
-      "description": "Autenticação, cobrança, agentes, compliance, inteligência — construídos e operados juntos. As mesmas APIs que movem nossos produtos movem sua integração."
-    },
-    "mxGrounded": {
-      "title": "Sede no México, escala LATAM",
-      "description": "Sediados em Cuernavaca, fluentes em CFDI, RFC, SAT, IMSS. Lançamos em espanhol, inglês e português sem traduzir depois."
-    },
-    "humanCreativity": {
-      "title": "Onde a IA encontra a criatividade humana",
-      "description": "Agentes autônomos tocam a operação; estrategistas humanos tomam as decisões de direção. Concretamente: um vCTO acompanha você enquanto a Selva opera o back-office."
-    }
-  },
   "cta": {
     "title": "Pronto para transformar sua organização?",
     "subtitle": "Descubra a plataforma ou o programa que combina com seu projeto.",
@@ -348,21 +316,5 @@
   "research": {
     "title": "Pesquisa e Incubação",
     "description": "Além de nossos produtos principais, a MADFAM opera iniciativas de pesquisa em legal-tech, eletroquímica, logística comunitária e mais. Nem todo projeto se torna um produto—mas cada projeto nos ensina algo."
-  },
-  "engagementTracks": {
-    "title": "Duas formas de trabalhar conosco",
-    "subtitle": "Escolha o caminho que faz sentido — ou use os dois em paralelo.",
-    "selfServe": {
-      "label": "Self-service",
-      "title": "Experimente nossas plataformas hoje",
-      "description": "Cadastre-se diretamente em {products}. Cada página indica se a plataforma oferece plano gratuito ou teste. Sem agendar chamada.",
-      "cta": "Ver nossas plataformas"
-    },
-    "whiteGlove": {
-      "label": "White-glove",
-      "title": "Fale com um estrategista",
-      "description": "vCTO integrado, integração sob medida das plataformas MADFAM, programas de transformação. Agende uma sessão de trabalho com um sócio sênior.",
-      "cta": "Agendar chamada de descoberta"
-    }
   }
 }

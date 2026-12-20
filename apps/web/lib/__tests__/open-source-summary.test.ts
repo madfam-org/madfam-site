@@ -22,12 +22,8 @@ describe('openness line', () => {
   });
 
   it.each(['es', 'en', 'pt'])('%s copy uses the computed count and names no licence', locale => {
-    const corporate = JSON.parse(
-      readFileSync(join(translations, locale, 'corporate.json'), 'utf8')
-    );
-    const text = JSON.stringify(corporate);
-    expect(text).not.toContain('{agpl}');
-    expect(text).toMatch(/\{open\}/);
-    expect(text).not.toMatch(/publi\w+ (su|their|seu) c[oó]digo (bajo|under|sob) AGPL/i);
+    const text = readFileSync(join(translations, locale, 'home.json'), 'utf8');
+    expect(text).toMatch(/\{open\}[^"]*\{total\}/);
+    expect(text).not.toMatch(/\b(A?GPL|MIT|Apache)\b/);
   });
 });

@@ -1,32 +1,4 @@
 {
-  "home": {
-    "hero": {
-      "title": "Donde la IA encuentra la creatividad humana",
-      "titlePart1": "Donde la IA encuentra la ",
-      "titlePart2": "creatividad humana",
-      "subtitle": "MADFAM transforma empresas con soluciones impulsadas por IA. Desde diseño 3D hasta asociaciones estratégicas vCTO, entregamos innovación en cada nivel.",
-      "cta": "Comenzar",
-      "exploreServices": "Explorar servicios",
-      "viewProducts": "Ver productos"
-    },
-    "services": {
-      "title": "Programas de Transformación",
-      "subtitle": "Desde diseño y fabricación hasta alianzas estratégicas, tenemos el programa adecuado para tus necesidades.",
-      "viewAll": "Ver todos los programas"
-    },
-    "products": {
-      "title": "Nuestros productos",
-      "subtitle": "Plataformas y herramientas del ecosistema MADFAM"
-    },
-    "cta": {
-      "title": "¿Listo para transformar tu negocio?",
-      "subtitle": "Descubre cómo MADFAM puede llevar tu empresa al siguiente nivel con IA y creatividad.",
-      "scheduleFree": "Agendar consulta gratuita",
-      "getStarted": "Comenzar",
-      "learnMore": "Saber más",
-      "button": "Comenzar"
-    }
-  },
   "about": {
     "title": "Somos MADFAM",
     "subtitle": "Innovaciones MADFAM es un estudio mexicano que construye y opera un ecosistema de plataformas abiertas e interconectadas — sobre infraestructura propia — para creadores, makers y negocios de América Latina.",

@@ -46,14 +46,6 @@
       "standards": "Standards & Compliance",
       "applications": "Applications"
     },
-    "flow": {
-      "design": "Design",
-      "quote": "Quote",
-      "price": "Price",
-      "finance": "Finance",
-      "manufacture": "Manufacture",
-      "comply": "Comply"
-    },
     "cta": {
       "membership": "Ecosystem membership: waitlist open",
       "membershipLink": "Join the waitlist"

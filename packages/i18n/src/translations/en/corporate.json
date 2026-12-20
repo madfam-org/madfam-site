@@ -271,38 +271,6 @@
       }
     }
   },
-  "whyMadfam": {
-    "title": "Why MADFAM?",
-    "latamFirst": {
-      "title": "LATAM-first",
-      "description": "Built from and for Latin America, with global reach."
-    },
-    "privacyFirst": {
-      "title": "Privacy-first",
-      "description": "Data security and privacy as a foundational principle."
-    },
-    "designExcellence": {
-      "title": "Design Excellence",
-      "description": "Where AI meets human creativity."
-    },
-    "subtitle": "What you get when you bring us in — across self-serve products and white-glove engagements.",
-    "sovereign": {
-      "title": "Sovereign infrastructure",
-      "description": "Our products run on bare-metal Kubernetes that we operate ourselves, with no vendor lock-in. Data hosted on infrastructure we operate. {open} of the {total} catalog platforms publish their code; each page states its licence."
-    },
-    "fullStack": {
-      "title": "Full-stack ecosystem",
-      "description": "Auth, billing, agents, compliance, intelligence — built and operated together. The same APIs that power our products power your integration."
-    },
-    "mxGrounded": {
-      "title": "MX-grounded, LATAM-scale",
-      "description": "Headquartered in Cuernavaca, fluent in CFDI, RFC, SAT, IMSS. We ship in Spanish, English and Portuguese without translating later."
-    },
-    "humanCreativity": {
-      "title": "Where AI meets human creativity",
-      "description": "Autonomous agents drive ops; human strategists own the call on direction. Concretely: a vCTO partners with you while Selva runs the back-office."
-    }
-  },
   "cta": {
     "title": "Ready to transform your organization?",
     "subtitle": "Find the platform or program that fits your project.",
@@ -348,21 +316,5 @@
   "research": {
     "title": "Research & Incubation",
     "description": "Beyond our core products, MADFAM operates research initiatives in legal-tech, electrochemistry, community logistics, and more. Not every project becomes a product—but every project teaches us something."
-  },
-  "engagementTracks": {
-    "title": "Two ways to work with us",
-    "subtitle": "Pick the path that fits — or run both in parallel.",
-    "selfServe": {
-      "label": "Self-serve",
-      "title": "Try our platforms today",
-      "description": "Sign up directly on {products}. Each page says whether the platform offers a free tier or a trial. No call to book.",
-      "cta": "See our platforms"
-    },
-    "whiteGlove": {
-      "label": "White-glove",
-      "title": "Talk to a strategist",
-      "description": "Embedded vCTO, custom integration of MADFAM platforms, transformation programs. Book a working session with a senior partner.",
-      "cta": "Book a discovery call"
-    }
   }
 }

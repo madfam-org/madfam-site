@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { EcosystemHomePage } from '@/components/EcosystemHomePage';
+import { GardenHomePage } from '@/components/home/GardenHomePage';
 import { seoService } from '@/lib/seo';
 
 export async function generateMetadata({
@@ -14,5 +14,5 @@ export async function generateMetadata({
 }
 
 export default function Page() {
-  return <EcosystemHomePage />;
+  return <GardenHomePage />;
 }

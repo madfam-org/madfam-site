@@ -1,0 +1,131 @@
+{
+  "hero": {
+    "title": "Technology that gives back more than it takes.",
+    "body": "An ecosystem of platforms — built, operated and connected from Mexico — to create, make, comply and grow.",
+    "explore": "Explore the ecosystem",
+    "work": "Work with us"
+  },
+  "routes": {
+    "title": "What brings you here?",
+    "intro": "MADFAM is many things. Start with yours.",
+    "platform": {
+      "title": "Use a platform",
+      "body": "Tools ready to use today: fabrication pricing, tax compliance, finance, agents. Go straight in, with no call to book.",
+      "cta": "See the platforms",
+      "intent": "I want to use a platform"
+    },
+    "build": {
+      "title": "Build with us",
+      "body": "Does your company need more than a tool? Strategy, pilot and scale with a technical team that also runs its own products.",
+      "cta": "See the path",
+      "intent": "I want to build with MADFAM"
+    },
+    "ecosystem": {
+      "title": "Join the ecosystem",
+      "body": "Makers, students and community: fabricate at the Maker Node and build with us in the open.",
+      "cta": "Meet the community",
+      "intent": "I want to join the ecosystem"
+    },
+    "partner": {
+      "title": "Partnerships, investment and press",
+      "body": "Learn who we are, how we work and why we name things the way we name them.",
+      "cta": "Get to know MADFAM",
+      "intent": "Partnerships, investment or press"
+    }
+  },
+  "production": {
+    "title": "In production today",
+    "intro": "No filler logos and no promises: this is what already works.",
+    "note": "Statuses are checked against our platform registry. If it says “in production” here, it is in production."
+  },
+  "ecosystem": {
+    "title": "An ecosystem, not an app",
+    "intro": "{count} platforms that connect with each other, grouped by what they help you do.",
+    "groups": {
+      "create": {
+        "name": "Create",
+        "line": "Design, fabrication and product tools."
+      },
+      "sell": {
+        "name": "Sell and operate",
+        "line": "Pricing, finance and market intelligence."
+      },
+      "comply": {
+        "name": "Comply",
+        "line": "Tax, law and verification."
+      },
+      "infrastructure": {
+        "name": "Infrastructure",
+        "line": "The base that runs everything else."
+      }
+    },
+    "cta": "See the full catalog"
+  },
+  "journey": {
+    "title": "From design to compliance, without leaving the ecosystem",
+    "intro": "The platforms do more than coexist: they hand work to one another.",
+    "steps": {
+      "design": {
+        "name": "Design",
+        "line": "{design} turns mathematics into geometry you can fabricate."
+      },
+      "quote": {
+        "name": "Quote",
+        "line": "{quote} gives you a price instantly."
+      },
+      "compare": {
+        "name": "Compare",
+        "line": "{compare} tells you what this costs to fabricate on the market."
+      },
+      "charge": {
+        "name": "Charge",
+        "line": "{charge} keeps the books."
+      },
+      "make": {
+        "name": "Make",
+        "line": "{make} and the Maker Node make it physical."
+      },
+      "comply": {
+        "name": "Comply",
+        "line": "{comply} issues the CFDI; {law} backs it with the law."
+      }
+    }
+  },
+  "why": {
+    "title": "Why MADFAM",
+    "openness": "{open} of {total} platforms publish their code.",
+    "sovereign": {
+      "title": "Sovereign by design",
+      "body": "We run our own infrastructure and publish our code wherever we can: use ours, or run your own."
+    },
+    "mexican": {
+      "title": "Mexican by origin, native in compliance",
+      "body": "We build where CFDI, SAT and IMSS live. Our platforms speak Spanish, English and Portuguese from day one — and {law} speaks Nahuatl too."
+    },
+    "connected": {
+      "title": "An ecosystem, not an app",
+      "body": "Design, quoting, pricing, billing, fabrication and compliance connect in one chain. No tool works alone."
+    },
+    "regenerative": {
+      "title": "Regenerative ethics",
+      "body": "Technology aligned with human and ecological flourishing: open commons, accessibility as a product ({voice}) and the goal of giving back more than we take."
+    }
+  },
+  "maker": {
+    "title": "From bits to atoms",
+    "body": "The Primavera Maker Node is our fabrication workshop: 3D printing, CNC machining and laser cutting, connected to {design} for design and to {quote} for quotes. You design on screen and pick up the real thing.",
+    "servicesLabel": "Workshop services",
+    "services": {
+      "printing": "3D printing",
+      "cnc": "CNC",
+      "laser": "Laser cutting",
+      "assembly": "Assembly"
+    },
+    "cta": "See the Maker Node"
+  },
+  "final": {
+    "title": "Ready to build something that matters?",
+    "body": "Tell us what you are looking for and we will take you to the right place — a platform, a project or the community.",
+    "booking": "Book a discovery call"
+  }
+}
