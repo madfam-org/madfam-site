@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: Props) {
   return routeMetadata(locale, 'accessibility', '/accessibility');
 }
 
-// The accessibility statement (RFC 0107 MW-9). It may only say what is true of
-// the checks this repository runs: e2e/accessibility-matrix.spec.ts and
-// e2e/accessibility.spec.ts. If those change, or an entry is added to or taken
-// out of a11y-baseline.json, update the copy and its date in the same change.
+// The accessibility statement (ruling MW-9). It may only say what is true of the
+// check this repository runs, e2e/accessibility-matrix.spec.ts. If that changes,
+// or an entry is added to or taken out of a11y-baseline.json, update the copy
+// and its date in the same change.
 const KNOWN_GAPS = ['nestedButtons', 'booking'] as const;
 const MAILBOX = 'hola@madfam.io';
 

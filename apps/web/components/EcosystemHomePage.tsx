@@ -234,7 +234,10 @@ export function EcosystemHomePage() {
                 {tEng('whiteGlove.description')}
               </p>
               <BookingLauncher attribution={TRACKS_BOOKING} target="_blank">
-                <Button size="lg" className="w-full bg-lavender hover:brightness-95 text-white">
+                <Button
+                  size="lg"
+                  className="w-full bg-lavender hover:bg-lavender hover:brightness-95 text-white"
+                >
                   {tEng('whiteGlove.cta')}
                 </Button>
               </BookingLauncher>

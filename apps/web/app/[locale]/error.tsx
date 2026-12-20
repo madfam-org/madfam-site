@@ -76,7 +76,7 @@ export default function Error({
                 {t('contactSupport')}{' '}
                 <a
                   href={`mailto:${t('supportEmail')}`}
-                  className="text-lavender hover:text-lavender/80"
+                  className="text-purple-700 dark:text-purple-300 hover:underline underline-offset-4"
                 >
                   {t('supportEmail')}
                 </a>

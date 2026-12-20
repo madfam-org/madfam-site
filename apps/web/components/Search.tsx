@@ -216,12 +216,12 @@ export function Search() {
                     <p className="text-gray-500 dark:text-gray-400">
                       {t('noResultsFor', { query })}
                     </p>
-                    <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
                       {t('tryDifferentTerms')}
                     </p>
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-gray-400 dark:text-gray-500">
+                  <div className="p-8 text-center text-gray-600 dark:text-gray-400">
                     <p>{t('startTyping')}</p>
                     <div className="flex items-center justify-center gap-4 mt-4 text-sm">
                       <span className="flex items-center gap-1">
