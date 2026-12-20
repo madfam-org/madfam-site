@@ -42,14 +42,6 @@
       "standards": "Estándares y Cumplimiento",
       "applications": "Aplicaciones"
     },
-    "flow": {
-      "design": "Diseñar",
-      "quote": "Cotizar",
-      "price": "Preciar",
-      "finance": "Financiar",
-      "manufacture": "Fabricar",
-      "comply": "Cumplir"
-    },
     "cta": {
       "membership": "Membresía del ecosistema: lista de espera abierta",
       "membershipLink": "Unirme a la lista de espera"

@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ProductCard } from '../corporate/ProductCard';
-import { EcosystemLayerGrid } from '../ecosystem/EcosystemLayerGrid';
 import { LifecycleBadge } from '../ecosystem/LifecycleBadge';
 import { PlatformGrid } from '../ecosystem/PlatformGrid';
 import { PLATFORMS } from '@/lib/data/platforms';
@@ -56,11 +55,8 @@ describe('lifecycle badges (R59)', () => {
     expect(page.match(/<LifecycleBadge/g)).toHaveLength(2);
   });
 
-  it.each([
-    ['the home grid', <EcosystemLayerGrid key="home" locale="es" />],
-    ['the ecosystem grid', <PlatformGrid key="ecosystem" />],
-  ])('%s badges every product once', (_name, grid) => {
-    const { container } = render(grid);
+  it('the ecosystem grid badges every product once', () => {
+    const { container } = render(<PlatformGrid />);
     expect(count('live')).toBeGreaterThan(0);
     expect(count('degraded')).toBeGreaterThan(0);
     for (const [lifecycle, label] of Object.entries(LABELS)) {

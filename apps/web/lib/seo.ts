@@ -269,12 +269,11 @@ export class SEOService {
 
     const content = {
       es: {
-        title: 'MADFAM | Plataformas Abiertas para Creadores, Makers y Emprendedores',
+        title: 'MADFAM — Tecnología que devuelve más de lo que toma',
         description:
-          'Ecosistema de plataformas digitales y fabricación física para creadores, makers y emprendedores en LATAM.',
+          'Un ecosistema de plataformas — construidas, operadas y conectadas desde México — para crear, fabricar, cumplir y crecer.',
         keywords: [
           'ecosistema digital LATAM',
-          'plataformas abiertas',
           'fabricación digital México',
           'impresión 3D',
           'CNC',
@@ -286,12 +285,11 @@ export class SEOService {
         ],
       },
       en: {
-        title: 'MADFAM | Open Platforms for Creators, Makers, and Entrepreneurs',
+        title: 'MADFAM — Technology that gives back more than it takes',
         description:
-          'Ecosystem of digital platforms and physical fabrication for creators, makers, and entrepreneurs building the future of LATAM.',
+          'An ecosystem of platforms — built, operated and connected from Mexico — to create, make, comply and grow.',
         keywords: [
           'digital ecosystem LATAM',
-          'open platforms',
           'digital fabrication Mexico',
           '3D printing',
           'CNC machining',
@@ -303,12 +301,11 @@ export class SEOService {
         ],
       },
       pt: {
-        title: 'MADFAM | Plataformas Abertas para Criadores, Makers e Empreendedores',
+        title: 'MADFAM — Tecnologia que devolve mais do que toma',
         description:
-          'Ecossistema de plataformas digitais e fabricação física para criadores, makers e empreendedores construindo o futuro da LATAM.',
+          'Um ecossistema de plataformas — construídas, operadas e conectadas a partir do México — para criar, fabricar, cumprir e crescer.',
         keywords: [
           'ecossistema digital LATAM',
-          'plataformas abertas',
           'fabricação digital México',
           'impressão 3D',
           'CNC',

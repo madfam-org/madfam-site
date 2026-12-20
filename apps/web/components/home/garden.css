@@ -1,0 +1,106 @@
+/* The garden block's colours, by day and by night. The drawings in
+   public/images/garden.svg read the --g-* ones; the page reads the --garden-*
+   ones. Global on purpose: a CSS module would rename the .dark class that the
+   theme toggle sets. */
+@reference "../../app/globals.css";
+
+.garden {
+  --g-line: #111111;
+  --g-grass: #57a860;
+  --g-side-1: #2c8136;
+  --g-side-2: #246b2d;
+  --g-side-3: #1b5322;
+  --g-path: #f6f1e4;
+  --g-plaza: #f6f1e4;
+  --g-paper: #ffffff;
+  --g-wall-1: #ffffff;
+  --g-wall-2: #f6f1e4;
+  --g-wall-3: #d2d3cc;
+  --g-gold-1: #f6d46a;
+  --g-gold-2: #eebc15;
+  --g-gold-3: #c99a08;
+  --g-green-1: #57a860;
+  --g-green-2: #2c8136;
+  --g-green-3: #1f6428;
+  --g-purple-1: #9d72b8;
+  --g-purple-2: #7d4f96;
+  --g-purple-3: #58326f;
+  --g-window: #58326f;
+  --g-window-2: #eebc15;
+  --g-glass-1: #d6edee;
+  --g-glass-2: #bfe0e4;
+  --g-glass-3: #9ccad1;
+  --g-panel: #1f63ad;
+  --g-panel-2: #17406f;
+  --g-panel-line: #cfe6f7;
+  --g-lamp: #ffffff;
+  --g-sun: #eebc15;
+  --g-blossom: #f6d46a;
+
+  --garden-line: #111111;
+  --garden-sky: #58326f;
+  --garden-on-sky: #ffffff;
+  --garden-page: #ffffff;
+  --garden-on-page: #111111;
+  --garden-gold: #eebc15;
+  --garden-on-gold: #111111;
+  --garden-meadow: #dcefd9;
+  --garden-on-meadow: #111111;
+  --garden-lilac: #e9def1;
+  --garden-on-lilac: #111111;
+  --garden-forest: #1b5322;
+  --garden-on-forest: #ffffff;
+  --garden-button: #eebc15;
+  --garden-button-edge: #c99a08;
+
+  /* The same block after dark: windows lit, glass glowing, ground in shade. */
+  @variant dark {
+    --g-line: #0b0714;
+    --g-grass: #2c5a3c;
+    --g-side-1: #1d4229;
+    --g-side-2: #173521;
+    --g-side-3: #102818;
+    --g-path: #b9a9c9;
+    --g-plaza: #9c8cb0;
+    --g-paper: #d9cfe6;
+    --g-wall-1: #8f7fa6;
+    --g-wall-2: #7a6a93;
+    --g-wall-3: #5d4f75;
+    --g-gold-1: #c99a3a;
+    --g-gold-2: #a97a1c;
+    --g-gold-3: #7f5a12;
+    --g-green-1: #2f7a4a;
+    --g-green-2: #245f3a;
+    --g-green-3: #194629;
+    --g-purple-1: #6f4a8f;
+    --g-purple-2: #553470;
+    --g-purple-3: #3d2353;
+    --g-window: #ffd65c;
+    --g-window-2: #ffe9a3;
+    --g-glass-1: #ffe9a3;
+    --g-glass-2: #ffdf85;
+    --g-glass-3: #f2c95a;
+    --g-panel: #17406f;
+    --g-panel-2: #1f5a96;
+    --g-panel-line: #6fa3d0;
+    --g-lamp: #ffd65c;
+    --g-sun: #ffd65c;
+    --g-blossom: #ffd65c;
+
+    --garden-line: #0b0714;
+    --garden-sky: #1d1330;
+    --garden-on-sky: #f6f0fb;
+    --garden-page: #130c20;
+    --garden-on-page: #f6f0fb;
+    --garden-gold: #3d2c05;
+    --garden-on-gold: #ffeec2;
+    --garden-meadow: #10251a;
+    --garden-on-meadow: #eaf6ec;
+    --garden-lilac: #2a1c3d;
+    --garden-on-lilac: #f6f0fb;
+    --garden-forest: #0c1f12;
+    --garden-on-forest: #eaf6ec;
+    --garden-button: #f2c242;
+    --garden-button-edge: #a97a1c;
+  }
+}

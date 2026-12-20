@@ -175,10 +175,6 @@ export function getPlatformBySlug(slug: string): Platform | undefined {
   return PLATFORMS.find(p => p.slug === slug);
 }
 
-export function getPlatformsByLayer(layer: PlatformLayer): Platform[] {
-  return PLATFORMS.filter(p => p.layer === layer);
-}
-
 export function getProductionPlatforms(): Platform[] {
   return PLATFORMS.filter(p => p.status === 'production' || p.status === 'production-beta');
 }
@@ -299,14 +295,4 @@ export const LAYERS: { key: PlatformLayer; icon: string; labelKey: string }[] = 
   { key: 'intelligence', icon: '🌿', labelKey: 'shared.layers.intelligence' },
   { key: 'standards', icon: '🌳', labelKey: 'shared.layers.standards' },
   { key: 'applications', icon: '🍃', labelKey: 'shared.layers.applications' },
-];
-
-// Integration flow order (for the pipeline diagram)
-export const INTEGRATION_FLOW: { slug: string; stepKey: string }[] = [
-  { slug: 'yantra4d', stepKey: 'shared.flow.design' },
-  { slug: 'cotiza-studio', stepKey: 'shared.flow.quote' },
-  { slug: 'forge-sight', stepKey: 'shared.flow.price' },
-  { slug: 'dhanam', stepKey: 'shared.flow.finance' },
-  { slug: 'pravara-mes', stepKey: 'shared.flow.manufacture' },
-  { slug: 'tezca', stepKey: 'shared.flow.comply' },
 ];

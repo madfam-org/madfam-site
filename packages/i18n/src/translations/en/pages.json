@@ -1,32 +1,4 @@
 {
-  "home": {
-    "hero": {
-      "title": "Where AI meets human creativity",
-      "titlePart1": "Where AI meets ",
-      "titlePart2": "human creativity",
-      "subtitle": "MADFAM transforms businesses with AI-powered solutions. From 3D design to strategic vCTO partnerships, we deliver innovation at every level.",
-      "cta": "Get Started",
-      "exploreServices": "Explore services",
-      "viewProducts": "View products"
-    },
-    "services": {
-      "title": "Transformation Programs",
-      "subtitle": "From design and fabrication to strategic partnerships, we have the right program for your needs.",
-      "viewAll": "View all programs"
-    },
-    "products": {
-      "title": "Our products",
-      "subtitle": "Platforms and tools of the MADFAM ecosystem"
-    },
-    "cta": {
-      "title": "Ready to transform your business?",
-      "subtitle": "Discover how MADFAM can take your company to the next level with AI and creativity.",
-      "scheduleFree": "Schedule free consultation",
-      "getStarted": "Get Started",
-      "learnMore": "Learn More",
-      "button": "Get Started"
-    }
-  },
   "about": {
     "title": "We are MADFAM",
     "subtitle": "Innovaciones MADFAM is a Mexican studio that builds and operates an ecosystem of open, interconnected platforms — on its own infrastructure — for creators, makers and businesses in Latin America.",

@@ -42,14 +42,6 @@
       "standards": "Padrões e Conformidade",
       "applications": "Aplicações"
     },
-    "flow": {
-      "design": "Projetar",
-      "quote": "Cotar",
-      "price": "Precificar",
-      "finance": "Financiar",
-      "manufacture": "Fabricar",
-      "comply": "Conformar"
-    },
     "cta": {
       "membership": "Associação ao ecossistema: lista de espera aberta",
       "membershipLink": "Entrar na lista de espera"

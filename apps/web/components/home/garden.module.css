@@ -1,0 +1,634 @@
+.page {
+  --line: 3px solid currentColor;
+  font-family: var(--font-garden-text), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page > section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.page > section + section {
+  border-top: 6px solid var(--garden-line);
+}
+
+.page a:focus-visible {
+  border-radius: 6px;
+  box-shadow: none;
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+
+.display,
+.title,
+.subtitle {
+  font-family: var(--font-garden-display), Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: clamp(2.875rem, 1.9rem + 3.1vw, 5rem);
+  line-height: 1.04;
+}
+
+.title {
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.375rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.intro {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.heading {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.names {
+  font-weight: 700;
+}
+
+/* ── Links ────────────────────────────────────────────────────────────────── */
+
+/* A slab with a front edge, like the tiles. */
+.button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  border: 3px solid var(--garden-line);
+  border-radius: 10px;
+  background: var(--garden-button);
+  box-shadow: inset 0 -6px 0 var(--garden-button-edge);
+  padding: 0.75rem 1.5rem calc(0.75rem + 6px);
+  color: #111111;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.page .button:focus-visible {
+  border-radius: 10px;
+  box-shadow: inset 0 -6px 0 var(--garden-button-edge);
+  outline-color: var(--focus);
+}
+
+.button:hover {
+  background: color-mix(in oklab, var(--garden-button), white 25%);
+}
+
+.textLink,
+.arrowLink {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.textLink:hover,
+.arrowLink:hover,
+.proof a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.textLink {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+}
+
+.arrowLink {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+.arrowLink::after {
+  content: ' →';
+  content: ' →' / '';
+}
+
+/* ── Hero: the town ───────────────────────────────────────────────────────── */
+
+.hero {
+  --focus: var(--garden-on-sky);
+
+  overflow: hidden;
+  background: var(--garden-sky);
+  color: var(--garden-on-sky);
+}
+
+/* The fixed navigation bar covers the first 5rem. */
+.page > .hero {
+  padding-block: calc(5rem + clamp(2rem, 4vw, 3.5rem)) clamp(3rem, 5vw, 4rem);
+}
+
+.heroGrid {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.heroText {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 0.5rem;
+}
+
+.houses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 0.75rem;
+}
+
+.house {
+  display: grid;
+  justify-items: center;
+}
+
+.sign {
+  display: inline-block;
+  border: 3px solid var(--garden-line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.375rem 0.75rem;
+  color: #111111;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.house:hover .sign {
+  background: var(--garden-button);
+}
+
+/* The ring goes on the sign, white between two dark lines: the house stands on
+   grass, where neither colour alone would show everywhere. */
+.page .house:focus-visible {
+  outline: none;
+}
+
+.house:focus-visible .sign {
+  outline: 3px solid transparent; /* painted by high-contrast modes, which drop shadows */
+  outline-offset: 8px;
+  background: var(--garden-button);
+  box-shadow:
+    0 0 0 4px #ffffff,
+    0 0 0 8px #111111;
+}
+
+.onTile {
+  overflow: visible;
+  width: 100%;
+  max-width: 13rem;
+}
+
+.onTile + .sign {
+  margin-top: -0.875rem;
+}
+
+.inTown,
+.ground,
+.front {
+  display: none;
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .houses {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .town {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 780 / 716;
+    margin-top: 1.5rem;
+  }
+
+  .ground,
+  .front {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 100%;
+  }
+
+  .front {
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .houses {
+    display: block;
+  }
+
+  .houses li {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
+  }
+
+  .houses li[data-house='kiosk'] {
+    z-index: 2;
+  }
+
+  .house {
+    position: absolute;
+    inset: 0;
+  }
+
+  .inTown {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 100%;
+  }
+
+  .onTile {
+    display: none;
+  }
+
+  /* Each sign hangs just above its roof; the kiosk's stands at its feet. */
+  .sign {
+    position: absolute;
+    z-index: 3;
+    bottom: var(--sign, 71%);
+    left: 50%;
+    width: max-content;
+    translate: -50%;
+  }
+
+  .onTile + .sign {
+    margin-top: 0;
+  }
+
+  .houses li[data-house='tower'] {
+    --sign: 92%;
+  }
+
+  .houses li[data-house='kiosk'] .sign {
+    top: 103%;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inTown,
+  .onTile {
+    transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .house:hover .inTown,
+  .house:hover .onTile {
+    translate: 0 -6px;
+  }
+}
+
+/* ── The four routes ──────────────────────────────────────────────────────── */
+
+.routes,
+.journey {
+  background: var(--garden-page);
+  color: var(--garden-on-page);
+}
+
+.routeList li {
+  border-top: var(--line);
+  padding-block: 1.75rem;
+}
+
+.routeList li > div {
+  display: grid;
+  justify-items: start;
+  gap: 0.625rem;
+}
+
+.routeHouse {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .routeList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .routeList li {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: end;
+    gap: 1.75rem;
+    padding: 2.5rem 2.5rem 2.5rem 0;
+  }
+
+  .routeList li > div {
+    align-self: start;
+  }
+
+  .routeList li:nth-child(even) {
+    border-left: var(--line);
+    padding-right: 0;
+    padding-left: 2.5rem;
+  }
+
+  .routeHouse {
+    display: block;
+    overflow: visible;
+    width: 100%;
+  }
+}
+
+/* ── In production today ──────────────────────────────────────────────────── */
+
+.production,
+.final {
+  background: var(--garden-gold);
+  color: var(--garden-on-gold);
+}
+
+.proof {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2rem 1.75rem;
+}
+
+.proof li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.5rem;
+  border-top: var(--line);
+  padding-top: 1.125rem;
+}
+
+.proof a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.status::before {
+  width: 1.125rem;
+  aspect-ratio: 2 / 1.732;
+  background: currentColor;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  content: '';
+}
+
+.note {
+  max-width: 44rem;
+  margin-top: 2.5rem;
+}
+
+/* ── The ecosystem and the Maker Node: ground beside text ─────────────────── */
+
+.ecosystem {
+  --focus: var(--garden-on-meadow);
+
+  background: var(--garden-meadow);
+  color: var(--garden-on-meadow);
+}
+
+.maker {
+  --focus: var(--garden-on-forest);
+
+  background: var(--garden-forest);
+  color: var(--garden-on-forest);
+}
+
+.split {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.cluster {
+  overflow: visible;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.maker .cluster {
+  order: -1;
+}
+
+.groups {
+  display: grid;
+  gap: 1.5rem 2rem;
+  margin-block: 2.25rem;
+}
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-block: 2rem;
+}
+
+.services li {
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  padding: 0.375rem 0.875rem;
+  font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .maker .cluster {
+    order: 0;
+  }
+}
+
+/* ── From design to compliance ────────────────────────────────────────────── */
+
+.path {
+  display: none;
+}
+
+.steps {
+  display: grid;
+  gap: 1.75rem;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  counter-increment: step;
+}
+
+.steps h3::before {
+  content: counter(step) '. ';
+}
+
+.stepTile {
+  overflow: visible;
+  width: 100%;
+}
+
+@media (min-width: 64rem) {
+  .path {
+    display: block;
+    overflow: visible;
+    width: 100%;
+  }
+
+  /* Six columns as wide as a tile step, so each text sits under its tile. */
+  .steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 1.5rem;
+    padding-inline: 3.56%;
+  }
+
+  .steps li {
+    display: block;
+    padding-inline: 0.625rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .steps h3 {
+    margin-bottom: 0.375rem;
+  }
+
+  .stepTile {
+    display: none;
+  }
+}
+
+/* ── Why MADFAM ───────────────────────────────────────────────────────────── */
+
+.why {
+  background: var(--garden-lilac);
+  color: var(--garden-on-lilac);
+}
+
+.sunflower {
+  display: none;
+}
+
+.pillars {
+  display: grid;
+  gap: 2.25rem 3rem;
+  margin-top: 2.5rem;
+}
+
+.pillars li {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+}
+
+@media (min-width: 64rem) {
+  .whyGrid {
+    display: grid;
+    grid-template-columns: 22rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 2rem 4.5rem;
+  }
+
+  .sunflower {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    margin-top: -3rem;
+  }
+
+  .pillars {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+}
+
+/* ── The way out ──────────────────────────────────────────────────────────── */
+
+.intents {
+  border-bottom: var(--line);
+  margin-bottom: 1.75rem;
+}
+
+.intents a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: var(--line);
+  padding-block: 1rem;
+  font-family: var(--font-garden-display), Georgia, serif;
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.intents a::after {
+  content: '→';
+  content: '→' / '';
+  font-family: var(--font-garden-text), sans-serif;
+}
+
+.intents a:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}

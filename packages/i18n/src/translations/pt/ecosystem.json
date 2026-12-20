@@ -90,53 +90,6 @@
     "secondaryButton": "Explorar Plataformas",
     "disclaimer": "Sem cartão de crédito necessário. Entre na lista de espera hoje."
   },
-  "homepage": {
-    "hero": {
-      "title": "Tecnologia que devolve mais do que toma",
-      "subtitle": "Plataformas abertas para criadores, makers e empreendedores construindo o futuro da LATAM.",
-      "platformsCta": "Ver nossas plataformas",
-      "bookCta": "Agendar chamada de descoberta"
-    },
-    "platformShowcase": {
-      "title": "Plataformas Abertas para Criadores",
-      "subtitle": "O acesso varia por plataforma."
-    },
-    "makerHighlight": {
-      "title": "Primavera Maker Node",
-      "subtitle": "Do design digital à realidade física",
-      "description": "Impressão 3D, usinagem CNC e corte a laser — integrado com Yantra4D e Cotiza.",
-      "memberDiscount": "Descontos e benefícios especiais em breve"
-    },
-    "membershipValue": {
-      "title": "Lista de espera do ecossistema",
-      "subtitle": "A associação ao ecossistema ainda não está disponível; entre na lista de espera e avisamos quando abrir.",
-      "cta": "Entrar na lista de espera"
-    },
-    "finalCta": {
-      "title": "Pronto para construir algo que importa?",
-      "subtitle": "Escolha seu caminho para o ecossistema MADFAM.",
-      "platformsCta": "Explorar Plataformas",
-      "makerCta": "Explorar Maker Node",
-      "membershipCta": "Entrar na lista de espera"
-    },
-    "personas": {
-      "makers": {
-        "title": "Makers e Designers",
-        "description": "Projete modelos paramétricos, obtenha cotações instantâneas e acompanhe a produção em um único fluxo de trabalho.",
-        "cta": "Explorar Produtos"
-      },
-      "founders": {
-        "title": "Fundadores e Startups",
-        "description": "Lance em nuvem soberana, gerencie finanças e controle sua infraestrutura de identidade desde o primeiro dia.",
-        "cta": "Explorar Ecossistema"
-      },
-      "enterprises": {
-        "title": "Empresas",
-        "description": "Inteligência de preços, conformidade regulatória e treinamento baseado em competências em escala.",
-        "cta": "Fale Conosco"
-      }
-    }
-  },
   "makerNodePage": {
     "meta": {
       "title": "Primavera Maker Node | Do Design Digital à Realidade Física | MADFAM",
@@ -201,49 +154,6 @@
       "subtitle": "Obtenha uma cotação para seu próximo projeto.",
       "primary": "Obter Cotação",
       "secondary": "Iniciar um Projeto"
-    }
-  },
-  "offerPaths": {
-    "section": {
-      "eyebrow": "Escolha seu caminho",
-      "title": "MADFAM não é uma única oferta. É um ambiente operacional.",
-      "bestFor": "Ideal para"
-    },
-    "platform": {
-      "eyebrow": "Use uma plataforma",
-      "title": "Comece com o produto que resolve o problema de hoje.",
-      "description": "Encontre o produto MADFAM adequado ao seu fluxo de trabalho e avance para o ecossistema quando o trabalho crescer.",
-      "recommendedFor": "Criadores, operadores, founders e equipes com uma necessidade específica de produto.",
-      "proof1": "Self-serve quando pronto",
-      "proof3": "Acesso específico por produto",
-      "cta": "Explorar produtos"
-    },
-    "build": {
-      "eyebrow": "Construa com MADFAM",
-      "title": "Transforme uma ideia, processo ou dataset em um sistema lançável.",
-      "description": "Use a MADFAM como parceira de produto, IA, dados, comércio e fabricação quando a execução importa.",
-      "recommendedFor": "Empresas e founders que precisam de entrega estratégica, não só acesso a software.",
-      "proof1": "Estratégia de produto",
-      "proof2": "Sistemas de IA e dados",
-      "proof3": "Entrega bits-to-atoms",
-      "cta": "Definir um build"
-    },
-    "ecosystem": {
-      "eyebrow": "Entre no ecossistema",
-      "title": "Lista de espera do ecossistema",
-      "description": "A associação ao ecossistema ainda não está disponível; entre na lista de espera e avisamos quando abrir.",
-      "recommendedFor": "Makers, empreendedores, estúdios e equipes construindo em várias superfícies MADFAM.",
-      "cta": "Entrar na lista de espera"
-    },
-    "partner": {
-      "eyebrow": "Parceria ou investimento",
-      "title": "Conecte sua instituição, capital ou infraestrutura ao ecossistema.",
-      "description": "Crie parcerias de distribuição, integração, investimento ou ecossistema com uma entrada pública segura.",
-      "recommendedFor": "Empresas, instituições, investidores, aceleradoras e parceiros estratégicos.",
-      "proof1": "Alinhamento estratégico",
-      "proof2": "Rotas de integração",
-      "proof3": "Alavancagem do ecossistema",
-      "cta": "Iniciar conversa"
     }
   }
 }
