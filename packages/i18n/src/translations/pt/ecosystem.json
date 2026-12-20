@@ -93,25 +93,9 @@
   "homepage": {
     "hero": {
       "title": "Tecnologia que devolve mais do que toma",
-      "subtitle": "Plataformas abertas para criadores, makers e empreendedores construindo o futuro da LATAM."
-    },
-    "threePaths": {
-      "title": "Três Caminhos para o Ecossistema",
-      "platforms": {
-        "title": "Use Nossas Plataformas",
-        "description": "Plataformas abertas para design, fabricação, finanças, identidade e inteligência.",
-        "cta": "Explorar Plataformas"
-      },
-      "maker": {
-        "title": "Faça Fisicamente",
-        "description": "Impressão 3D, usinagem CNC e corte a laser — do design digital à realidade física.",
-        "cta": "Explorar Maker Node"
-      },
-      "membership": {
-        "title": "Junte-se ao Ecossistema",
-        "description": "A associação ao ecossistema ainda não está disponível; entre na lista de espera e avisamos quando abrir.",
-        "cta": "Entrar na lista de espera"
-      }
+      "subtitle": "Plataformas abertas para criadores, makers e empreendedores construindo o futuro da LATAM.",
+      "platformsCta": "Ver nossas plataformas",
+      "bookCta": "Agendar chamada de descoberta"
     },
     "platformShowcase": {
       "title": "Plataformas Abertas para Criadores",
@@ -130,7 +114,10 @@
     },
     "finalCta": {
       "title": "Pronto para construir algo que importa?",
-      "subtitle": "Escolha seu caminho para o ecossistema MADFAM."
+      "subtitle": "Escolha seu caminho para o ecossistema MADFAM.",
+      "platformsCta": "Explorar Plataformas",
+      "makerCta": "Explorar Maker Node",
+      "membershipCta": "Entrar na lista de espera"
     },
     "personas": {
       "makers": {

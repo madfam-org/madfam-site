@@ -93,25 +93,9 @@
   "homepage": {
     "hero": {
       "title": "Technology that gives back more than it takes",
-      "subtitle": "Open platforms for creators, makers, and entrepreneurs building the future of LATAM."
-    },
-    "threePaths": {
-      "title": "Three Paths Into the Ecosystem",
-      "platforms": {
-        "title": "Use Our Platforms",
-        "description": "Open platforms for design, fabrication, finance, identity, and intelligence.",
-        "cta": "Explore Platforms"
-      },
-      "maker": {
-        "title": "Make It Physical",
-        "description": "3D printing, CNC machining, and laser cutting — from digital design to physical reality.",
-        "cta": "Explore Maker Node"
-      },
-      "membership": {
-        "title": "Join the Ecosystem",
-        "description": "The ecosystem membership is not available yet; join the waitlist and we'll let you know when it opens.",
-        "cta": "Join the waitlist"
-      }
+      "subtitle": "Open platforms for creators, makers, and entrepreneurs building the future of LATAM.",
+      "platformsCta": "See our platforms",
+      "bookCta": "Book a discovery call"
     },
     "platformShowcase": {
       "title": "Open Platforms for Creators",
@@ -130,7 +114,10 @@
     },
     "finalCta": {
       "title": "Ready to build something that matters?",
-      "subtitle": "Choose your path into the MADFAM ecosystem."
+      "subtitle": "Choose your path into the MADFAM ecosystem.",
+      "platformsCta": "Explore Platforms",
+      "makerCta": "Explore Maker Node",
+      "membershipCta": "Join the waitlist"
     },
     "personas": {
       "makers": {
