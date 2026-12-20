@@ -67,7 +67,6 @@ block's in `apps/web/components/home/garden.css`, a nonce-based content security
 
 **Open, and not to be filled in by an agent**
 
-- The typefaces and palette as the home uses them, until the owner approves that page; see `DESIGN.md`.
 - Which catalogue group each product belongs to: the registry does not record it yet.
 
 ## Brand Commitments
@@ -80,7 +79,8 @@ block's in `apps/web/components/home/garden.css`, a nonce-based content security
 - **The polyglot house:** product names come from Spanish, Nahuatl, Sanskrit, Latin and Persian, each chosen for its
   product.
 - **Solarpunk** is public vocabulary (R100). The chosen look is Isometric Solarpunk Art Nouveau, a garden block on
-  hexagonal tiles (the owner's choice, 2026-12-20). The home is the first page built in it; see `DESIGN.md`.
+  hexagonal tiles (the owner's choice, 2026-12-20). The owner approved it as built on the home, typefaces and palette
+  included, the same day; see `DESIGN.md`.
 - **Mark:** `apps/web/public/assets/brand/madfam-logo.svg`, in green, purple and yellow with a neutral grey.
 
 ## Evidence on Hand

@@ -67,7 +67,8 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Garden Block"** (Isometric Solarpunk Art Nouveau, the owner's choice, 2026-12-20).
+**Creative North Star: "The Garden Block"** (Isometric Solarpunk Art Nouveau, the owner's choice, 2026-12-20). The owner
+approved the look as built on the home, with its typefaces, palette and hexagonal tiles, the same day.
 
 It grows from the mark: an isometric cube, whose outline is a hexagon, with the sun on its top face, thick rounded black
 lines, and a purple and a green heart. The site is a piece of town seen from the same angle. The ground is hexagonal
