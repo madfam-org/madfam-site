@@ -35,6 +35,12 @@
   /* Register custom colors for Tailwind v4 utilities */
   --color-sun: #FFD93D;
   --color-leaf: #6BCB77;
+  /* `leaf` is 2.0:1 against white, so it must not carry text on a light surface
+     nor sit under white text. Use `forest` there: the mark's green, one step
+     darker, so it also holds 4.5:1 on the grey and tinted surfaces of the site.
+     Obsidian text on leaf works too (9.4:1). On dark surfaces `text-leaf`
+     stays (10:1). */
+  --color-forest: #26752F;
   --color-lavender: #9B59B6;
   --color-obsidian: #0A0E27;
   --color-pearl: #FAFAFA;
@@ -481,7 +487,7 @@
 
   /* Gradient text */
   .gradient-text {
-    @apply bg-gradient-to-r from-lavender to-sun bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-lavender to-forest dark:to-sun bg-clip-text text-transparent;
   }
   
   /* Logo-based gradient text - subtle elegance */

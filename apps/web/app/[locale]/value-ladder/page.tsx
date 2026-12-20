@@ -141,7 +141,7 @@ export default async function ValueLadderPage({ params }: Props) {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href={`#${SELECTOR_ANCHOR}`}
-                className="px-8 py-3 bg-gradient-to-r from-leaf to-lavender text-white rounded-lg hover:from-leaf/90 hover:to-lavender/90 transition-colors font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+                className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
               >
                 {t('hero.ctaFindRung')}
               </a>
@@ -168,7 +168,7 @@ export default async function ValueLadderPage({ params }: Props) {
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-neutral-400 dark:text-neutral-500">
+                      <span className="text-xs font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
                         {t('bands.bandLabel')} {band.order}
                       </span>
                       <span className="font-bold text-neutral-900 dark:text-white">
@@ -201,7 +201,7 @@ export default async function ValueLadderPage({ params }: Props) {
       <section id={SELECTOR_ANCHOR} className="py-16 bg-white dark:bg-gray-900/50 scroll-mt-20">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-sm font-semibold uppercase tracking-wide text-lavender mb-3">
+            <p className="text-sm font-semibold uppercase tracking-wide text-purple-700 dark:text-purple-300 mb-3">
               {t('selector.eyebrow')}
             </p>
             <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-3">
@@ -240,7 +240,7 @@ export default async function ValueLadderPage({ params }: Props) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="text-xs font-semibold uppercase tracking-wide text-neutral-400 dark:text-neutral-500">
+                        <span className="text-xs font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
                           {t('bands.bandLabel')} {band.order}
                         </span>
                         <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
@@ -405,7 +405,7 @@ export default async function ValueLadderPage({ params }: Props) {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href={`#${SELECTOR_ANCHOR}`}
-                className="px-8 py-3 bg-gradient-to-r from-leaf to-lavender text-white rounded-lg hover:from-leaf/90 hover:to-lavender/90 transition-colors font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+                className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
               >
                 {t('hero.ctaFindRung')}
               </a>

@@ -177,6 +177,7 @@ Every route is locale-prefixed (`/es`, `/en`, `/pt`); `apps/web/app/[locale]/` i
 **Legal and email**
 
 - `/privacy`, `/terms`, `/cookies` - Legal notices
+- `/accessibility` - Accessibility statement
 - `/unsubscribe` - Email opt-out
 
 **Removed routes** redirect. Permanent (308): `/case-studies`, `/docs`, `/api`, `/guides` → `/platforms`;

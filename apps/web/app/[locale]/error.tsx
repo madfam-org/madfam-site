@@ -34,7 +34,7 @@ export default function Error({
             <div className="mb-8">
               <div className="text-8xl mb-4">⚠️</div>
               <div className="text-6xl font-heading font-bold">
-                <span className="text-leaf">{t('title')}</span>
+                <span className="text-forest dark:text-leaf">{t('title')}</span>
               </div>
             </div>
 

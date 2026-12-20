@@ -197,7 +197,7 @@ export default async function PlatformsPage({ params }: Props) {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href={getLocalizedUrl('ecosystem', validLocale)}>
-                <button className="px-8 py-3 bg-gradient-to-r from-leaf to-lavender text-white rounded-lg hover:from-leaf/90 hover:to-lavender/90 transition-colors font-medium">
+                <button className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium">
                   {t('ctaButton')}
                 </button>
               </Link>

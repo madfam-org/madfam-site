@@ -54,7 +54,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="max-w-4xl mx-auto text-center">
             <Heading level={1} className="text-white mb-6 animate-fade-up">
               {t('title').split('MADFAM')[0]}
-              <span className="gradient-text">MADFAM</span>
+              <span className="gradient-text to-sun">MADFAM</span>
               {t('title').split('MADFAM')[1]}
             </Heading>
             <p className="text-xl text-white/90 mb-8 animate-fade-up animation-delay-200">

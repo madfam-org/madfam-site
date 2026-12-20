@@ -30,6 +30,7 @@ const ROUTES = [
   '/es/careers',
   '/es/solutions/maker-node',
   '/es/privacy',
+  '/es/accessibility',
 ];
 
 const VARIANTS = [
@@ -44,7 +45,7 @@ const baseline: Record<string, number> = JSON.parse(readFileSync(BASELINE_PATH, 
 const observed: Record<string, number> = {};
 
 test.describe('Accessibility matrix @accessibility', () => {
-  test.describe.configure({ mode: 'serial' });
+  test.describe.configure({ mode: 'default' }); // temporary: list every finding in one run
 
   for (const variant of VARIANTS) {
     test.describe(`${variant.scheme} ${variant.width}px`, () => {

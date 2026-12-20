@@ -238,7 +238,7 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
             placeholder={t('placeholders.name')}
           />
           {errors.name && (
-            <p id="name-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p id="name-error" role="alert" className="mt-1 text-sm text-red-600 dark:text-red-400">
               {errors.name.message}
             </p>
           )}
@@ -261,7 +261,11 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
             placeholder={t('placeholders.email')}
           />
           {errors.email && (
-            <p id="email-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p
+              id="email-error"
+              role="alert"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+            >
               {errors.email.message}
             </p>
           )}
@@ -324,7 +328,11 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
             ))}
           </select>
           {errors.intent && (
-            <p id="intent-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p
+              id="intent-error"
+              role="alert"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+            >
               {errors.intent.message}
             </p>
           )}
@@ -352,7 +360,11 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
             ))}
           </select>
           {errors.timeline && (
-            <p id="timeline-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p
+              id="timeline-error"
+              role="alert"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+            >
               {errors.timeline.message}
             </p>
           )}
@@ -398,7 +410,11 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
             placeholder={t('placeholders.region')}
           />
           {errors.region && (
-            <p id="region-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p
+              id="region-error"
+              role="alert"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+            >
               {errors.region.message}
             </p>
           )}
@@ -425,7 +441,11 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
             ))}
           </select>
           {errors.followUp && (
-            <p id="followUp-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p
+              id="followUp-error"
+              role="alert"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+            >
               {errors.followUp.message}
             </p>
           )}
@@ -449,7 +469,11 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
           placeholder={t('placeholders.message')}
         />
         {errors.message && (
-          <p id="message-error" role="alert" className="mt-1 text-sm text-red-600">
+          <p
+            id="message-error"
+            role="alert"
+            className="mt-1 text-sm text-red-600 dark:text-red-400"
+          >
             {errors.message.message}
           </p>
         )}
@@ -461,13 +485,13 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
           aria-live="polite"
           className="p-4 bg-leaf/10 border border-leaf/20 rounded-lg"
         >
-          <p className="text-leaf font-medium">{t('messages.success')}</p>
+          <p className="text-forest dark:text-leaf font-medium">{t('messages.success')}</p>
         </div>
       )}
 
       {submitStatus === 'error' && (
         <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-lg">
-          <p className="text-red-600 font-medium">{t('messages.error')}</p>
+          <p className="text-red-700 font-medium">{t('messages.error')}</p>
         </div>
       )}
 

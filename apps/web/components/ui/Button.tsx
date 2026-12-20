@@ -21,8 +21,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 const variantStyles = {
   primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
   secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200 focus:ring-gray-500',
-  outline: 'border border-gray-300 bg-transparent hover:bg-gray-50 focus:ring-gray-500',
-  ghost: 'bg-transparent hover:bg-gray-100 focus:ring-gray-500',
+  outline:
+    'border border-gray-300 bg-transparent hover:bg-gray-50 dark:hover:bg-white/10 focus:ring-gray-500',
+  ghost: 'bg-transparent hover:bg-gray-100 dark:hover:bg-white/10 focus:ring-gray-500',
   creative:
     'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 focus:ring-purple-500',
   destructive: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',

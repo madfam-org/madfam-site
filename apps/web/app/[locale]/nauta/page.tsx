@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const primaryCta =
-  'px-8 py-3 bg-gradient-to-r from-leaf to-lavender text-white rounded-lg hover:from-leaf/90 hover:to-lavender/90 transition-colors font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender';
+  'px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender';
 const secondaryCta =
   'px-8 py-3 border border-neutral-300 dark:border-gray-700 text-neutral-700 dark:text-neutral-200 rounded-lg hover:bg-neutral-100 dark:hover:bg-gray-800 transition-colors font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender';
 
@@ -51,7 +51,7 @@ export default async function NautaPage({ params }: Props) {
       <section className="py-16 lg:py-24">
         <Container>
           <div className="text-center max-w-3xl mx-auto">
-            <p className="text-sm font-semibold uppercase tracking-wide text-leaf mb-4">
+            <p className="text-sm font-semibold uppercase tracking-wide text-forest dark:text-leaf mb-4">
               {t('hero.eyebrow')}
             </p>
             <h1 className="text-4xl lg:text-6xl font-bold text-neutral-900 dark:text-white mb-6 text-balance">

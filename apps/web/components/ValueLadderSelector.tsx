@@ -147,7 +147,9 @@ export function ValueLadderSelector({ strings, ladderAnchor }: ValueLadderSelect
       <div className="max-w-2xl mx-auto">
         <Card>
           <CardContent className="p-8">
-            <p className="text-sm font-medium text-leaf mb-1">{strings.resultRecommended}</p>
+            <p className="text-sm font-medium text-forest dark:text-leaf mb-1">
+              {strings.resultRecommended}
+            </p>
             <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-1">
               {strings.bands[rec.band]}
             </h3>
@@ -204,7 +206,7 @@ export function ValueLadderSelector({ strings, ladderAnchor }: ValueLadderSelect
                 </p>
                 <a
                   href={`#${ladderAnchor}`}
-                  className="text-sm font-semibold text-lavender hover:text-lavender/80 transition-colors"
+                  className="text-sm font-semibold text-purple-700 dark:text-purple-300 hover:underline underline-offset-4"
                 >
                   {strings.bands[rec.upsellBand]} — {strings.bandTaglines[rec.upsellBand]}
                 </a>
@@ -253,6 +255,7 @@ function SelectorProgress({ label, percent }: { label: string; percent: number }
       <div
         className="w-full bg-neutral-200 dark:bg-gray-800 rounded-full h-2"
         role="progressbar"
+        aria-label={label}
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
