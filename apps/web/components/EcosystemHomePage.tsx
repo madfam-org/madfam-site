@@ -7,10 +7,9 @@ import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
 import { Container, Button, AnimatedLogo, BrandParticles } from '@/components/ui';
 import { Badge } from '@/components/corporate/Badge';
 import { EcosystemLayerGrid } from '@/components/ecosystem/EcosystemLayerGrid';
-import { EcosystemFlowDiagram } from '@/components/ecosystem/EcosystemFlowDiagram';
 import { PersonaCards } from '@/components/ecosystem/PersonaCards';
 import { OfferPathRouter } from '@/components/ecosystem/OfferPathRouter';
-import { getOpenSourceSummary, getSelfServeNames } from '@/lib/data/platforms';
+import { getOpenSourceSummary } from '@/lib/data/platforms';
 import { BookingLauncher } from '@/components/booking/BookingLauncher';
 import { siteAttribution } from '@/lib/kalya-embed';
 
@@ -27,17 +26,14 @@ const MAKER_SERVICES = [
 // Ruling R27: every discovery-call CTA books on Kalya, not the contact form —
 // in-page through BookingLauncher, with Kalya's own page as the link fallback.
 const HERO_BOOKING = siteAttribution('home-hero');
-const TRACKS_BOOKING = siteAttribution('home-tracks');
 
 export function EcosystemHomePage() {
   const t = useTranslations('ecosystem.homepage');
   const tEco = useTranslations('ecosystem');
-  const tEng = useTranslations('corporate.engagementTracks');
   const tWhy = useTranslations('corporate.whyMadfam');
   const locale = useLocale() as Locale;
-  // Registry-derived facts for copy (C-010): which products are self-serve,
-  // and how many catalog products are AGPL-3.0. Never hand-typed.
-  const selfServeProducts = getSelfServeNames().join(', ');
+  // Registry-derived fact for copy (C-010): how many catalog products publish
+  // their code. Never hand-typed.
   const openSourceSummary = getOpenSourceSummary();
   const layerGridRef = useRef<HTMLElement>(null);
 
@@ -92,14 +88,14 @@ export function EcosystemHomePage() {
               <p className="text-xl md:text-2xl text-white/70">{t('hero.subtitle')}</p>
             </div>
 
-            {/* Dual-track CTA: self-serve (try platforms) vs white-glove (book) */}
+            {/* Book a call, or go to the platforms */}
             <div className="flex flex-col sm:flex-row gap-4 items-center">
               <BookingLauncher attribution={HERO_BOOKING} target="_blank">
                 <Button
                   size="lg"
                   className="bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold px-8 py-3 text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
                 >
-                  {tEng('whiteGlove.cta')}
+                  {t('hero.bookCta')}
                 </Button>
               </BookingLauncher>
 
@@ -107,10 +103,10 @@ export function EcosystemHomePage() {
                 variant="outline"
                 size="lg"
                 onClick={scrollToLayerGrid}
-                aria-label={tEng('selfServe.cta')}
+                aria-label={t('hero.platformsCta')}
                 className="border-2 border-lavender text-white hover:bg-lavender/10 px-8 py-3 text-lg font-semibold transition-all duration-300"
               >
-                {tEng('selfServe.cta')}
+                {t('hero.platformsCta')}
               </Button>
             </div>
           </div>
@@ -136,7 +132,9 @@ export function EcosystemHomePage() {
         </button>
       </section>
 
-      {/* ── 2. Offer Path Router ─────────────────────────────────────────── */}
+      {/* ── 2. Offer Path Router ─────────────────────────────────────────────
+           The home's one route model (ruling R58): four routes, and no second
+           set of "paths" or "ways to work with us" further down the page. ── */}
       <OfferPathRouter />
 
       {/* ── 3. Ecosystem Layer Grid ──────────────────────────────────────── */}
@@ -162,95 +160,14 @@ export function EcosystemHomePage() {
         </Container>
       </section>
 
-      {/* ── 3. Integration Flow Diagram ──────────────────────────────────── */}
-      <section
-        data-section="integration-flow"
-        aria-labelledby="flow-heading"
-        className="py-24 bg-gray-50 dark:bg-gray-900"
-      >
-        <Container>
-          <div className="text-center mb-14">
-            <h2
-              id="flow-heading"
-              className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4"
-            >
-              {t('threePaths.title')}
-            </h2>
-          </div>
-          <EcosystemFlowDiagram variant="full" />
-        </Container>
-      </section>
-
       {/* ── 4. Persona Cards ─────────────────────────────────────────────── */}
       <PersonaCards locale={locale} />
 
-      {/* ── 4b. Dual-track engagement (self-serve vs white-glove) ────────── */}
-      <section
-        data-section="engagement-tracks"
-        aria-labelledby="tracks-heading"
-        className="py-24 bg-white dark:bg-gray-950"
-      >
-        <Container>
-          <div className="text-center mb-12 max-w-3xl mx-auto">
-            <h2
-              id="tracks-heading"
-              className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4"
-            >
-              {tEng('title')}
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400">{tEng('subtitle')}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 flex flex-col">
-              <Badge
-                variant="program"
-                className="self-start mb-4 bg-leaf/10 text-forest dark:text-leaf border-leaf/20"
-              >
-                {tEng('selfServe.label')}
-              </Badge>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                {tEng('selfServe.title')}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6 flex-1">
-                {tEng('selfServe.description', { products: selfServeProducts })}
-              </p>
-              <Link href={getLocalizedUrl('products', locale)}>
-                <Button size="lg" className="w-full bg-leaf hover:bg-leaf/90 text-obsidian">
-                  {tEng('selfServe.cta')}
-                </Button>
-              </Link>
-            </div>
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 flex flex-col">
-              <Badge
-                variant="program"
-                className="self-start mb-4 bg-lavender/10 text-purple-700 dark:text-purple-300 border-lavender/20"
-              >
-                {tEng('whiteGlove.label')}
-              </Badge>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                {tEng('whiteGlove.title')}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6 flex-1">
-                {tEng('whiteGlove.description')}
-              </p>
-              <BookingLauncher attribution={TRACKS_BOOKING} target="_blank">
-                <Button
-                  size="lg"
-                  className="w-full bg-lavender hover:bg-lavender hover:brightness-95 text-white"
-                >
-                  {tEng('whiteGlove.cta')}
-                </Button>
-              </BookingLauncher>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── 4c. Why MADFAM? (specific embodiment, not slogans) ───────────── */}
+      {/* ── 5. Why MADFAM? (specific embodiment, not slogans) ───────────── */}
       <section
         data-section="why-madfam"
         aria-labelledby="why-heading"
-        className="py-24 bg-gray-50 dark:bg-gray-900"
+        className="py-24 bg-white dark:bg-gray-950"
       >
         <Container>
           <div className="text-center mb-12 max-w-3xl mx-auto">
@@ -266,7 +183,7 @@ export function EcosystemHomePage() {
             {(['sovereign', 'fullStack', 'mxGrounded', 'humanCreativity'] as const).map(key => (
               <div
                 key={key}
-                className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6"
+                className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6"
               >
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                   {tWhy(`${key}.title`)}
@@ -280,7 +197,7 @@ export function EcosystemHomePage() {
         </Container>
       </section>
 
-      {/* ── 5. Primavera Maker Node Highlight ────────────────────────────── */}
+      {/* ── 6. Primavera Maker Node Highlight ────────────────────────────── */}
       <section
         data-section="maker-node"
         aria-labelledby="maker-heading"
@@ -377,7 +294,7 @@ export function EcosystemHomePage() {
         </Container>
       </section>
 
-      {/* ── 6. Membership Value Prop (streamlined) ───────────────────────── */}
+      {/* ── 7. Membership Value Prop (streamlined) ───────────────────────── */}
       <section
         data-section="membership"
         aria-labelledby="membership-heading"
@@ -411,8 +328,8 @@ export function EcosystemHomePage() {
         </Container>
       </section>
 
-      {/* ── 7. (removed) Metrics bar: its two counters were not owned by the
-           registry and server-rendered "0" (R11, finding L1-017 / M1-007). ── */}
+      {/* No metrics bar here: its two counters were not owned by the registry
+           and server-rendered "0" (R11, finding L1-017 / M1-007). */}
 
       {/* ── 8. Final CTA ─────────────────────────────────────────────────── */}
       <section
@@ -445,7 +362,7 @@ export function EcosystemHomePage() {
                   <span className="mr-2" aria-hidden="true">
                     💻
                   </span>
-                  {t('threePaths.platforms.cta')}
+                  {t('finalCta.platformsCta')}
                 </Button>
               </Link>
 
@@ -457,7 +374,7 @@ export function EcosystemHomePage() {
                   <span className="mr-2" aria-hidden="true">
                     🔧
                   </span>
-                  {t('threePaths.maker.cta')}
+                  {t('finalCta.makerCta')}
                 </Button>
               </Link>
 
@@ -469,7 +386,7 @@ export function EcosystemHomePage() {
                   <span className="mr-2" aria-hidden="true">
                     🌱
                   </span>
-                  {t('threePaths.membership.cta')}
+                  {t('finalCta.membershipCta')}
                 </Button>
               </Link>
             </div>

@@ -46,6 +46,7 @@ function mergeRuntimeMessages(modules) {
     platformsRegistry: modules['platforms.registry'] || {},
     valueLadder: modules.valueLadder || {},
     nauta: modules.nauta || {},
+    company: modules.company || {},
   };
 }
 

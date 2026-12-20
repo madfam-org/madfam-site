@@ -204,15 +204,6 @@ export function getPlatformsByTrack(track: EngagementTrack): Platform[] {
   return PLATFORMS.filter(p => p.track === track);
 }
 
-/**
- * Self-serve flagships: production-ready, public sign-up, sit on top of an
- * obvious product domain. These are the headline self-serve stories featured
- * on the homepage and in the products grid's "self-serve" rail.
- */
-export function getSelfServeFlagships(): Platform[] {
-  return PLATFORMS.filter(p => p.track === 'self-serve' && !isComingSoon(p));
-}
-
 export function isComingSoon(platform: Platform): boolean {
   return platform.status === 'coming-soon' || platform.status === 'in-development';
 }
@@ -235,7 +226,7 @@ export function hasFreeTier(slug: string): boolean {
  * beta → "Beta", incubating → "Próximamente". Degraded products used to be
  * labelled "Acceso Anticipado", the same as beta.
  */
-export function lifecycleLabelKey(platform: Platform): string {
+export function lifecycleLabelKey(platform: Pick<Platform, 'lifecycle'>): string {
   return `shared.lifecycle.${platform.lifecycle}`;
 }
 
@@ -251,13 +242,6 @@ export function primaryCtaLabelKey(platform: Platform): string {
   if (platform.lifecycle === 'incubating') return lifecycleLabelKey(platform);
   if (platform.primaryCTA.type === 'external') return 'shared.visitPlatform';
   return platform.primaryCTA.labelKey;
-}
-
-/** Display names of the live self-serve products, in registry order. */
-export function getSelfServeNames(): string[] {
-  return getSelfServeFlagships()
-    .filter(p => p.status === 'production')
-    .map(p => p.name);
 }
 
 /** Licences the Open Source Initiative approves, as the registry spells them. */

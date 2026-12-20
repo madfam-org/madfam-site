@@ -16,7 +16,6 @@
     "title": "Todo Lo Que Obtienes",
     "subtitle": "Plataformas digitales + fabricación física, con modelos de acceso adecuados para cada producto.",
     "includedOnLaunch": "Incluido al lanzamiento",
-    "comingSoon": "Próximamente",
     "platformAccess": "Plataforma gestionada",
     "ecosystemAccess": "Acceso de ecosistema"
   },
@@ -94,25 +93,9 @@
   "homepage": {
     "hero": {
       "title": "Tecnología que devuelve más de lo que toma",
-      "subtitle": "Plataformas abiertas para creadores, makers y emprendedores construyendo el futuro de LATAM."
-    },
-    "threePaths": {
-      "title": "Tres Caminos al Ecosistema",
-      "platforms": {
-        "title": "Usa Nuestras Plataformas",
-        "description": "Plataformas abiertas para diseño, fabricación, finanzas, identidad e inteligencia.",
-        "cta": "Explorar Plataformas"
-      },
-      "maker": {
-        "title": "Hazlo Físico",
-        "description": "Impresión 3D, maquinado CNC y corte láser — del diseño digital a la realidad física.",
-        "cta": "Explorar Maker Node"
-      },
-      "membership": {
-        "title": "Únete al Ecosistema",
-        "description": "La membresía del ecosistema aún no está disponible; únete a la lista de espera y te avisamos cuando abra.",
-        "cta": "Unirme a la lista de espera"
-      }
+      "subtitle": "Plataformas abiertas para creadores, makers y emprendedores construyendo el futuro de LATAM.",
+      "platformsCta": "Ver nuestras plataformas",
+      "bookCta": "Agendar llamada de descubrimiento"
     },
     "platformShowcase": {
       "title": "Plataformas Abiertas para Creadores",
@@ -131,7 +114,10 @@
     },
     "finalCta": {
       "title": "¿Listo para construir algo que importa?",
-      "subtitle": "Elige tu camino al ecosistema MADFAM."
+      "subtitle": "Elige tu camino al ecosistema MADFAM.",
+      "platformsCta": "Explorar Plataformas",
+      "makerCta": "Explorar Maker Node",
+      "membershipCta": "Unirme a la lista de espera"
     },
     "personas": {
       "makers": {

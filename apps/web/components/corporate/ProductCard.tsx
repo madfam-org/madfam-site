@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge } from './Badge';
 import { siteLink } from '@/lib/ecosystem-links';
+import { LifecycleBadge } from '@/components/ecosystem/LifecycleBadge';
 import { SDGInlineBadge } from '@/components/SDGBadge';
+import type { Platform } from '@/lib/data/platforms';
 
 interface ProductCardProps {
   product: {
@@ -13,6 +15,7 @@ interface ProductCardProps {
     description: string;
     audience: string;
     badge: string;
+    lifecycle: Platform['lifecycle'];
     tiers?: string;
     primaryCta: {
       label: string;
@@ -35,9 +38,10 @@ export function ProductCard({ product }: ProductCardProps) {
     <div className="bg-white dark:bg-gray-900 border border-neutral-200 dark:border-gray-800 rounded-xl p-6 hover:border-neutral-300 dark:hover:border-gray-700 transition-colors">
       {/* Header */}
       <div className="mb-6">
-        <div className="flex items-start justify-between mb-3">
+        <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
           <h3 className="text-xl font-bold text-neutral-900 dark:text-white">{product.name}</h3>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <LifecycleBadge lifecycle={product.lifecycle} />
             {product.tiers && (
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-forest dark:text-leaf border border-leaf/20">
                 {product.tiers}

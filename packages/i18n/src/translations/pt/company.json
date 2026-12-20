@@ -1,0 +1,37 @@
+{
+  "story": {
+    "title": "O que fazemos, em uma frase",
+    "body": "Construímos plataformas que se sustentam sozinhas e ficam mais úteis juntas. Nós mesmos as operamos, sobre infraestrutura que controlamos, e publicamos o código sempre que podemos. A sede fica em Cuernavaca, Morelos; o alcance é a América Latina."
+  },
+  "house": {
+    "title": "Uma casa poliglota",
+    "body": "Nossos produtos têm nomes em espanhol, náuatle, sânscrito, latim e persa. Não é capricho: cada produto recebe o nome que sua essência pede, e a casa, em conjunto, se recusa a achatar seu gosto em um único idioma.",
+    "glossary": {
+      "dhanam": "“riqueza” em sânscrito",
+      "tezca": "“espelho” em náuatle",
+      "janua": "“porta” em latim",
+      "cotiza": "“cote” em espanhol, no imperativo"
+    }
+  },
+  "values": {
+    "title": "No que acreditamos",
+    "items": {
+      "giveBack": {
+        "title": "Devolver mais do que tomamos.",
+        "body": "O nome da promessa do site é também a régua com que medimos cada produto."
+      },
+      "truth": {
+        "title": "A verdade como porta de saída.",
+        "body": "Nenhuma afirmação é publicada se não pudermos defendê-la. Se algo é beta, diz beta."
+      },
+      "open": {
+        "title": "Aberto por padrão.",
+        "body": "Código público, formatos abertos e saídas sem castigo: use o nosso porque quer, não porque não pode sair."
+      },
+      "madeInMexico": {
+        "title": "Feito no México, sem asterisco.",
+        "body": "Conformidade, idioma e contexto locais de primeira classe, não como tradução tardia."
+      }
+    }
+  }
+}

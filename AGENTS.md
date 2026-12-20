@@ -35,6 +35,8 @@ redirect and should not become the source of truth again.
 ## Repo entrypoints
 
 - `README.md`
+- `PRODUCT.md` (who the site serves and what it must say; draft)
+- `DESIGN.md` (the visual system as built, and the chosen direction; draft)
 - `ECOSYSTEM.md`
 - `docs/`
 - `infra/`

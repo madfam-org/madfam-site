@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
-import { Badge } from '@/components/corporate/Badge';
 import { PLATFORMS, hasFreeTier, isComingSoon } from '@/lib/data/platforms';
+import { LifecycleBadge } from './LifecycleBadge';
 
 interface PlatformGridProps {
   /** Optional heading override — defaults to the `ecosystem.platformGrid.title` translation */
@@ -48,18 +48,11 @@ export function PlatformGrid({ title }: PlatformGridProps = {}) {
                 {platform.icon}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
                   <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
                     {platform.name}
                   </h3>
-                  {comingSoon && (
-                    <Badge
-                      variant="program"
-                      className="text-[10px] bg-gray-100 dark:bg-gray-800 text-gray-500 border-gray-300"
-                    >
-                      {t('comingSoon')}
-                    </Badge>
-                  )}
+                  <LifecycleBadge lifecycle={platform.lifecycle} className="text-[10px]" />
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{platform.category}</p>
                 <div className="flex items-center gap-2">

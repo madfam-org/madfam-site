@@ -133,7 +133,6 @@ Three conversion paths into the MADFAM ecosystem:
 
 - **Primavera Maker Node** - Physical fabrication hub (3D printing, CNC, laser cutting)
 - **MADFAM Co-Labs** - Collaborations & co-creations
-- **Showtech** - Technology showcase & events (Coming Soon)
 
 ### Programs
 
