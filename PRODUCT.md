@@ -28,7 +28,7 @@ What each group weighs before acting is not recorded here, because nobody has co
 ## Product Purpose
 
 madfam.io is the company's site. It says what Innovaciones MADFAM is, what it believes and what it operates, and it sends
-each visitor to the right next place: a product's own domain, a conversation, the community or the company page.
+each visitor to the right next place: a product's own site, a conversation, the community or the company page.
 
 _(proposed)_ It works when a visitor can say who MADFAM is after one screen and leaves by the route that fits.
 
@@ -43,7 +43,7 @@ the Maker Node.
 ## Operating Context
 
 - Read in Spanish, English and Portuguese. Spanish is the source; the other two follow its meaning.
-- Products have their own domains. This site links out to them, and aims not to describe them a second time; nine still
+- Products have their own sites. This one links out to them, and aims not to describe them a second time; nine still
   have a detail page here.
 - Discovery calls are booked on Kalya, inside the page. The contact form stores the message for a person to answer.
 
@@ -62,13 +62,12 @@ projection (`apps/web/lib/data/projection.public.json`). Copy and code must not 
 - No licence is named by hand; the share of platforms that publish their code is computed (R57).
 - No sign-in (R42), and no public phone line (R47).
 
-**Technical:** Next.js (App Router), next-intl, Tailwind CSS v4 with tokens in `apps/web/app/globals.css`, a nonce-based
-content security policy, deployed on Enclii.
+**Technical:** Next.js (App Router), next-intl, Tailwind CSS v4 with tokens in `apps/web/app/globals.css` and the garden
+block's in `apps/web/components/home/garden.css`, a nonce-based content security policy, deployed on Enclii.
 
 **Open, and not to be filled in by an agent**
 
-- The final typefaces and palette of the chosen visual direction. The owner confirms them with the first page; see
-  `DESIGN.md`.
+- The typefaces and palette as the home uses them, until the owner approves that page; see `DESIGN.md`.
 - Which catalogue group each product belongs to: the registry does not record it yet.
 
 ## Brand Commitments
@@ -76,22 +75,22 @@ content security policy, deployed on Enclii.
 - **Name:** Innovaciones MADFAM in prose, MADFAM in capitals as the short form. The legal line is Innovaciones MADFAM
   S.A.S. de C.V. · Cuernavaca, Morelos, México.
 - **Voice, as the site already speaks:** «tú», plain words, facts over adjectives. If something is beta, it says beta.
-- **Values** (ruled; on the company page once its change lands): Devolver más de lo que tomamos · La verdad como puerta de salida · Abierto por defecto · Hecho en México, sin
-  asterisco.
+- **Values** (ruled; on the company page once its change lands): Devolver más de lo que tomamos · La verdad como puerta
+  de salida · Abierto por defecto · Hecho en México, sin asterisco.
 - **The polyglot house:** product names come from Spanish, Nahuatl, Sanskrit, Latin and Persian, each chosen for its
   product.
 - **Solarpunk** is public vocabulary (R100). The chosen look is Isometric Solarpunk Art Nouveau, a garden block on
-  hexagonal tiles (the owner's choice, 2026-12-20). It is not built yet.
+  hexagonal tiles (the owner's choice, 2026-12-20). The home is the first page built in it; see `DESIGN.md`.
 - **Mark:** `apps/web/public/assets/brand/madfam-logo.svg`, in green, purple and yellow with a neutral grey.
 
 ## Evidence on Hand
 
 - The registry projection: which products exist, which are in production, which publish their code.
 - Public repositories in the `madfam-org` GitHub organisation.
-- The products themselves, on their own domains.
+- The products themselves, on their own sites.
 
 **What this site does not publish, and nobody may invent:** client names, logos, testimonials or case studies (R85);
-client or user counts; impact metrics; team profiles; a founding year.
+client or user counts; measured impact figures; team profiles beyond the contact cards; a founding year.
 
 ## Product Principles
 
