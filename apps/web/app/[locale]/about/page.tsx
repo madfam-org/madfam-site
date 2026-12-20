@@ -81,7 +81,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-white text-white hover:bg-white hover:text-obsidian"
+                  className="bg-obsidian border-white text-white hover:bg-white hover:text-obsidian"
                 >
                   {t('cta.joinTeam')}
                 </Button>

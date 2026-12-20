@@ -322,7 +322,7 @@ export function Navbar() {
                       className={cn(
                         'relative py-2 text-base font-semibold transition-all duration-300',
                         item.highlight
-                          ? 'text-[var(--logo-green)] dark:text-sun'
+                          ? 'text-forest dark:text-sun'
                           : 'text-obsidian/90 dark:text-pearl/90 hover:text-obsidian dark:hover:text-pearl'
                       )}
                     >
