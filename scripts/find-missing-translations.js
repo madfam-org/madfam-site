@@ -37,6 +37,7 @@ function mergeRuntimeMessages(modules) {
     ...system,
     legal: modules.legal || {},
     cookies: modules.cookies || {},
+    accessibility: modules.accessibility || {},
     impact: modules.impact || {},
     ecosystem: modules.ecosystem || {},
     platforms: modules.platforms || {},

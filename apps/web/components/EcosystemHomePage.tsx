@@ -97,7 +97,7 @@ export function EcosystemHomePage() {
               <BookingLauncher attribution={HERO_BOOKING} target="_blank">
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold px-8 py-3 text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold px-8 py-3 text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
                 >
                   {tEng('whiteGlove.cta')}
                 </Button>
@@ -204,7 +204,7 @@ export function EcosystemHomePage() {
             <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 flex flex-col">
               <Badge
                 variant="program"
-                className="self-start mb-4 bg-leaf/10 text-leaf border-leaf/20"
+                className="self-start mb-4 bg-leaf/10 text-forest dark:text-leaf border-leaf/20"
               >
                 {tEng('selfServe.label')}
               </Badge>
@@ -215,7 +215,7 @@ export function EcosystemHomePage() {
                 {tEng('selfServe.description', { products: selfServeProducts })}
               </p>
               <Link href={getLocalizedUrl('products', locale)}>
-                <Button size="lg" className="w-full bg-leaf hover:bg-leaf/90 text-white">
+                <Button size="lg" className="w-full bg-leaf hover:bg-leaf/90 text-obsidian">
                   {tEng('selfServe.cta')}
                 </Button>
               </Link>
@@ -223,7 +223,7 @@ export function EcosystemHomePage() {
             <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 flex flex-col">
               <Badge
                 variant="program"
-                className="self-start mb-4 bg-lavender/10 text-lavender border-lavender/20"
+                className="self-start mb-4 bg-lavender/10 text-purple-700 dark:text-purple-300 border-lavender/20"
               >
                 {tEng('whiteGlove.label')}
               </Badge>
@@ -234,7 +234,7 @@ export function EcosystemHomePage() {
                 {tEng('whiteGlove.description')}
               </p>
               <BookingLauncher attribution={TRACKS_BOOKING} target="_blank">
-                <Button size="lg" className="w-full bg-lavender hover:bg-lavender/90 text-white">
+                <Button size="lg" className="w-full bg-lavender hover:brightness-95 text-white">
                   {tEng('whiteGlove.cta')}
                 </Button>
               </BookingLauncher>
@@ -287,7 +287,10 @@ export function EcosystemHomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
             <div>
               <div className="mb-4">
-                <Badge variant="program" className="bg-leaf/10 text-leaf border-leaf/20">
+                <Badge
+                  variant="program"
+                  className="bg-leaf/10 text-forest dark:text-leaf border-leaf/20"
+                >
                   {tEco('makerNode.title')}
                 </Badge>
               </div>
@@ -297,7 +300,9 @@ export function EcosystemHomePage() {
               >
                 {t('makerHighlight.title')}
               </h2>
-              <p className="text-xl text-leaf font-medium mb-4">{t('makerHighlight.subtitle')}</p>
+              <p className="text-xl text-forest dark:text-leaf font-medium mb-4">
+                {t('makerHighlight.subtitle')}
+              </p>
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
                 {t('makerHighlight.description')}
               </p>
@@ -309,11 +314,11 @@ export function EcosystemHomePage() {
                 <div>
                   <Badge
                     variant="program"
-                    className="bg-leaf text-white border-transparent text-xs mb-1"
+                    className="bg-leaf text-obsidian border-transparent text-xs mb-1"
                   >
                     {tEco('makerNode.discountHeadline')}
                   </Badge>
-                  <p className="text-sm font-semibold text-leaf">
+                  <p className="text-sm font-semibold text-forest dark:text-leaf">
                     {t('makerHighlight.memberDiscount')}
                   </p>
                 </div>
@@ -321,7 +326,7 @@ export function EcosystemHomePage() {
 
               <div className="mt-8">
                 <Link href={getLocalizedUrl('solutions.maker-node', locale)}>
-                  <Button size="lg" className="bg-leaf hover:bg-leaf/90 text-white">
+                  <Button size="lg" className="bg-leaf hover:bg-leaf/90 text-obsidian">
                     {tEco('makerNode.cta')}
                     <svg
                       className="w-4 h-4 ml-2"
@@ -392,7 +397,7 @@ export function EcosystemHomePage() {
                 <Link href={getLocalizedUrl('ecosystem', locale)}>
                   <Button
                     size="lg"
-                    className="bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold px-8 w-full sm:w-auto"
+                    className="bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold px-8 w-full sm:w-auto"
                   >
                     {t('membershipValue.cta')}
                   </Button>
@@ -456,7 +461,7 @@ export function EcosystemHomePage() {
               <Link href={getLocalizedUrl('ecosystem', locale)}>
                 <Button
                   size="lg"
-                  className="w-full bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
+                  className="w-full bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
                 >
                   <span className="mr-2" aria-hidden="true">
                     🌱

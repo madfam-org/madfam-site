@@ -121,7 +121,7 @@ function PersonaCard({
       {/* CTA link */}
       <Link
         href={persona.href(locale)}
-        className="inline-flex items-center gap-1 text-sm font-semibold text-leaf hover:text-leaf/80 transition-colors min-h-[44px]"
+        className="inline-flex items-center gap-1 text-sm font-semibold text-forest dark:text-leaf hover:underline underline-offset-4 transition-colors min-h-[44px]"
       >
         {cta}
         <svg

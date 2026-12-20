@@ -199,7 +199,7 @@ export function Footer() {
                 <p>
                   © {currentYear} {t('legal.entity.line')}. {t('common.footer.rights')}
                 </p>
-                <div className="flex gap-6">
+                <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                   <Link
                     href={`/${locale}/privacy`}
                     className="hover:text-gray-900 dark:hover:text-white transition-colors"
@@ -217,6 +217,12 @@ export function Footer() {
                     className="hover:text-gray-900 dark:hover:text-white transition-colors"
                   >
                     {t('footer.cookies')}
+                  </Link>
+                  <Link
+                    href={getLocalizedUrl('accessibility', locale)}
+                    className="hover:text-gray-900 dark:hover:text-white transition-colors"
+                  >
+                    {t('footer.accessibility')}
                   </Link>
                 </div>
               </div>

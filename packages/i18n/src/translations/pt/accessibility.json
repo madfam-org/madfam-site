@@ -1,0 +1,27 @@
+{
+  "title": "Acessibilidade",
+  "lastUpdated": "Última atualização: {date}",
+  "lastUpdatedDate": "20 de dezembro de 2026",
+  "intro": "Queremos que qualquer pessoa possa ler e usar este site. Aqui dizemos o que buscamos, como verificamos e o que sabemos que falta.",
+  "sections": {
+    "goal": {
+      "title": "O que buscamos",
+      "body": "Nossa referência são as Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2, nível AA. É a meta com a qual verificamos o site; não é uma certificação."
+    },
+    "testing": {
+      "title": "Como verificamos",
+      "body": "Cada proposta de mudança nas páginas passa por uma verificação automática das principais em espanhol e da página inicial em inglês, nos modos claro e escuro, em tamanho de computador e de celular. O português usa as mesmas páginas com outro texto e não tem uma verificação própria. Se aparecer um problema novo sério ou crítico, a verificação falha.",
+      "limits": "Uma ferramenta automática encontra apenas parte dos problemas. Ela não substitui a experiência de quem usa um leitor de tela ou outra tecnologia assistiva; por isso a sua mensagem nos ajuda."
+    },
+    "known": {
+      "title": "O que sabemos que falta",
+      "items": {
+        "booking": "O calendário para agendar uma chamada é carregado de outro domínio e nossa verificação não o cobre. Se você não conseguir usá-lo, escreva para nós."
+      }
+    },
+    "contact": {
+      "title": "Escreva para nós",
+      "body": "Se algo impede você de ler ou usar este site, escreva para <mail></mail>. Conte em qual página aconteceu e, se usar uma tecnologia assistiva, qual. Você também pode usar o <form>formulário de contato</form>."
+    }
+  }
+}

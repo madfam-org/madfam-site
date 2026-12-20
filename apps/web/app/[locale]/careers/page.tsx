@@ -66,7 +66,7 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
               >
                 {t('positions.cta')}
               </Link>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
                 {t('positions.microcopy')}
               </p>
             </Card>

@@ -104,7 +104,7 @@ export function EcosystemPage() {
               <Link href={`${getLocalizedUrl('contact', locale)}?intent=ecosystem-membership`}>
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold px-8 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold px-8 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
                 >
                   {t('hero.ctaPrimary')}
                 </Button>
@@ -179,7 +179,10 @@ export function EcosystemPage() {
             {/* Left: text content */}
             <div>
               <div className="mb-4">
-                <Badge variant="program" className="bg-leaf/10 text-leaf border-leaf/20">
+                <Badge
+                  variant="program"
+                  className="bg-leaf/10 text-forest dark:text-leaf border-leaf/20"
+                >
                   {t('makerNode.badge')}
                 </Badge>
               </div>
@@ -209,7 +212,7 @@ export function EcosystemPage() {
                   🌱
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-leaf mb-0.5">
+                  <p className="text-sm font-bold text-forest dark:text-leaf mb-0.5">
                     {t('makerNode.discountHeadline')}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -219,7 +222,7 @@ export function EcosystemPage() {
               </div>
 
               <Link href={getLocalizedUrl('solutions.maker-node', locale)}>
-                <Button size="lg" className="bg-leaf hover:bg-leaf/90 text-white font-semibold">
+                <Button size="lg" className="bg-leaf hover:bg-leaf/90 text-obsidian font-semibold">
                   {t('makerNode.cta')}
                   <svg
                     className="w-4 h-4 ml-2"
@@ -342,7 +345,7 @@ export function EcosystemPage() {
             {t('faq.moreQuestions')}{' '}
             <Link
               href={getLocalizedUrl('contact', locale)}
-              className="text-leaf font-medium hover:underline"
+              className="text-forest dark:text-leaf font-medium hover:underline"
             >
               {t('faq.contactLink')}
             </Link>
@@ -377,7 +380,7 @@ export function EcosystemPage() {
               <Link href={`${getLocalizedUrl('contact', locale)}?intent=ecosystem-membership`}>
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold px-10 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold px-10 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
                 >
                   {t('cta.primaryButton')}
                 </Button>
@@ -394,7 +397,7 @@ export function EcosystemPage() {
               </Link>
             </div>
 
-            <p className="mt-6 text-sm text-white/40">{t('cta.disclaimer')}</p>
+            <p className="mt-6 text-sm text-white/60">{t('cta.disclaimer')}</p>
           </div>
         </Container>
       </section>

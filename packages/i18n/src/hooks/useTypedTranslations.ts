@@ -17,6 +17,7 @@ export type TranslationNamespace =
   | 'blog'
   | 'caseStudies'
   | 'cookies'
+  | 'accessibility'
   | 'privacy'
   | 'terms';
 

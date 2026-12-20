@@ -120,10 +120,10 @@ export function Search() {
 
   const getTypeColor = (type: SearchResult['type']) => {
     const colors = {
-      service: 'text-sun bg-sun/10',
-      product: 'text-lavender bg-lavender/10',
-      page: 'text-leaf bg-leaf/10',
-      article: 'text-obsidian bg-obsidian/10',
+      service: 'text-amber-800 dark:text-sun bg-sun/10',
+      product: 'text-purple-700 dark:text-purple-300 bg-lavender/10',
+      page: 'text-forest dark:text-leaf bg-leaf/10',
+      article: 'text-obsidian dark:text-pearl bg-obsidian/10 dark:bg-white/10',
     };
     return colors[type];
   };

@@ -39,7 +39,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <h3 className="text-xl font-bold text-neutral-900 dark:text-white">{product.name}</h3>
           <div className="flex items-center gap-2">
             {product.tiers && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-leaf border border-leaf/20">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-forest dark:text-leaf border border-leaf/20">
                 {product.tiers}
               </span>
             )}

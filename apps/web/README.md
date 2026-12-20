@@ -87,7 +87,7 @@ API_SECRET=your-secret-key
 
 Locale-prefixed under `app/[locale]/`: `/`, `/ecosystem`, `/value-ladder`, `/platforms` and
 `/platforms/[slug]`, `/products`, `/solutions` (plus `/solutions/maker-node`, `/solutions/colabs`),
-`/programs`, `/nauta`, `/impact`, `/about`, `/careers`, `/contact`, `/privacy`, `/terms`, `/cookies`
+`/programs`, `/nauta`, `/impact`, `/about`, `/careers`, `/contact`, `/privacy`, `/terms`, `/cookies`, `/accessibility`
 and `/unsubscribe`. Removed routes (`/assessment`, `/calculator`, `/estimator`, `/blog`,
 `/case-studies`, `/showcase`, `/services` and others) redirect; see `next.config.js`.
 

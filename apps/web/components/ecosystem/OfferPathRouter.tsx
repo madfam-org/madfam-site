@@ -70,7 +70,7 @@ export function OfferPathRouter(): React.ReactElement {
                 </p>
 
                 <div className="mt-6 rounded-2xl border border-white/10 bg-black/15 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/65">
                     {t('section.bestFor')}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-white/75">

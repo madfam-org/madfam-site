@@ -73,7 +73,7 @@ export function PlatformGrid({ title }: PlatformGridProps = {}) {
                     </span>
                   )}
                   {comingSoon && (
-                    <span className="text-[10px] text-gray-400 italic">
+                    <span className="text-[10px] text-gray-600 dark:text-gray-400 italic">
                       {t('includedOnLaunch')}
                     </span>
                   )}
@@ -112,9 +112,9 @@ export function PlatformGrid({ title }: PlatformGridProps = {}) {
                 {tMaker('title')}
               </h3>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{tMaker('badge')}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">{tMaker('badge')}</p>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-leaf border border-leaf/20">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-forest dark:text-leaf border border-leaf/20">
                 {tMaker('discount')}
               </span>
             </div>

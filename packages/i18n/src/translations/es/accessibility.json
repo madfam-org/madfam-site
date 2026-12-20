@@ -1,0 +1,27 @@
+{
+  "title": "Accesibilidad",
+  "lastUpdated": "Última actualización: {date}",
+  "lastUpdatedDate": "20 de diciembre de 2026",
+  "intro": "Queremos que cualquier persona pueda leer y usar este sitio. Aquí decimos qué buscamos, cómo lo revisamos y qué sabemos que falta.",
+  "sections": {
+    "goal": {
+      "title": "Qué buscamos",
+      "body": "Nuestra referencia son las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA. Es la meta con la que revisamos el sitio; no es una certificación."
+    },
+    "testing": {
+      "title": "Cómo lo revisamos",
+      "body": "Cada propuesta de cambio en las páginas pasa por una revisión automática de las principales en español y de la portada en inglés, en modo claro y oscuro, en tamaño de escritorio y de teléfono. El portugués usa las mismas páginas con otro texto y no tiene una revisión propia. Si aparece un problema nuevo serio o crítico, la revisión falla.",
+      "limits": "Una herramienta automática encuentra solo una parte de los problemas. No sustituye la experiencia de quien usa un lector de pantalla u otra tecnología de apoyo; por eso nos sirve que nos escribas."
+    },
+    "known": {
+      "title": "Lo que sabemos que falta",
+      "items": {
+        "booking": "El calendario para agendar una llamada se carga desde otro dominio y nuestra revisión no lo cubre. Si no puedes usarlo, escríbenos."
+      }
+    },
+    "contact": {
+      "title": "Escríbenos",
+      "body": "Si algo no te deja leer o usar este sitio, escribe a <mail></mail>. Cuéntanos en qué página pasó y, si usas una tecnología de apoyo, cuál. También puedes usar el <form>formulario de contacto</form>."
+    }
+  }
+}
