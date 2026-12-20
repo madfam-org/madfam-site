@@ -1,7 +1,5 @@
 {
   "purpose": "We build intelligent manufacturing and digital systems that turn efficiency and circularity into measurable, regenerative impact.",
-  "mission": "To democratize AI and advanced manufacturing across LATAM—accelerating productivity, circular material flows, and trustworthy data practices—so every project delivers business value and measurable social and environmental gains.",
-  "vision": "An industrial ecosystem in Latin America that is net-positive—where AI amplifies human creativity, supply chains regenerate local economies, and materials cycle with near-zero waste.",
   "pillars": {
     "circularity": {
       "title": "Circular by Design",
@@ -115,7 +113,7 @@
     },
     "hero": {
       "title": "Our Solutions",
-      "subtitle": "Physical fabrication, collaborative innovation, and entertainment technology — powered by the MADFAM ecosystem",
+      "subtitle": "Physical fabrication and collaborative innovation — powered by the MADFAM ecosystem",
       "badge": "Solutions"
     },
     "meta": {
@@ -348,21 +346,5 @@
   "research": {
     "title": "Research & Incubation",
     "description": "Beyond our core products, MADFAM operates research initiatives in legal-tech, electrochemistry, community logistics, and more. Not every project becomes a product—but every project teaches us something."
-  },
-  "engagementTracks": {
-    "title": "Two ways to work with us",
-    "subtitle": "Pick the path that fits — or run both in parallel.",
-    "selfServe": {
-      "label": "Self-serve",
-      "title": "Try our platforms today",
-      "description": "Sign up directly on {products}. Each page says whether the platform offers a free tier or a trial. No call to book.",
-      "cta": "See our platforms"
-    },
-    "whiteGlove": {
-      "label": "White-glove",
-      "title": "Talk to a strategist",
-      "description": "Embedded vCTO, custom integration of MADFAM platforms, transformation programs. Book a working session with a senior partner.",
-      "cta": "Book a discovery call"
-    }
   }
 }

@@ -36,11 +36,10 @@ describe('Impact & SDG Features', () => {
         const commonContent = JSON.parse(fs.readFileSync(commonPath, 'utf-8'));
         expect(commonContent.nav).toHaveProperty('impact');
 
-        // Check corporate.json has purpose, mission, vision, pillars
+        // Check corporate.json has purpose and pillars (the mission and vision
+        // statements were ruled off, see company-copy.test.ts)
         const corporateContent = JSON.parse(fs.readFileSync(corporatePath, 'utf-8'));
         expect(corporateContent).toHaveProperty('purpose');
-        expect(corporateContent).toHaveProperty('mission');
-        expect(corporateContent).toHaveProperty('vision');
         expect(corporateContent).toHaveProperty('pillars');
       });
     });

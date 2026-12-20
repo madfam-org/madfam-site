@@ -1,0 +1,37 @@
+{
+  "story": {
+    "title": "What we do, in one sentence",
+    "body": "We build platforms that stand on their own and become more useful together. We operate them ourselves, on infrastructure we control, and we publish the code whenever we can. We are based in Cuernavaca, Morelos; our reach is Latin America."
+  },
+  "house": {
+    "title": "A polyglot house",
+    "body": "Our products have names in Spanish, Nahuatl, Sanskrit, Latin and Persian. It is not a whim: each product gets the name its essence asks for, and the house, as a whole, refuses to flatten its taste into a single language.",
+    "glossary": {
+      "dhanam": "“wealth” in Sanskrit",
+      "tezca": "“mirror” in Nahuatl",
+      "janua": "“door” in Latin",
+      "cotiza": "Spanish for “quote it”, in the imperative"
+    }
+  },
+  "values": {
+    "title": "What we believe",
+    "items": {
+      "giveBack": {
+        "title": "Give back more than we take.",
+        "body": "The name of the site's promise is also the measure we hold every product to."
+      },
+      "truth": {
+        "title": "Truth as our way out.",
+        "body": "We publish no claim we cannot defend. If something is beta, it says beta."
+      },
+      "open": {
+        "title": "Open by default.",
+        "body": "Public code, open formats and exits without penalty: use ours because you want to, not because you can't leave."
+      },
+      "madeInMexico": {
+        "title": "Made in Mexico, no asterisk.",
+        "body": "Local compliance, language and context are first-class, not a late translation."
+      }
+    }
+  }
+}
