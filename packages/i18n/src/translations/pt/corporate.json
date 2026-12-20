@@ -348,21 +348,5 @@
   "research": {
     "title": "Pesquisa e Incubação",
     "description": "Além de nossos produtos principais, a MADFAM opera iniciativas de pesquisa em legal-tech, eletroquímica, logística comunitária e mais. Nem todo projeto se torna um produto—mas cada projeto nos ensina algo."
-  },
-  "engagementTracks": {
-    "title": "Duas formas de trabalhar conosco",
-    "subtitle": "Escolha o caminho que faz sentido — ou use os dois em paralelo.",
-    "selfServe": {
-      "label": "Self-service",
-      "title": "Experimente nossas plataformas hoje",
-      "description": "Cadastre-se diretamente em {products}. Cada página indica se a plataforma oferece plano gratuito ou teste. Sem agendar chamada.",
-      "cta": "Ver nossas plataformas"
-    },
-    "whiteGlove": {
-      "label": "White-glove",
-      "title": "Fale com um estrategista",
-      "description": "vCTO integrado, integração sob medida das plataformas MADFAM, programas de transformação. Agende uma sessão de trabalho com um sócio sênior.",
-      "cta": "Agendar chamada de descoberta"
-    }
   }
 }
