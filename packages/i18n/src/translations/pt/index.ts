@@ -14,6 +14,7 @@ import platforms from './platforms.json';
 import platformsRegistry from './platforms.registry.json';
 import valueLadder from './valueLadder.json';
 import nauta from './nauta.json';
+import company from './company.json';
 
 export default {
   common,
@@ -32,4 +33,5 @@ export default {
   platformsRegistry,
   valueLadder,
   nauta,
+  company,
 };
