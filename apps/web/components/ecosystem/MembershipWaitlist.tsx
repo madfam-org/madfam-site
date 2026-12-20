@@ -34,13 +34,15 @@ export function MembershipWaitlist() {
           <Link href={`${getLocalizedUrl('contact', locale)}?intent=ecosystem-membership`}>
             <Button
               size="lg"
-              className="w-full bg-gradient-to-r from-leaf to-lavender hover:from-leaf/90 hover:to-lavender/90 text-white font-semibold"
+              className="w-full bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold"
             >
               {t('cta')}
             </Button>
           </Link>
 
-          <p className="text-center text-xs text-gray-400 mt-3">{t('waitlistNote')}</p>
+          <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-3">
+            {t('waitlistNote')}
+          </p>
         </div>
       </div>
     </div>

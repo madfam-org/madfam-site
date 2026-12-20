@@ -468,6 +468,7 @@ export class SEOService {
       route('/privacy', 0.3, 'yearly'),
       route('/terms', 0.3, 'yearly'),
       route('/cookies', 0.3, 'yearly'),
+      route('/accessibility', 0.3, 'yearly'),
     ];
 
     // Every catalog platform with an in-site detail page. Platforms whose

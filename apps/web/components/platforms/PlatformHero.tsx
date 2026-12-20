@@ -165,9 +165,9 @@ export function PlatformHero({ platform, i18nKey, locale }: PlatformHeroProps) {
                 key={metricKey}
                 className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm px-6 py-5"
               >
-                <p className={cn('text-2xl sm:text-3xl font-bold', platform.accentColor.text)}>
-                  {value}
-                </p>
+                {/* White, not the accent: this hero is dark in both themes, and
+                    the accent's light-theme shade is too dark on it. */}
+                <p className="text-2xl sm:text-3xl font-bold text-white">{value}</p>
                 <p className="text-sm text-gray-400 mt-1 capitalize">{metricKey}</p>
               </div>
             ))}

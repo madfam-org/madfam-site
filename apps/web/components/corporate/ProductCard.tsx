@@ -43,7 +43,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex flex-wrap items-center gap-2">
             <LifecycleBadge lifecycle={product.lifecycle} />
             {product.tiers && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-leaf border border-leaf/20">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-leaf/10 text-forest dark:text-leaf border border-leaf/20">
                 {product.tiers}
               </span>
             )}

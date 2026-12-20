@@ -50,7 +50,7 @@ const ACCENTS: Record<OfferPathId, OfferPath['accent']> = {
   ecosystem: {
     ring: 'border-lavender/35 hover:border-lavender/75',
     gradient: 'from-lavender/25 via-lavender/5 to-transparent',
-    text: 'text-lavender',
+    text: 'text-purple-300',
     dot: 'bg-lavender',
     glow: 'group-hover:shadow-lavender/20',
   },

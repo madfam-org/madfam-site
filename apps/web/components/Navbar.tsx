@@ -322,7 +322,7 @@ export function Navbar() {
                       className={cn(
                         'relative py-2 text-base font-semibold transition-all duration-300',
                         item.highlight
-                          ? 'text-[var(--logo-green)] dark:text-sun'
+                          ? 'text-forest dark:text-sun'
                           : 'text-obsidian/90 dark:text-pearl/90 hover:text-obsidian dark:hover:text-pearl'
                       )}
                     >
@@ -418,7 +418,7 @@ export function Navbar() {
                       {item.dropdown.map(section => (
                         <div key={section.title} className="mb-3">
                           {section.title && (
-                            <div className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mt-2 mb-1 px-1">
+                            <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mt-2 mb-1 px-1">
                               {section.title}
                             </div>
                           )}
@@ -433,7 +433,9 @@ export function Navbar() {
                               <div>
                                 <div className="font-medium">{subItem.name}</div>
                                 {subItem.description && (
-                                  <div className="text-xs text-gray-500">{subItem.description}</div>
+                                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                                    {subItem.description}
+                                  </div>
                                 )}
                               </div>
                             </Link>

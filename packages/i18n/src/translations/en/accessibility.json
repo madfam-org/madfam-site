@@ -1,0 +1,28 @@
+{
+  "title": "Accessibility",
+  "lastUpdated": "Last updated: {date}",
+  "lastUpdatedDate": "20 December 2026",
+  "intro": "We want anyone to be able to read and use this site. Here we say what we aim for, how we check it and what we know is missing.",
+  "sections": {
+    "goal": {
+      "title": "What we aim for",
+      "body": "Our reference is the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. It is the goal we check the site against; it is not a certification."
+    },
+    "testing": {
+      "title": "How we check it",
+      "body": "Every proposed change to the pages goes through an automated check of the main ones in Spanish and the home page in English, in light and dark mode, at desktop and phone size. Portuguese uses the same pages with different text and does not have a check of its own. If a new serious or critical problem appears, the check fails.",
+      "limits": "An automated tool finds only some of the problems. It does not replace the experience of someone who uses a screen reader or other assistive technology, which is why it helps us when you write."
+    },
+    "known": {
+      "title": "What we know is missing",
+      "items": {
+        "nestedButtons": "Some buttons sit inside a link. With a keyboard or a screen reader you may meet them twice in a row.",
+        "booking": "The calendar for booking a call loads from another domain and our check does not cover it. If you cannot use it, write to us."
+      }
+    },
+    "contact": {
+      "title": "Write to us",
+      "body": "If something keeps you from reading or using this site, write to <mail></mail>. Tell us which page it happened on and, if you use assistive technology, which one. You can also use the <form>contact form</form>."
+    }
+  }
+}

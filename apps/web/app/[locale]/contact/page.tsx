@@ -69,7 +69,10 @@ export default async function ContactPage({
                     </div>
                     <div>
                       <p className="font-medium">{t('common.metadata.email')}</p>
-                      <a href="mailto:hola@madfam.io" className="text-lavender hover:underline">
+                      <a
+                        href="mailto:hola@madfam.io"
+                        className="text-purple-700 dark:text-purple-300 hover:underline"
+                      >
                         hola@madfam.io
                       </a>
                     </div>
@@ -100,7 +103,7 @@ export default async function ContactPage({
                 <BookingLauncher
                   attribution={DISCOVERY_CALL_BOOKING}
                   target="_blank"
-                  className="inline-flex items-center text-lavender font-medium hover:underline"
+                  className="inline-flex items-center text-purple-700 dark:text-purple-300 font-medium hover:underline"
                 >
                   {t('contact.immediateHelp.scheduleCall')}
                 </BookingLauncher>

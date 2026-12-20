@@ -22,7 +22,8 @@ export type RouteKey =
   | 'careers'
   | 'privacy'
   | 'terms'
-  | 'cookies';
+  | 'cookies'
+  | 'accessibility';
 
 // Public path for each route, per locale.
 //
@@ -136,6 +137,11 @@ const routes: Record<RouteKey, Record<Locale, string>> = {
     en: '/cookies',
     es: '/cookies',
     pt: '/cookies',
+  },
+  accessibility: {
+    en: '/accessibility',
+    es: '/accessibility',
+    pt: '/accessibility',
   },
 };
 
