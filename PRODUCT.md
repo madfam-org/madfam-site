@@ -15,12 +15,12 @@ web
 
 ## Users
 
-People arrive at madfam.io for one of four reasons, and the home page offers one route for each (ruling R58). The site
-does not ask who they are; it asks what brings them here.
+People arrive at madfam.io for one of four reasons, and the home page offers a route for each (ruling R58). The question
+the site puts to them is what brings them here, not who they are.
 
 - **Use a platform.** A tool that is ready today, reached without booking a call.
 - **Build with MADFAM.** A company that needs more than a tool: strategy, a pilot and scale.
-- **Join the ecosystem.** Makers, students and community.
+- **Join the ecosystem.** Makers and community.
 - **Partner, invest or write about us.** People who want to know who MADFAM is and how it works.
 
 What each group weighs before acting is not recorded here, because nobody has confirmed it yet.
@@ -52,7 +52,7 @@ the Maker Node.
 **Facts come from the registry.** Product names, lifecycle, domains, licences and counts are generated from the vendored
 projection (`apps/web/lib/data/projection.public.json`). Copy and code must not retype them. Some older copy still does.
 
-**Standing rules for every page**
+**Standing rules for every page** (ruled; not all of them are built yet)
 
 - The home has one route model, the four routes, and no second set of paths (R58).
 - Catalogue groups are named for what they help a person do: Crear, Vender y operar, Cumplir, Infraestructura. Badges
@@ -76,12 +76,12 @@ content security policy, deployed on Enclii.
 - **Name:** Innovaciones MADFAM in prose, MADFAM in capitals as the short form. The legal line is Innovaciones MADFAM
   S.A.S. de C.V. · Cuernavaca, Morelos, México.
 - **Voice, as the site already speaks:** «tú», plain words, facts over adjectives. If something is beta, it says beta.
-- **Values:** Devolver más de lo que tomamos · La verdad como puerta de salida · Abierto por defecto · Hecho en México, sin
+- **Values** (ruled; on the company page once its change lands): Devolver más de lo que tomamos · La verdad como puerta de salida · Abierto por defecto · Hecho en México, sin
   asterisco.
 - **The polyglot house:** product names come from Spanish, Nahuatl, Sanskrit, Latin and Persian, each chosen for its
   product.
-- **Solarpunk** is public vocabulary (R100). The site's look is Isometric Solarpunk Art Nouveau, a garden block on
-  hexagonal tiles (the owner's choice, 2026-12-20).
+- **Solarpunk** is public vocabulary (R100). The chosen look is Isometric Solarpunk Art Nouveau, a garden block on
+  hexagonal tiles (the owner's choice, 2026-12-20). It is not built yet.
 - **Mark:** `apps/web/public/assets/brand/madfam-logo.svg`, in green, purple and yellow with a neutral grey.
 
 ## Evidence on Hand
@@ -105,7 +105,7 @@ _(proposed, for the owner to keep, change or strike)_
 ## Accessibility & Inclusion
 
 - The target is WCAG 2.2 level AA, in all three languages and in light and dark.
-- `apps/web/e2e/accessibility-matrix.spec.ts` blocks any new serious or critical finding on eleven Spanish routes and the
-  English home, in light and dark, at two widths. It covers no Portuguese route. Its baseline may only shrink.
+- `apps/web/e2e/accessibility-matrix.spec.ts` blocks any new serious or critical finding on the main Spanish routes
+  and the English home, in light and dark, at two widths. It covers no Portuguese route. Its baseline may only shrink.
 - Required of new work, and not proven by a check today: every control works from the keyboard, motion respects the
   visitor's setting, and nothing is said by colour alone.

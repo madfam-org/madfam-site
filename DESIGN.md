@@ -58,11 +58,13 @@ spacing:
 
 **Creative North Star: "The Garden Block"** (Isometric Solarpunk Art Nouveau, chosen 2026-12-20, not built yet).
 
-A small solarpunk town on isometric **hexagonal** tiles, one building to a tile. It grows from the mark: an isometric
-cube, whose outline is a hexagon, with the sun on its top face, thick rounded black lines, and a purple and a green
-heart. The curves of Art Nouveau live in the arches, domes, plants and paths, and the solar cells are drawn as part of
-the architecture. The sketch he chose sets titles in Amarante and text in Figtree, on the mark's own colours; both are
-confirmed or changed when the first page is designed.
+What is decided is the style, the garden block and the **hexagonal** tiles, seen in isometric view. It grows from the
+mark: an isometric cube, whose outline is a hexagon, with the sun on its top face, MADFAM written across its two sides,
+thick rounded black lines, and a purple and a green heart.
+
+The rest comes from the sketch he chose and is confirmed or changed when the first page is designed: one building to a
+tile, hexagonal buildings, arches and domes, solar cells as part of the roofs and plants, titles in Amarante, text in
+Figtree, and the mark's own colours.
 
 Today the home opens on a full-height near-black hero with scattered dots, blurred glows and a three-colour gradient across the
 headline. Below it, white and pale-grey bands hold grids of rounded cards, most with an emoji as the icon. The other
@@ -109,7 +111,8 @@ Two palettes are in use: the mark's, and a brighter set the interface calls its 
 | The mark's green | 4.9:1    | 4.7:1    | 3.9:1       |
 
 **The Leaf on Light Rule.** Leaf must not carry text on a light surface or sit under white text: it measures 2.0:1
-against white and body text needs 4.5:1. The mark's green or obsidian text does that job. Lavender falls just short of
+against white and body text needs 4.5:1. On white or pearl, the mark's green or obsidian text does
+that job; on a tinted surface the green has to be a step darker. Lavender falls just short of
 4.5:1 on pearl and on obsidian, so there it is for large text only.
 
 ## Typography
@@ -152,7 +155,7 @@ Buttons and inputs 8px, cards 12px to 16px, some panels 24px, badges fully round
   pointer or keyboard.
 - **Forms** (`components/LeadForm.tsx`): labelled fields, inline errors, and a status message announced to screen readers.
 - **Hero decoration** (`components/ui/BrandParticles.tsx`, `AnimatedLogo.tsx`): dots placed at random, which do not move,
-  and a drawn circle with an M. A pulsing glow and a bouncing scroll cue do move, and both stop under reduced motion.
+  and three concentric circles with an M, which pulse. A pulsing glow and a bouncing scroll cue do move, and both stop under reduced motion.
 - **Product accents** (`lib/data/platforms.presentation.ts`): one colour per product, kept by hand in this repository,
   used on cards, icons, glows and comparison tables.
 
@@ -163,8 +166,8 @@ Buttons and inputs 8px, cards 12px to 16px, some panels 24px, badges fully round
 - **Do** put tokens in the `@theme` block of `apps/web/app/globals.css`. `tailwind.config.ts` is not read.
 - **Do** check every change in light and dark, at 1440 px and 390 px, in Spanish, English and Portuguese.
 - **Do** keep text at 4.5:1 or better, and large text at 3:1 or better, on the surface it sits on.
-- **Do** keep the gates as they are: the accessibility matrix and the bundle-size budget block a change; the Lighthouse
-  performance score warns.
+- **Do** keep the gates as they are: the accessibility matrix, the Lighthouse accessibility score and the bundle-size budget
+  block a change; the Lighthouse performance score warns.
 
 ### Don't:
 
