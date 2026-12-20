@@ -175,7 +175,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* CTA Section */}
       <section className="section">
         <Container>
-          <div className="bg-gradient-to-br from-lavender to-sun rounded-3xl p-12 text-center text-white">
+          <div className="bg-gradient-to-br from-lavender to-(--logo-purple) rounded-3xl p-12 text-center text-white">
             <Heading level={2} className="text-white mb-8">
               {t('cta.title')}
             </Heading>
@@ -189,7 +189,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-white text-white hover:bg-white hover:text-lavender"
+                  className="border-white text-white hover:bg-white hover:text-(--logo-purple)"
                 >
                   {t('cta.viewOpportunities')}
                 </Button>
