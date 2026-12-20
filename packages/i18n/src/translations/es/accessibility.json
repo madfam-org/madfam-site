@@ -16,6 +16,7 @@
     "known": {
       "title": "Lo que sabemos que falta",
       "items": {
+        "nestedButtons": "Algunos botones están dentro de un enlace. Con el teclado o con un lector de pantalla puedes encontrarlos dos veces seguidas.",
         "booking": "El calendario para agendar una llamada se carga desde otro dominio y nuestra revisión no lo cubre. Si no puedes usarlo, escríbenos."
       }
     },

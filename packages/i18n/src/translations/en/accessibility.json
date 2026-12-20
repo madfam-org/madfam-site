@@ -16,6 +16,7 @@
     "known": {
       "title": "What we know is missing",
       "items": {
+        "nestedButtons": "Some buttons sit inside a link. With a keyboard or a screen reader you may meet them twice in a row.",
         "booking": "The calendar for booking a call loads from another domain and our check does not cover it. If you cannot use it, write to us."
       }
     },

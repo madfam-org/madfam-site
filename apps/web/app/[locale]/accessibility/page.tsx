@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
 // the checks this repository runs: e2e/accessibility-matrix.spec.ts and
 // e2e/accessibility.spec.ts. If those change, or an entry is added to or taken
 // out of a11y-baseline.json, update the copy and its date in the same change.
-const KNOWN_GAPS = ['booking'] as const;
+const KNOWN_GAPS = ['nestedButtons', 'booking'] as const;
 const MAILBOX = 'hola@madfam.io';
 
 export default async function AccessibilityPage({ params }: Props) {
