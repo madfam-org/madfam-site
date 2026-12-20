@@ -113,7 +113,7 @@
     },
     "hero": {
       "title": "Nuestras Soluciones",
-      "subtitle": "Fabricación física, innovación colaborativa y tecnología de entretenimiento — impulsadas por el ecosistema MADFAM",
+      "subtitle": "Fabricación física e innovación colaborativa — impulsadas por el ecosistema MADFAM",
       "badge": "Soluciones"
     },
     "meta": {
@@ -346,21 +346,5 @@
   "research": {
     "title": "Investigación e Incubación",
     "description": "Más allá de nuestros productos principales, MADFAM opera iniciativas de investigación en legal-tech, electroquímica, logística comunitaria y más. No todo proyecto se convierte en producto—pero cada proyecto nos enseña algo."
-  },
-  "engagementTracks": {
-    "title": "Dos formas de trabajar con nosotros",
-    "subtitle": "Elige el camino que te encaja — o usa ambos en paralelo.",
-    "selfServe": {
-      "label": "Self-service",
-      "title": "Prueba nuestras plataformas hoy",
-      "description": "Date de alta directamente en {products}. Cada página indica si la plataforma ofrece capa gratuita o prueba. Sin agendar llamada.",
-      "cta": "Ver nuestras plataformas"
-    },
-    "whiteGlove": {
-      "label": "White-glove",
-      "title": "Habla con un estratega",
-      "description": "vCTO integrado, integración a medida de las plataformas MADFAM, programas de transformación. Agenda una sesión de trabajo con un socio senior.",
-      "cta": "Agendar llamada de descubrimiento"
-    }
   }
 }

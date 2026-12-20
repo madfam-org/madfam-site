@@ -165,7 +165,7 @@ If yes, describe migration path:
 
 **For MADFAM Team:**
 
-- Business Unit: [ ] Co-Labs [ ] Showtech [ ] General
+- Business Unit: [ ] Co-Labs [ ] General
 - Product: [ ] Selva [ ] Dhanam [ ] Cotiza [ ] Forgesight [ ] Avala [ ] Factlas [ ] None
 - Sprint:
 - Estimated effort:
