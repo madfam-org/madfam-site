@@ -2,6 +2,7 @@ import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Container, Heading, Button } from '@/components/ui';
+import { getPlatformBySlug } from '@/lib/data/platforms';
 import { routeMetadata } from '@/lib/page-metadata';
 
 // The /about server render failed in production (finding C-022): the team grid
@@ -18,38 +19,26 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return routeMetadata(locale, 'about', '/about');
 }
 
+// Copy deck §6.2 to §6.4 (rulings R60 and MW-3): the story, the polyglot house
+// and the values, with no mission or vision statement. The strings have a
+// message bundle of their own, `company`, so they can move to the registry
+// without touching this page.
+
+/** The deck's four name examples. The names themselves come from the registry. */
+const NAME_EXAMPLES = [
+  { key: 'dhanam', slug: 'dhanam' },
+  { key: 'tezca', slug: 'tezca' },
+  { key: 'janua', slug: 'janua' },
+  { key: 'cotiza', slug: 'cotiza-studio' },
+] as const;
+
+const VALUES = ['giveBack', 'truth', 'open', 'madeInMexico'] as const;
+
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations('about');
-  const corporateT = await getTranslations('corporate');
+  const companyT = await getTranslations('company');
   const currentLocale = locale as Locale;
-
-  const pillars = [
-    {
-      icon: '♾️',
-      key: 'circularity',
-      title: corporateT('pillars.circularity.title'),
-      description: corporateT('pillars.circularity.body'),
-    },
-    {
-      icon: '📍',
-      key: 'traceability',
-      title: corporateT('pillars.traceability.title'),
-      description: corporateT('pillars.traceability.body'),
-    },
-    {
-      icon: '🔐',
-      key: 'ethicalData',
-      title: corporateT('pillars.ethicalData.title'),
-      description: corporateT('pillars.ethicalData.body'),
-    },
-    {
-      icon: '🌎',
-      key: 'latamTalent',
-      title: corporateT('pillars.latamTalent.title'),
-      description: corporateT('pillars.latamTalent.body'),
-    },
-  ];
 
   return (
     <main className="min-h-screen">
@@ -91,55 +80,77 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </Container>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="section">
+      {/* Story — deck §6.2 */}
+      <section className="section" aria-labelledby="about-story-heading">
         <Container>
-          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            <div className="text-center md:text-left">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-lavender/10 mb-6">
-                <span className="text-3xl">🎯</span>
-              </div>
-              <Heading level={3} className="mb-4">
-                {t('mission.title')}
-              </Heading>
-              <p className="text-lg text-obsidian/70 dark:text-pearl/70">{corporateT('mission')}</p>
-            </div>
-            <div className="text-center md:text-left">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-sun/10 mb-6">
-                <span className="text-3xl">👁️</span>
-              </div>
-              <Heading level={3} className="mb-4">
-                {t('vision.title')}
-              </Heading>
-              <p className="text-lg text-obsidian/70 dark:text-pearl/70">{corporateT('vision')}</p>
-            </div>
+          <div className="max-w-3xl mx-auto">
+            <h2
+              id="about-story-heading"
+              className="text-3xl md:text-4xl font-bold tracking-tight text-balance mb-6"
+            >
+              {companyT('story.title')}
+            </h2>
+            <p className="text-lg md:text-xl leading-relaxed text-obsidian/80 dark:text-pearl/80">
+              {companyT('story.body')}
+            </p>
           </div>
         </Container>
       </section>
 
-      {/* Pillars */}
-      <section className="section bg-pearl dark:bg-white/5">
+      {/* A polyglot house — deck §6.3 */}
+      <section
+        className="section bg-gray-100 dark:bg-white/5"
+        aria-labelledby="about-house-heading"
+      >
         <Container>
-          <div className="text-center mb-12">
-            <Heading level={2} className="mb-4">
-              {t('values.title')}
-            </Heading>
-            <p className="text-lg text-obsidian/70 max-w-3xl mx-auto dark:text-pearl/70">
-              {t('values.subtitle')}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {pillars.map(pillar => (
-              <div
-                key={pillar.key}
-                className="text-center p-6 rounded-2xl bg-white shadow-sm hover:shadow-lg transition-shadow dark:bg-gray-900"
+          <div className="max-w-5xl mx-auto grid gap-10 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2
+                id="about-house-heading"
+                className="text-3xl md:text-4xl font-bold tracking-tight text-balance mb-6"
               >
-                <div className="text-5xl mb-4">{pillar.icon}</div>
-                <h3 className="font-heading text-lg font-semibold mb-3">{pillar.title}</h3>
-                <p className="text-obsidian/70 dark:text-pearl/70">{pillar.description}</p>
-              </div>
-            ))}
+                {companyT('house.title')}
+              </h2>
+              <p className="text-lg leading-relaxed text-obsidian/80 dark:text-pearl/80">
+                {companyT('house.body')}
+              </p>
+            </div>
+            <dl className="self-center divide-y divide-gray-300 border-y border-gray-300 dark:divide-white/15 dark:border-white/15">
+              {NAME_EXAMPLES.map(({ key, slug }) => (
+                <div key={key} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">
+                  <dt className="w-28 text-xl font-semibold">{getPlatformBySlug(slug)?.name}</dt>
+                  <dd className="text-obsidian/80 dark:text-pearl/80">
+                    {companyT(`house.glossary.${key}`)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Container>
+      </section>
+
+      {/* Values — deck §6.4 */}
+      <section className="section" aria-labelledby="about-values-heading">
+        <Container>
+          <div className="max-w-5xl mx-auto">
+            <h2
+              id="about-values-heading"
+              className="text-3xl md:text-4xl font-bold tracking-tight text-balance mb-10"
+            >
+              {companyT('values.title')}
+            </h2>
+            <ul className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+              {VALUES.map(key => (
+                <li key={key}>
+                  <h3 className="text-xl font-semibold mb-2">
+                    {companyT(`values.items.${key}.title`)}
+                  </h3>
+                  <p className="text-lg leading-relaxed text-obsidian/80 dark:text-pearl/80">
+                    {companyT(`values.items.${key}.body`)}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
@@ -165,10 +176,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="section">
         <Container>
           <div className="bg-gradient-to-br from-lavender to-sun rounded-3xl p-12 text-center text-white">
-            <Heading level={2} className="text-white mb-4">
+            <Heading level={2} className="text-white mb-8">
               {t('cta.title')}
             </Heading>
-            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">{t('cta.subtitle')}</p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href={getLocalizedUrl('contact', currentLocale)}>
                 <Button variant="secondary" size="lg">

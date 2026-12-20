@@ -30,25 +30,12 @@
   "about": {
     "title": "Somos MADFAM",
     "subtitle": "Innovaciones MADFAM es un estudio mexicano que construye y opera un ecosistema de plataformas abiertas e interconectadas — sobre infraestructura propia — para creadores, makers y negocios de América Latina.",
-    "mission": {
-      "title": "Nuestra Misión",
-      "description": "Democratizar el acceso a tecnología de vanguardia, permitiendo que empresas de todos los tamaños compitan en la era digital con soluciones creativas y accesibles."
-    },
-    "vision": {
-      "title": "Nuestra Visión",
-      "description": "Ser el catalizador de la transformación digital en Latinoamérica, creando un futuro donde la IA y la creatividad humana trabajen en perfecta armonía."
-    },
-    "values": {
-      "title": "Nuestros Valores",
-      "subtitle": "Los principios que guían cada decisión, proyecto y relación en MADFAM"
-    },
     "team": {
       "title": "El equipo",
       "subtitle": "Un equipo pequeño y multidisciplinario entre software, manufactura y diseño."
     },
     "cta": {
       "title": "¿Listo para ser parte de la familia?",
-      "subtitle": "Únete a nosotros en la misión de transformar el futuro de los negocios",
       "scheduleCall": "Trabajemos juntos",
       "viewOpportunities": "Ver oportunidades",
       "seeWork": "Ver las plataformas",
