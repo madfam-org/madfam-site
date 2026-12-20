@@ -235,7 +235,7 @@ export function hasFreeTier(slug: string): boolean {
  * beta → "Beta", incubating → "Próximamente". Degraded products used to be
  * labelled "Acceso Anticipado", the same as beta.
  */
-export function lifecycleLabelKey(platform: Platform): string {
+export function lifecycleLabelKey(platform: Pick<Platform, 'lifecycle'>): string {
   return `shared.lifecycle.${platform.lifecycle}`;
 }
 
