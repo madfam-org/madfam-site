@@ -10,6 +10,7 @@ import system from './system.json';
 import cookies from './cookies.json';
 import impact from './impact.json';
 import ecosystem from './ecosystem.json';
+import home from './home.json';
 import platforms from './platforms.json';
 import platformsRegistry from './platforms.registry.json';
 import valueLadder from './valueLadder.json';
@@ -28,6 +29,7 @@ export default {
   cookies, // Must come AFTER spreads to prevent pages.cookies overwrite
   impact,
   ecosystem,
+  home,
   platforms,
   platformsRegistry,
   valueLadder,

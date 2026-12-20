@@ -39,6 +39,7 @@ function mergeRuntimeMessages(modules) {
     cookies: modules.cookies || {},
     impact: modules.impact || {},
     ecosystem: modules.ecosystem || {},
+    home: modules.home || {},
     platforms: modules.platforms || {},
     // Emitted as platforms.registry.json, mounted as the `platformsRegistry`
     // namespace by packages/i18n/src/translations/<locale>/index.ts.

@@ -1,27 +1,26 @@
 import { describe, expect, it } from 'vitest';
+import { messages } from '@madfam-site/i18n';
 import { getOfferPaths } from '@/lib/data/offer-paths';
 
-describe('offer path routing', () => {
-  it('returns four localized conversion paths with stable destinations', () => {
-    const paths = getOfferPaths('en');
-
-    expect(paths.map(path => path.id)).toEqual(['platform', 'build', 'ecosystem', 'partner']);
-    expect(paths.find(path => path.id === 'platform')?.href).toBe('/en/products');
-    expect(paths.find(path => path.id === 'ecosystem')?.href).toBe('/en/ecosystem');
-    expect(paths.find(path => path.id === 'build')?.href).toBe(
-      '/en/contact?intent=build-with-madfam'
-    );
-    expect(paths.find(path => path.id === 'partner')?.href).toBe(
-      '/en/contact?intent=partner-invest'
-    );
+describe('the four routes of the home (R58)', () => {
+  it('gives each route a page that says more', () => {
+    const pages = getOfferPaths('en').map(({ id, href }) => [id, href]);
+    expect(pages).toEqual([
+      ['platform', '/en/products'],
+      ['build', '/en/programs'],
+      ['ecosystem', '/en/ecosystem'],
+      ['partner', '/en/about'],
+    ]);
   });
 
-  it('localizes internal contact and ecosystem routes', () => {
-    const paths = getOfferPaths('es');
-
-    expect(paths.find(path => path.id === 'ecosystem')?.href).toBe('/es/ecosystem');
-    expect(paths.find(path => path.id === 'build')?.href).toBe(
-      '/es/contact?intent=build-with-madfam'
-    );
+  it('gives each route the contact form with its own intent chosen', () => {
+    for (const locale of ['es', 'en', 'pt'] as const) {
+      const { intents } = messages[locale].leadForm;
+      for (const { contactHref } of getOfferPaths(locale)) {
+        const [path, intent] = contactHref.split('?intent=');
+        expect(path).toBe(`/${locale}/contact`);
+        expect(intents).toHaveProperty(intent as string);
+      }
+    }
   });
 });

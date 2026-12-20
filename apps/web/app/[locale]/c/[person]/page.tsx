@@ -33,7 +33,7 @@ export async function generateMetadata({
   };
 }
 
-// The card inherits the home hero's world (EcosystemHomePage): obsidian ground,
+// The card keeps the look the home had before the garden block: obsidian ground,
 // leaf/lavender glows, the leaf→lavender→sun brand gradient and its pulsing
 // halo as the one moving thing. The primary action sets obsidian text on
 // leaf→sun so it clears AA; white on leaf does not.

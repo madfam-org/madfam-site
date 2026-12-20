@@ -175,10 +175,6 @@ export function getPlatformBySlug(slug: string): Platform | undefined {
   return PLATFORMS.find(p => p.slug === slug);
 }
 
-export function getPlatformsByLayer(layer: PlatformLayer): Platform[] {
-  return PLATFORMS.filter(p => p.layer === layer);
-}
-
 export function getProductionPlatforms(): Platform[] {
   return PLATFORMS.filter(p => p.status === 'production' || p.status === 'production-beta');
 }
@@ -202,15 +198,6 @@ export function getPlatformsWithDetailPages(): Platform[] {
 
 export function getPlatformsByTrack(track: EngagementTrack): Platform[] {
   return PLATFORMS.filter(p => p.track === track);
-}
-
-/**
- * Self-serve flagships: production-ready, public sign-up, sit on top of an
- * obvious product domain. These are the headline self-serve stories featured
- * on the homepage and in the products grid's "self-serve" rail.
- */
-export function getSelfServeFlagships(): Platform[] {
-  return PLATFORMS.filter(p => p.track === 'self-serve' && !isComingSoon(p));
 }
 
 export function isComingSoon(platform: Platform): boolean {
@@ -251,13 +238,6 @@ export function primaryCtaLabelKey(platform: Platform): string {
   if (platform.lifecycle === 'incubating') return lifecycleLabelKey(platform);
   if (platform.primaryCTA.type === 'external') return 'shared.visitPlatform';
   return platform.primaryCTA.labelKey;
-}
-
-/** Display names of the live self-serve products, in registry order. */
-export function getSelfServeNames(): string[] {
-  return getSelfServeFlagships()
-    .filter(p => p.status === 'production')
-    .map(p => p.name);
 }
 
 /** Licences the Open Source Initiative approves, as the registry spells them. */
@@ -315,14 +295,4 @@ export const LAYERS: { key: PlatformLayer; icon: string; labelKey: string }[] = 
   { key: 'intelligence', icon: '🌿', labelKey: 'shared.layers.intelligence' },
   { key: 'standards', icon: '🌳', labelKey: 'shared.layers.standards' },
   { key: 'applications', icon: '🍃', labelKey: 'shared.layers.applications' },
-];
-
-// Integration flow order (for the pipeline diagram)
-export const INTEGRATION_FLOW: { slug: string; stepKey: string }[] = [
-  { slug: 'yantra4d', stepKey: 'shared.flow.design' },
-  { slug: 'cotiza-studio', stepKey: 'shared.flow.quote' },
-  { slug: 'forge-sight', stepKey: 'shared.flow.price' },
-  { slug: 'dhanam', stepKey: 'shared.flow.finance' },
-  { slug: 'pravara-mes', stepKey: 'shared.flow.manufacture' },
-  { slug: 'tezca', stepKey: 'shared.flow.comply' },
 ];

@@ -1,0 +1,131 @@
+{
+  "hero": {
+    "title": "Tecnología que devuelve más de lo que toma.",
+    "body": "Un ecosistema de plataformas — construidas, operadas y conectadas desde México — para crear, fabricar, cumplir y crecer.",
+    "explore": "Explora el ecosistema",
+    "work": "Trabaja con nosotros"
+  },
+  "routes": {
+    "title": "¿Qué te trae por aquí?",
+    "intro": "MADFAM es muchas cosas. Empieza por la tuya.",
+    "platform": {
+      "title": "Usa una plataforma",
+      "body": "Herramientas listas para usarse hoy: precios de fabricación, cumplimiento fiscal, finanzas, agentes. Entra directo, sin agendar llamada.",
+      "cta": "Ver plataformas",
+      "intent": "Quiero usar una plataforma"
+    },
+    "build": {
+      "title": "Construye con nosotros",
+      "body": "¿Tu empresa necesita más que una herramienta? Estrategia, piloto y escala con un equipo técnico que también opera sus propios productos.",
+      "cta": "Conocer el camino",
+      "intent": "Quiero construir con MADFAM"
+    },
+    "ecosystem": {
+      "title": "Únete al ecosistema",
+      "body": "Makers, estudiantes y comunidad: fabrica en el Maker Node y construye con nosotros en abierto.",
+      "cta": "Entrar a la comunidad",
+      "intent": "Quiero unirme al ecosistema"
+    },
+    "partner": {
+      "title": "Alianzas, inversión y prensa",
+      "body": "Conoce quiénes somos, cómo trabajamos y por qué nombramos las cosas como las nombramos.",
+      "cta": "Conocer MADFAM",
+      "intent": "Alianzas, inversión o prensa"
+    }
+  },
+  "production": {
+    "title": "En producción hoy",
+    "intro": "Sin logos de relleno ni promesas: esto es lo que ya funciona.",
+    "note": "Estatus verificados contra nuestro registro de plataformas. Si aquí dice «en producción», está en producción."
+  },
+  "ecosystem": {
+    "title": "Un ecosistema, no una app",
+    "intro": "{count} plataformas que se conectan entre sí, agrupadas por lo que te ayudan a hacer.",
+    "groups": {
+      "create": {
+        "name": "Crear",
+        "line": "Diseño, fabricación y herramientas de producto."
+      },
+      "sell": {
+        "name": "Vender y operar",
+        "line": "Precios, finanzas e inteligencia de mercado."
+      },
+      "comply": {
+        "name": "Cumplir",
+        "line": "Impuestos, ley y verificación."
+      },
+      "infrastructure": {
+        "name": "Infraestructura",
+        "line": "La base que opera todo lo demás."
+      }
+    },
+    "cta": "Ver el catálogo completo"
+  },
+  "journey": {
+    "title": "Del diseño al cumplimiento, sin salir del ecosistema",
+    "intro": "Las plataformas no solo coexisten: se pasan el trabajo entre ellas.",
+    "steps": {
+      "design": {
+        "name": "Diseña",
+        "line": "{design} convierte matemáticas en geometría fabricable."
+      },
+      "quote": {
+        "name": "Cotiza",
+        "line": "{quote} te da precio al instante."
+      },
+      "compare": {
+        "name": "Compara",
+        "line": "{compare} te dice cuánto cuesta fabricar esto en el mercado."
+      },
+      "charge": {
+        "name": "Cobra",
+        "line": "{charge} lleva el libro."
+      },
+      "make": {
+        "name": "Fabrica",
+        "line": "{make} y el Maker Node lo hacen físico."
+      },
+      "comply": {
+        "name": "Cumple",
+        "line": "{comply} emite el CFDI; {law} respalda con la ley."
+      }
+    }
+  },
+  "why": {
+    "title": "Por qué MADFAM",
+    "openness": "{open} de {total} plataformas publican su código.",
+    "sovereign": {
+      "title": "Soberana por diseño",
+      "body": "Operamos nuestra propia infraestructura y publicamos el código siempre que podemos: puedes usar lo nuestro o correr lo tuyo."
+    },
+    "mexican": {
+      "title": "Mexicana de origen, nativa en cumplimiento",
+      "body": "Construimos donde viven el CFDI, el SAT y el IMSS. Nuestras plataformas hablan español, inglés y portugués desde el primer día — y {law}, también náhuatl."
+    },
+    "connected": {
+      "title": "Un ecosistema, no una app",
+      "body": "Diseño, cotización, precio, cobro, fabricación y cumplimiento se conectan en cadena. Ninguna herramienta trabaja sola."
+    },
+    "regenerative": {
+      "title": "Ética regenerativa",
+      "body": "Tecnología alineada con el florecimiento humano y ecológico: comunes abiertos, accesibilidad como producto ({voice}) y la meta de devolver más de lo que tomamos."
+    }
+  },
+  "maker": {
+    "title": "De bits a átomos",
+    "body": "El Primavera Maker Node es nuestro taller de fabricación: impresión 3D, maquinado CNC y corte láser, conectados con {design} para diseñar y con {quote} para cotizar. Diseñas en pantalla; lo recoges en físico.",
+    "servicesLabel": "Servicios del taller",
+    "services": {
+      "printing": "Impresión 3D",
+      "cnc": "CNC",
+      "laser": "Corte láser",
+      "assembly": "Ensamble"
+    },
+    "cta": "Conocer el Maker Node"
+  },
+  "final": {
+    "title": "¿Listo para construir algo que importa?",
+    "body": "Dinos qué buscas y te llevamos al lugar correcto — una plataforma, un proyecto o la comunidad.",
+    "booking": "Agendar llamada de descubrimiento"
+  }
+}

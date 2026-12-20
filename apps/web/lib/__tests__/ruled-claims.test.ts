@@ -29,7 +29,7 @@ function lookup(tree: unknown, key: string): unknown {
 }
 
 /** Everything a page can ship: these bundles go to the client whole. */
-const SURFACE_BUNDLES = ['ecosystem', 'platforms', 'common'] as const;
+const SURFACE_BUNDLES = ['home', 'ecosystem', 'platforms', 'common'] as const;
 
 const STOP_LIST = [
   /soporte prioritario|priority support|suporte prioritário/i,
@@ -57,26 +57,10 @@ describe('ruled-claims stop-list (S3)', () => {
       });
     }
 
-    it(`${locale}: the residency line is the CX-5 wording`, () => {
-      const sovereign = lookup(bundle(locale, 'corporate'), 'whyMadfam.sovereign.description');
-      const cx5 = {
-        es: 'Datos alojados en infraestructura que operamos',
-        en: 'Data hosted on infrastructure we operate',
-        pt: 'Dados hospedados em infraestrutura que operamos',
-      }[locale];
-      expect(sovereign).toContain(cx5);
-      expect(String(sovereign)).not.toMatch(
-        /residencia total|full data residency|residência total/i
-      );
-    });
-
     it(`${locale}: membership is one waitlist sentence, with no benefit list`, () => {
       const ecosystem = bundle(locale, 'ecosystem');
       expect(lookup(ecosystem, 'pricing.features')).toBeUndefined();
-      expect(lookup(ecosystem, 'offerPaths.ecosystem.proof1')).toBeUndefined();
       const sentence = lookup(ecosystem, 'pricing.subtitle');
-      expect(lookup(ecosystem, 'homepage.membershipValue.subtitle')).toBe(sentence);
-      expect(lookup(ecosystem, 'offerPaths.ecosystem.description')).toBe(sentence);
       expect(lookup(bundle(locale, 'platforms'), 'index.ctaSubtitle')).toBe(sentence);
       expect(
         String(sentence)
@@ -100,8 +84,6 @@ describe('ruled-claims stop-list (S3)', () => {
 
   it('the home page no longer server-renders zero counters', () => {
     expect(existsSync(join(__dirname, '../../components/ecosystem/MetricsBar.tsx'))).toBe(false);
-    const home = readFileSync(join(__dirname, '../../components/EcosystemHomePage.tsx'), 'utf8');
-    expect(home).not.toContain('MetricsBar');
   });
 });
 
@@ -191,7 +173,7 @@ describe('no internal brief language in public copy', () => {
     /build track/i,
   ];
   for (const locale of LOCALES) {
-    for (const name of ['ecosystem', 'valueLadder', 'common', 'pages'] as const) {
+    for (const name of ['home', 'ecosystem', 'valueLadder', 'common', 'pages'] as const) {
       it(`${locale}/${name}.json carries no internal brief phrase`, () => {
         const text = raw(locale, name);
         for (const pattern of BANNED) expect(text, String(pattern)).not.toMatch(pattern);
