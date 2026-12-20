@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { LAYERS, getPlatformsByLayer, isComingSoon, type Platform } from '@/lib/data/platforms';
 import { siteLink } from '@/lib/ecosystem-links';
+import { LifecycleBadge } from './LifecycleBadge';
 
 // Slug-to-i18nKey mapping for platform translation lookups
 const SLUG_TO_I18N_KEY: Record<string, string> = {
@@ -32,7 +33,6 @@ function PlatformCard({
   locale: string;
   tagline: string;
 }): React.ReactElement {
-  const t = useTranslations('platforms');
   const comingSoon = isComingSoon(platform);
 
   const cardContent = (
@@ -52,7 +52,7 @@ function PlatformCard({
         {platform.icon}
       </div>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-0.5">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-0.5">
           <h3
             className={`font-semibold text-sm ${
               comingSoon ? 'text-gray-500 dark:text-gray-400' : 'text-gray-900 dark:text-white'
@@ -60,13 +60,7 @@ function PlatformCard({
           >
             {platform.name}
           </h3>
-          {comingSoon && (
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
-              {t(
-                `shared.status.${platform.status === 'coming-soon' ? 'comingSoon' : 'inDevelopment'}`
-              )}
-            </span>
-          )}
+          <LifecycleBadge lifecycle={platform.lifecycle} className="text-[10px]" />
         </div>
         <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
           {tagline}

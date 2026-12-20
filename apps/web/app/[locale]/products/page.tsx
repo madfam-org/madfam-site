@@ -73,6 +73,7 @@ export default async function ProductsPage({ params }: Props) {
       description: platformsT(`${key}.valueProp`),
       audience: platformsT(`${key}.tagline`),
       badge: trackBadge(p.track),
+      lifecycle: p.lifecycle,
       // Empty string — tiers belong on the actual product domain, not the
       // catalog. This avoids stating "Free + Pro" universally when platforms
       // have heterogeneous pricing models.
@@ -199,7 +200,7 @@ export default async function ProductsPage({ params }: Props) {
           {comingSoonProducts.length > 0 && (
             <div className="mt-16">
               <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-8 text-center">
-                {commonT('comingSoon')}
+                {platformsT('shared.lifecycle.incubating')}
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto opacity-75">
                 {comingSoonProducts.map(product => (

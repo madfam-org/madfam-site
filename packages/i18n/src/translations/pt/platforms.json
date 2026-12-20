@@ -27,10 +27,6 @@
     "startFree": "Começar Grátis",
     "visitPlatform": "Ir para a plataforma",
     "contactUs": "Fale Conosco",
-    "status": {
-      "comingSoon": "Em Breve",
-      "inDevelopment": "Em Desenvolvimento"
-    },
     "sections": {
       "problem": "O Desafio",
       "solution": "Nossa Solução",
@@ -63,6 +59,7 @@
       "platform": "Serviço de plataforma",
       "ecosystem": "Serviço do ecossistema"
     },
+    "lifecycleName": "Status",
     "lifecycle": {
       "live": "Em produção",
       "degraded": "Disponível — serviço degradado",
