@@ -212,6 +212,7 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
 - **Sequence:** steps that happen in order are an ordered list with rules, numbered by a counter. Where the order
   carries no meaning the list has no numbers.
 - **Questions:** each question is a disclosure; opening one closes the others where the browser supports it.
+- **Goal:** a development goal is a label with its number and its name. It has no colour of its own.
 
 **Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `apps/web/public/images/garden.svg`. A test
 fails when the two disagree, or when a drawing uses a colour that one of the themes lacks.

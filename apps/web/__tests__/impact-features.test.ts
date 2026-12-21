@@ -82,7 +82,8 @@ describe('Impact & SDG Features', () => {
       // Check for essential imports and elements
       expect(content).toContain('SDGMapping');
       expect(content).toContain('getTranslations');
-      expect(content).toContain('Container');
+      // The page opens with the garden block's head (it used to sit in a Container).
+      expect(content).toContain('PageHead');
       expect(content).toContain('sdgMappings');
     });
 
@@ -93,7 +94,9 @@ describe('Impact & SDG Features', () => {
       const content = fs.readFileSync(badgePath, 'utf-8');
       expect(content).toContain('SDGBadge');
       expect(content).toContain('SDGInlineBadge');
-      expect(content).toContain('getSDGColor');
+      // A goal is named by its number and name, never by colour alone.
+      expect(content).toContain('getSDGNumber');
+      expect(content).not.toContain('backgroundColor');
     });
   });
 
