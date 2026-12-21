@@ -15,6 +15,20 @@ import {
 } from '@react-email/components';
 
 import { ENTITY_LINE, emailLanguage, localizedSiteUrl, logoUrl, siteUrl } from '../brand';
+import {
+  button,
+  buttonContainer,
+  container,
+  footer,
+  h1,
+  h2,
+  hr,
+  link,
+  logo,
+  main,
+  signature,
+  text,
+} from '../garden';
 
 interface AssessmentResultsEmailProps {
   assessmentId: string;
@@ -79,13 +93,6 @@ export const AssessmentResultsEmail: React.FC<AssessmentResultsEmailProps> = ({
   const lang = emailLanguage(language);
   const t = CONTENT[lang];
 
-  const getScoreColor = (value: number) => {
-    if (value >= 80) return '#10B981'; // Green
-    if (value >= 60) return '#F59E0B'; // Yellow
-    if (value >= 40) return '#EF4444'; // Red
-    return '#6B7280'; // Gray
-  };
-
   const contactUrl = `${localizedSiteUrl(lang, '/contact')}?ref=assessment&id=${encodeURIComponent(assessmentId)}`;
 
   return (
@@ -100,7 +107,7 @@ export const AssessmentResultsEmail: React.FC<AssessmentResultsEmailProps> = ({
           <Section style={scoreContainer}>
             <div style={scoreBox}>
               <Text style={scoreLabel}>{t.scoreTitle}</Text>
-              <Text style={{ ...scoreNumber, color: getScoreColor(score) }}>{score}</Text>
+              <Text style={scoreNumber}>{score}</Text>
               <Text style={scoreLabel}>{t.scoreOf}</Text>
             </div>
           </Section>
@@ -151,44 +158,6 @@ export const AssessmentResultsEmail: React.FC<AssessmentResultsEmailProps> = ({
   );
 };
 
-const main = {
-  backgroundColor: '#ffffff',
-  fontFamily: 'Inter, system-ui, sans-serif',
-};
-
-const container = {
-  margin: '0 auto',
-  padding: '20px 0 48px',
-  maxWidth: '560px',
-};
-
-const logo = {
-  margin: '0 auto 20px',
-};
-
-const h1 = {
-  color: '#0A0E27',
-  fontSize: '24px',
-  fontWeight: '600',
-  lineHeight: '40px',
-  margin: '0 0 20px',
-};
-
-const h2 = {
-  color: '#0A0E27',
-  fontSize: '20px',
-  fontWeight: '600',
-  lineHeight: '28px',
-  margin: '30px 0 15px',
-};
-
-const text = {
-  color: '#374151',
-  fontSize: '16px',
-  lineHeight: '26px',
-  margin: '16px 0',
-};
-
 const scoreContainer = {
   textAlign: 'center' as const,
   margin: '32px 0',
@@ -197,13 +166,14 @@ const scoreContainer = {
 const scoreBox = {
   display: 'inline-block',
   padding: '24px',
-  backgroundColor: '#f9fafb',
-  borderRadius: '12px',
+  backgroundColor: '#FFFFFF',
+  border: '3px solid #111111',
+  borderRadius: '8px',
   textAlign: 'center' as const,
 };
 
 const scoreLabel = {
-  color: '#6B7280',
+  color: '#111111',
   fontSize: '14px',
   fontWeight: '500',
   margin: '0',
@@ -221,52 +191,8 @@ const section = {
 };
 
 const listItem = {
-  color: '#374151',
+  color: '#111111',
   fontSize: '16px',
   lineHeight: '26px',
   margin: '8px 0',
-};
-
-const buttonContainer = {
-  textAlign: 'center' as const,
-  margin: '32px 0',
-};
-
-const button = {
-  backgroundColor: '#0A0E27',
-  borderRadius: '8px',
-  color: '#ffffff',
-  fontSize: '16px',
-  fontWeight: '600',
-  textDecoration: 'none',
-  textAlign: 'center' as const,
-  display: 'block',
-  padding: '12px 24px',
-  margin: '0 auto',
-  maxWidth: '280px',
-};
-
-const hr = {
-  borderColor: '#e5e7eb',
-  margin: '32px 0',
-};
-
-const signature = {
-  color: '#6B7280',
-  fontSize: '16px',
-  fontWeight: '600',
-  margin: '16px 0',
-};
-
-const footer = {
-  color: '#6B7280',
-  fontSize: '14px',
-  lineHeight: '24px',
-  margin: '16px 0',
-  textAlign: 'center' as const,
-};
-
-const link = {
-  color: '#9B59B6',
-  textDecoration: 'underline',
 };

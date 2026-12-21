@@ -217,6 +217,9 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
   the form comes first.
 - **Code to scan:** a QR code stands on a white sign with a black outline, by day and by night, because a code needs
   its light ground.
+- **Email** (`packages/email/src/garden.ts`): a mail client loads no web font and no drawing, so titles fall back
+  to Georgia and text to the system sans. The page is white, rules are black, links are black and bold, and the
+  button is gold with a black outline.
 
 **Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `apps/web/public/images/garden.svg`. A test
 fails when the two disagree, or when a drawing uses a colour that one of the themes lacks.
