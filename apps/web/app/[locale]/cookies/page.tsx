@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
-import { Container, Heading } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { TranslationList } from '@/components/TranslationList';
 
 // Every string on this page comes from the `cookies` namespace (es/en/pt).
@@ -25,100 +26,107 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
   ];
 
   return (
-    <main className="min-h-screen py-20">
-      <Container>
-        <div className="max-w-4xl mx-auto prose prose-gray dark:prose-invert">
-          <Heading level={1}>{t('title')}</Heading>
-          <p className="text-lg">{t('lastUpdated', { date: t('lastUpdatedDate') })}</p>
+    <div className={g.page}>
+      <PageHead
+        ground="lilac"
+        titleId="cookies-title"
+        title={t('title')}
+        lead={t('lastUpdated', { date: t('lastUpdatedDate') })}
+        tile="tile-gate"
+      />
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.whatAreCookies.title')}</Heading>
-            <p>{t('sections.whatAreCookies.description')}</p>
-          </section>
+      <section className={g.paper}>
+        <div className={g.wrap}>
+          <div className={g.prose}>
+            <section>
+              <h2>{t('sections.whatAreCookies.title')}</h2>
+              <p>{t('sections.whatAreCookies.description')}</p>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.howWeUse.title')}</Heading>
-            <p>{t('sections.howWeUse.description')}</p>
-            <ul>
-              <li>
-                <strong>{t('sections.howWeUse.essential')}:</strong>{' '}
-                {t('sections.howWeUse.essentialDescription')}
-              </li>
-              <li>
-                <strong>{t('sections.howWeUse.analytics')}:</strong>{' '}
-                {t('sections.howWeUse.analyticsDescription')}
-              </li>
-              <li>
-                <strong>{t('sections.howWeUse.preference')}:</strong>{' '}
-                {t('sections.howWeUse.preferenceDescription')}
-              </li>
-              <li>
-                <strong>{t('sections.howWeUse.marketing')}:</strong>{' '}
-                {t('sections.howWeUse.marketingDescription')}
-              </li>
-            </ul>
-          </section>
+            <section>
+              <h2>{t('sections.howWeUse.title')}</h2>
+              <p>{t('sections.howWeUse.description')}</p>
+              <ul>
+                <li>
+                  <strong>{t('sections.howWeUse.essential')}:</strong>{' '}
+                  {t('sections.howWeUse.essentialDescription')}
+                </li>
+                <li>
+                  <strong>{t('sections.howWeUse.analytics')}:</strong>{' '}
+                  {t('sections.howWeUse.analyticsDescription')}
+                </li>
+                <li>
+                  <strong>{t('sections.howWeUse.preference')}:</strong>{' '}
+                  {t('sections.howWeUse.preferenceDescription')}
+                </li>
+                <li>
+                  <strong>{t('sections.howWeUse.marketing')}:</strong>{' '}
+                  {t('sections.howWeUse.marketingDescription')}
+                </li>
+              </ul>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.types.title')}</Heading>
+            <section>
+              <h2>{t('sections.types.title')}</h2>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">
-              {t('sections.types.necessaryTitle')}
-            </h3>
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-left py-2">{t('sections.types.columns.name')}</th>
-                  <th className="text-left py-2">{t('sections.types.columns.purpose')}</th>
-                  <th className="text-left py-2">{t('sections.types.columns.duration')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {necessaryCookies.map(cookie => (
-                  <tr key={cookie.name} className="border-b">
-                    <td className="py-2">{cookie.name}</td>
-                    <td className="py-2">{cookie.purpose}</td>
-                    <td className="py-2">{cookie.duration}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="mt-4">{t('sections.types.localStorage')}</p>
-          </section>
+              <h3>{t('sections.types.necessaryTitle')}</h3>
+              <div className={g.tableScroll}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('sections.types.columns.name')}</th>
+                      <th scope="col">{t('sections.types.columns.purpose')}</th>
+                      <th scope="col">{t('sections.types.columns.duration')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {necessaryCookies.map(cookie => (
+                      <tr key={cookie.name}>
+                        <td>{cookie.name}</td>
+                        <td>{cookie.purpose}</td>
+                        <td>{cookie.duration}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p>{t('sections.types.localStorage')}</p>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.thirdParty.title')}</Heading>
-            <p>{t('sections.thirdParty.description')}</p>
-          </section>
+            <section>
+              <h2>{t('sections.thirdParty.title')}</h2>
+              <p>{t('sections.thirdParty.description')}</p>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.managing.title')}</Heading>
-            <p>{t('sections.managing.description')}</p>
-            <p>{t('sections.managing.browserIntro')}</p>
-            <TranslationList t={t} translationKey="sections.managing.browserItems" />
-          </section>
+            <section>
+              <h2>{t('sections.managing.title')}</h2>
+              <p>{t('sections.managing.description')}</p>
+              <p>{t('sections.managing.browserIntro')}</p>
+              <TranslationList t={t} translationKey="sections.managing.browserItems" />
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.preferences.title')}</Heading>
-            <p>{t('sections.preferences.description')}</p>
-          </section>
+            <section>
+              <h2>{t('sections.preferences.title')}</h2>
+              <p>{t('sections.preferences.description')}</p>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.changes.title')}</Heading>
-            <p>{t('sections.changes.description')}</p>
-          </section>
+            <section>
+              <h2>{t('sections.changes.title')}</h2>
+              <p>{t('sections.changes.description')}</p>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.contact.title')}</Heading>
-            <p>{t('sections.contact.description')}</p>
-            <ul>
-              <li>{t('sections.contact.responsible')}</li>
-              <li>{t('sections.contact.address')}</li>
-              <li>{t('sections.contact.channel')}</li>
-            </ul>
-          </section>
+            <section>
+              <h2>{t('sections.contact.title')}</h2>
+              <p>{t('sections.contact.description')}</p>
+              <ul>
+                <li>{t('sections.contact.responsible')}</li>
+                <li>{t('sections.contact.address')}</li>
+                <li>{t('sections.contact.channel')}</li>
+              </ul>
+            </section>
+          </div>
         </div>
-      </Container>
-    </main>
+      </section>
+    </div>
   );
 }

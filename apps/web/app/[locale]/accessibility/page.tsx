@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
-import { Container, Heading } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { routeMetadata } from '@/lib/page-metadata';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -23,46 +24,54 @@ export default async function AccessibilityPage({ params }: Props) {
   const t = await getTranslations('accessibility');
 
   return (
-    <main className="min-h-screen py-20">
-      <Container>
-        <div className="max-w-3xl mx-auto prose prose-gray dark:prose-invert">
-          <Heading level={1}>{t('title')}</Heading>
-          <p className="text-lg">{t('intro')}</p>
-          <p>{t('lastUpdated', { date: t('lastUpdatedDate') })}</p>
+    <div className={g.page}>
+      <PageHead
+        ground="lilac"
+        titleId="accessibility-title"
+        title={t('title')}
+        lead={t('intro')}
+        tile="tile-gate"
+      >
+        <p>{t('lastUpdated', { date: t('lastUpdatedDate') })}</p>
+      </PageHead>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.goal.title')}</Heading>
-            <p>{t('sections.goal.body')}</p>
-          </section>
+      <section className={g.paper}>
+        <div className={g.wrap}>
+          <div className={g.prose}>
+            <section>
+              <h2>{t('sections.goal.title')}</h2>
+              <p>{t('sections.goal.body')}</p>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.testing.title')}</Heading>
-            <p>{t('sections.testing.body')}</p>
-            <p>{t('sections.testing.limits')}</p>
-          </section>
+            <section>
+              <h2>{t('sections.testing.title')}</h2>
+              <p>{t('sections.testing.body')}</p>
+              <p>{t('sections.testing.limits')}</p>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.known.title')}</Heading>
-            <ul>
-              {KNOWN_GAPS.map(key => (
-                <li key={key}>{t(`sections.known.items.${key}`)}</li>
-              ))}
-            </ul>
-          </section>
+            <section>
+              <h2>{t('sections.known.title')}</h2>
+              <ul>
+                {KNOWN_GAPS.map(key => (
+                  <li key={key}>{t(`sections.known.items.${key}`)}</li>
+                ))}
+              </ul>
+            </section>
 
-          <section className="mt-8">
-            <Heading level={2}>{t('sections.contact.title')}</Heading>
-            <p>
-              {t.rich('sections.contact.body', {
-                mail: () => <a href={`mailto:${MAILBOX}`}>{MAILBOX}</a>,
-                form: chunks => (
-                  <Link href={getLocalizedUrl('contact', locale as Locale)}>{chunks}</Link>
-                ),
-              })}
-            </p>
-          </section>
+            <section>
+              <h2>{t('sections.contact.title')}</h2>
+              <p>
+                {t.rich('sections.contact.body', {
+                  mail: () => <a href={`mailto:${MAILBOX}`}>{MAILBOX}</a>,
+                  form: chunks => (
+                    <Link href={getLocalizedUrl('contact', locale as Locale)}>{chunks}</Link>
+                  ),
+                })}
+              </p>
+            </section>
+          </div>
         </div>
-      </Container>
-    </main>
+      </section>
+    </div>
   );
 }

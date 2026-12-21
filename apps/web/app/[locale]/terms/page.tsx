@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
-import { Container, Heading } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { TranslationList } from '@/components/TranslationList';
 
 // Force dynamic rendering to bypass SSG issue
@@ -10,23 +11,18 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations('legal');
 
   return (
-    <main className="min-h-screen">
-      <section className="pt-20 pb-16 bg-gradient-to-br from-obsidian/5 to-lavender/5">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <Heading level={1} className="mb-6">
-              {t('terms.title')}
-            </Heading>
-            <p className="text-lg text-obsidian/70">
-              {t('terms.lastUpdated', { date: t('terms.lastUpdatedDate') })}
-            </p>
-          </div>
-        </Container>
-      </section>
+    <div className={g.page}>
+      <PageHead
+        ground="lilac"
+        titleId="terms-title"
+        title={t('terms.title')}
+        lead={t('terms.lastUpdated', { date: t('terms.lastUpdatedDate') })}
+        tile="tile-gate"
+      />
 
-      <section className="section">
-        <Container>
-          <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert">
+      <section className={g.paper}>
+        <div className={g.wrap}>
+          <div className={g.prose}>
             <h2>{t('terms.acceptance.title')}</h2>
             <p>{t('terms.acceptance.content')}</p>
 
@@ -123,12 +119,10 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
               <li>{t('terms.contact.channel')}</li>
             </ul>
 
-            <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-              <p className="text-sm text-gray-600">{t('terms.disclaimer')}</p>
-            </div>
+            <p>{t('terms.disclaimer')}</p>
           </div>
-        </Container>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
