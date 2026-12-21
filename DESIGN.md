@@ -107,6 +107,16 @@ typed colour, so one file serves both themes.
 
 **The One Text Colour Rule.** Each ground has one text colour. There is no grey text.
 
+**The Ground of the Route Rule.** A page opens on the ground of the route it belongs to. The catalogue, the platform
+pages, Nauta, the value ladder and contact open on gold; programs, solutions, Co-Labs and the Maker Node on deep
+forest; the ecosystem and impact on meadow; the company, careers and the legal pages on lilac; the 404 and error
+screens on the page ground. Sky is the home's, and another page uses it at most once, for the band that carries its
+heart. Two neighbouring sections never share a ground, and a page's last section, its way out, is gold unless its head
+is.
+
+**The No Button on Gold Rule.** By day the gold button is the gold ground's own colour, so on gold the way out is a
+link.
+
 **The Shell on the Page Ground Rule.** _(proposed; the owner chooses between this and the alternatives shown with the
 change that built the shell.)_ The navigation bar and the footer stand on the page ground, with a black rule between
 them and the page. The six grounds belong to the sections of a page, so the first colour a visitor sees is the page's
@@ -182,6 +192,10 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
 - **Service label:** a 2px line in the text colour with 8px corners. It is not a control.
 - **Status:** a small hexagon and the site's word for the registry's lifecycle. Never colour alone.
 - **Lists with rules:** items separated by 3px lines in the text colour, in place of cards.
+- **Titled items:** values, pillars and ways of working as a title in Title with one paragraph, two to a row from
+  40rem.
+- **Closing links:** the way out of a page: its links in Amarante at 1.5rem to 2.25rem, between 3px rules, each with
+  an arrow.
 
 **Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `apps/web/public/images/garden.svg`. A test
 fails when the two disagree, or when a drawing uses a colour that one of the themes lacks.
