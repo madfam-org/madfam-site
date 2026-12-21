@@ -16,7 +16,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { Button } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
 import { leadUtm, sessionStore, storedReferrer } from '@/lib/attribution';
 
 const INTENTS = [
@@ -219,294 +219,200 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div className="grid md:grid-cols-2 gap-6">
-        <div>
-          <label
-            htmlFor="name"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.name')} *
-          </label>
-          <input
-            {...register('name')}
-            type="text"
-            id="name"
-            aria-invalid={!!errors.name}
-            aria-describedby={errors.name ? 'name-error' : undefined}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-            placeholder={t('placeholders.name')}
-          />
-          {errors.name && (
-            <p id="name-error" role="alert" className="mt-1 text-sm text-red-600 dark:text-red-400">
-              {errors.name.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.email')} *
-          </label>
-          <input
-            {...register('email')}
-            type="email"
-            id="email"
-            aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? 'email-error' : undefined}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-            placeholder={t('placeholders.email')}
-          />
-          {errors.email && (
-            <p
-              id="email-error"
-              role="alert"
-              className="mt-1 text-sm text-red-600 dark:text-red-400"
-            >
-              {errors.email.message}
-            </p>
-          )}
-        </div>
+    <form onSubmit={handleSubmit(onSubmit)} className={g.form}>
+      <div className={g.field}>
+        <label htmlFor="name">{t('fields.name')} *</label>
+        <input
+          {...register('name')}
+          type="text"
+          id="name"
+          aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? 'name-error' : undefined}
+          className={g.input}
+          placeholder={t('placeholders.name')}
+        />
+        {errors.name && (
+          <p id="name-error" role="alert" className={g.fieldError}>
+            {errors.name.message}
+          </p>
+        )}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        <div>
-          <label
-            htmlFor="company"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.company')}
-          </label>
-          <input
-            {...register('company')}
-            type="text"
-            id="company"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-            placeholder={t('placeholders.company')}
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="phone"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.phone')}
-          </label>
-          <input
-            {...register('phone')}
-            type="tel"
-            id="phone"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-            placeholder={t('placeholders.phone')}
-          />
-        </div>
+      <div className={g.field}>
+        <label htmlFor="email">{t('fields.email')} *</label>
+        <input
+          {...register('email')}
+          type="email"
+          id="email"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? 'email-error' : undefined}
+          className={g.input}
+          placeholder={t('placeholders.email')}
+        />
+        {errors.email && (
+          <p id="email-error" role="alert" className={g.fieldError}>
+            {errors.email.message}
+          </p>
+        )}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        <div>
-          <label
-            htmlFor="intent"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.intent')} *
-          </label>
-          <select
-            {...register('intent')}
-            id="intent"
-            aria-invalid={!!errors.intent}
-            aria-describedby={errors.intent ? 'intent-error' : undefined}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-          >
-            {INTENTS.map(intent => (
-              <option key={intent} value={intent}>
-                {t(`intents.${intent}`)}
-              </option>
-            ))}
-          </select>
-          {errors.intent && (
-            <p
-              id="intent-error"
-              role="alert"
-              className="mt-1 text-sm text-red-600 dark:text-red-400"
-            >
-              {errors.intent.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="timeline"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.timeline')} *
-          </label>
-          <select
-            {...register('timeline')}
-            id="timeline"
-            aria-invalid={!!errors.timeline}
-            aria-describedby={errors.timeline ? 'timeline-error' : undefined}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-          >
-            <option value="">{t('options.select')}</option>
-            {TIMELINES.map(timeline => (
-              <option key={timeline} value={timeline}>
-                {t(`timelines.${timeline}`)}
-              </option>
-            ))}
-          </select>
-          {errors.timeline && (
-            <p
-              id="timeline-error"
-              role="alert"
-              className="mt-1 text-sm text-red-600 dark:text-red-400"
-            >
-              {errors.timeline.message}
-            </p>
-          )}
-        </div>
+      <div className={g.field}>
+        <label htmlFor="company">{t('fields.company')}</label>
+        <input
+          {...register('company')}
+          type="text"
+          id="company"
+          className={g.input}
+          placeholder={t('placeholders.company')}
+        />
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
-        <div>
-          <label
-            htmlFor="budget"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.budget')}
-          </label>
-          <select
-            {...register('budget')}
-            id="budget"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-          >
-            <option value="">{t('options.select')}</option>
-            {BUDGETS.map(budget => (
-              <option key={budget} value={budget}>
-                {t(`budgets.${budget}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label
-            htmlFor="region"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.region')} *
-          </label>
-          <input
-            {...register('region')}
-            type="text"
-            id="region"
-            aria-invalid={!!errors.region}
-            aria-describedby={errors.region ? 'region-error' : undefined}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-            placeholder={t('placeholders.region')}
-          />
-          {errors.region && (
-            <p
-              id="region-error"
-              role="alert"
-              className="mt-1 text-sm text-red-600 dark:text-red-400"
-            >
-              {errors.region.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="followUp"
-            className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
-          >
-            {t('fields.followUp')} *
-          </label>
-          <select
-            {...register('followUp')}
-            id="followUp"
-            aria-invalid={!!errors.followUp}
-            aria-describedby={errors.followUp ? 'followUp-error' : undefined}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
-          >
-            {FOLLOW_UP.map(channel => (
-              <option key={channel} value={channel}>
-                {t(`followUp.${channel}`)}
-              </option>
-            ))}
-          </select>
-          {errors.followUp && (
-            <p
-              id="followUp-error"
-              role="alert"
-              className="mt-1 text-sm text-red-600 dark:text-red-400"
-            >
-              {errors.followUp.message}
-            </p>
-          )}
-        </div>
+      <div className={g.field}>
+        <label htmlFor="phone">{t('fields.phone')}</label>
+        <input
+          {...register('phone')}
+          type="tel"
+          id="phone"
+          className={g.input}
+          placeholder={t('placeholders.phone')}
+        />
       </div>
 
-      <div>
-        <label
-          htmlFor="message"
-          className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300"
+      <div className={g.field}>
+        <label htmlFor="intent">{t('fields.intent')} *</label>
+        <select
+          {...register('intent')}
+          id="intent"
+          aria-invalid={!!errors.intent}
+          aria-describedby={errors.intent ? 'intent-error' : undefined}
+          className={g.input}
         >
-          {t('fields.message')} *
-        </label>
+          {INTENTS.map(intent => (
+            <option key={intent} value={intent}>
+              {t(`intents.${intent}`)}
+            </option>
+          ))}
+        </select>
+        {errors.intent && (
+          <p id="intent-error" role="alert" className={g.fieldError}>
+            {errors.intent.message}
+          </p>
+        )}
+      </div>
+
+      <div className={g.field}>
+        <label htmlFor="timeline">{t('fields.timeline')} *</label>
+        <select
+          {...register('timeline')}
+          id="timeline"
+          aria-invalid={!!errors.timeline}
+          aria-describedby={errors.timeline ? 'timeline-error' : undefined}
+          className={g.input}
+        >
+          <option value="">{t('options.select')}</option>
+          {TIMELINES.map(timeline => (
+            <option key={timeline} value={timeline}>
+              {t(`timelines.${timeline}`)}
+            </option>
+          ))}
+        </select>
+        {errors.timeline && (
+          <p id="timeline-error" role="alert" className={g.fieldError}>
+            {errors.timeline.message}
+          </p>
+        )}
+      </div>
+
+      <div className={g.field}>
+        <label htmlFor="budget">{t('fields.budget')}</label>
+        <select {...register('budget')} id="budget" className={g.input}>
+          <option value="">{t('options.select')}</option>
+          {BUDGETS.map(budget => (
+            <option key={budget} value={budget}>
+              {t(`budgets.${budget}`)}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className={g.field}>
+        <label htmlFor="region">{t('fields.region')} *</label>
+        <input
+          {...register('region')}
+          type="text"
+          id="region"
+          aria-invalid={!!errors.region}
+          aria-describedby={errors.region ? 'region-error' : undefined}
+          className={g.input}
+          placeholder={t('placeholders.region')}
+        />
+        {errors.region && (
+          <p id="region-error" role="alert" className={g.fieldError}>
+            {errors.region.message}
+          </p>
+        )}
+      </div>
+
+      <div className={g.field}>
+        <label htmlFor="followUp">{t('fields.followUp')} *</label>
+        <select
+          {...register('followUp')}
+          id="followUp"
+          aria-invalid={!!errors.followUp}
+          aria-describedby={errors.followUp ? 'followUp-error' : undefined}
+          className={g.input}
+        >
+          {FOLLOW_UP.map(channel => (
+            <option key={channel} value={channel}>
+              {t(`followUp.${channel}`)}
+            </option>
+          ))}
+        </select>
+        {errors.followUp && (
+          <p id="followUp-error" role="alert" className={g.fieldError}>
+            {errors.followUp.message}
+          </p>
+        )}
+      </div>
+
+      <div className={g.field}>
+        <label htmlFor="message">{t('fields.message')} *</label>
         <textarea
           {...register('message')}
           id="message"
           rows={5}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'message-error' : undefined}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lavender focus:border-transparent bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-pearl"
+          className={g.input}
           placeholder={t('placeholders.message')}
         />
         {errors.message && (
-          <p
-            id="message-error"
-            role="alert"
-            className="mt-1 text-sm text-red-600 dark:text-red-400"
-          >
+          <p id="message-error" role="alert" className={g.fieldError}>
             {errors.message.message}
           </p>
         )}
       </div>
 
       {submitStatus === 'success' && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="p-4 bg-leaf/10 border border-leaf/20 rounded-lg"
-        >
-          <p className="text-forest dark:text-leaf font-medium">{t('messages.success')}</p>
+        <div role="status" aria-live="polite" className={g.message}>
+          <p>{t('messages.success')}</p>
         </div>
       )}
 
       {submitStatus === 'error' && (
-        <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-lg">
-          <p className="text-red-700 font-medium">{t('messages.error')}</p>
+        <div role="alert" className={g.message}>
+          <p>{t('messages.error')}</p>
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-gray-500 dark:text-gray-400">* {t('requiredFields')}</p>
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          loading={isSubmitting}
-          disabled={isSubmitting || submitStatus === 'success'}
-        >
-          {t('submit')}
-        </Button>
-      </div>
+      <p className={g.fieldHint}>* {t('requiredFields')}</p>
+      <button
+        type="submit"
+        className={g.button}
+        disabled={isSubmitting || submitStatus === 'success'}
+      >
+        {t('submit')}
+      </button>
     </form>
   );
 }
