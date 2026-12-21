@@ -12,7 +12,8 @@
 // It never renders a number this component made up, and never «TBD».
 
 import { useState } from 'react';
-import { Button, Card, CardContent } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
+import ladder from '@/components/garden/ladder.module.css';
 import {
   recommendRung,
   LADDER_DISCOVERY_CALL_URL,
@@ -75,25 +76,23 @@ export function ValueLadderSelector({ strings, ladderAnchor }: ValueLadderSelect
   // ── Stage: need ────────────────────────────────────────────────────────────
   if (stage === 'need') {
     return (
-      <div className="max-w-2xl mx-auto">
+      <div className={ladder.selector}>
         <SelectorProgress label={formatStep(1)} percent={0} />
         <fieldset>
-          <legend className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">
-            {strings.needQuestion}
-          </legend>
-          <div className="grid sm:grid-cols-2 gap-3">
+          <legend className={ladder.question}>{strings.needQuestion}</legend>
+          <div className={g.choices}>
             {NEED_OPTIONS.map(opt => (
-              <Button
+              <button
                 key={opt.id}
-                variant="outline"
-                className="w-full justify-start text-left py-4 h-auto"
+                type="button"
+                className={g.choice}
                 onClick={() => {
                   setNeed(opt.id);
                   setStage('size');
                 }}
               >
                 {strings.needs[opt.id]}
-              </Button>
+              </button>
             ))}
           </div>
         </fieldset>
@@ -104,33 +103,29 @@ export function ValueLadderSelector({ strings, ladderAnchor }: ValueLadderSelect
   // ── Stage: size ────────────────────────────────────────────────────────────
   if (stage === 'size' && need) {
     return (
-      <div className="max-w-2xl mx-auto">
+      <div className={ladder.selector}>
         <SelectorProgress label={formatStep(2)} percent={50} />
         <fieldset>
-          <legend className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">
-            {strings.sizeQuestion}
-          </legend>
-          <div className="grid sm:grid-cols-3 gap-3">
+          <legend className={ladder.question}>{strings.sizeQuestion}</legend>
+          <div className={g.choices}>
             {SIZE_OPTIONS.map(sz => (
-              <Button
+              <button
                 key={sz}
-                variant="outline"
-                className="w-full justify-center text-center py-4 h-auto"
+                type="button"
+                className={g.choice}
                 onClick={() => {
                   setSize(sz);
                   setStage('result');
                 }}
               >
                 {strings.sizes[sz]}
-              </Button>
+              </button>
             ))}
           </div>
         </fieldset>
-        <div className="mt-6">
-          <Button variant="ghost" onClick={() => setStage('need')}>
-            ← {strings.back}
-          </Button>
-        </div>
+        <button type="button" className={g.textLink} onClick={() => setStage('need')}>
+          ← {strings.back}
+        </button>
       </div>
     );
   }
@@ -143,86 +138,60 @@ export function ValueLadderSelector({ strings, ladderAnchor }: ValueLadderSelect
     const showSelfServe = rec.motion === 'self-serve';
     const selfServeHref = showSelfServe ? rec.href : undefined;
 
+    // The result is a title, its lines and its links. The section's one gold
+    // button is the main action: the self-serve link when there is one,
+    // otherwise the discovery call.
     return (
-      <div className="max-w-2xl mx-auto">
-        <Card>
-          <CardContent className="p-8">
-            <p className="text-sm font-medium text-forest dark:text-leaf mb-1">
-              {strings.resultRecommended}
-            </p>
-            <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-1">
-              {strings.bands[rec.band]}
-            </h3>
-            <p className="text-neutral-600 dark:text-neutral-400 mb-4">
-              {strings.bandTaglines[rec.band]}
-            </p>
+      <div className={ladder.selector}>
+        <h3 className={g.subtitle}>
+          {strings.resultRecommended} {strings.bands[rec.band]}
+        </h3>
+        <p>{strings.bandTaglines[rec.band]}</p>
 
-            <div className="flex items-baseline gap-2 mb-6">
-              <span className="text-3xl font-bold text-neutral-900 dark:text-white">
-                {renderPricing(rec.pricing, strings.pricePending)}
-              </span>
-            </div>
+        <p className={ladder.price}>{renderPricing(rec.pricing, strings.pricePending)}</p>
 
-            <div className="bg-neutral-50 dark:bg-gray-800/50 rounded-lg p-4 mb-6">
-              <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">
-                {strings.grantsLabel}
-              </p>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                {strings.bands_grants[rec.band]}
-              </p>
-            </div>
+        <div>
+          <p className={g.names}>{strings.grantsLabel}</p>
+          <p>{strings.bands_grants[rec.band]}</p>
+        </div>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              {showSelfServe && selfServeHref && (
-                <a
-                  href={selfServeHref}
-                  target="_blank"
-                  rel={outboundRel(selfServeHref)}
-                  className="flex-1 px-5 py-3 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-lg text-center text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
-                >
-                  {strings.ctaSelfServe}
-                </a>
-              )}
-              <a
-                href={LADDER_DISCOVERY_CALL_URL}
-                target="_blank"
-                rel={outboundRel(LADDER_DISCOVERY_CALL_URL)}
-                className={`flex-1 px-5 py-3 rounded-lg text-center text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender ${
-                  showSelfServe
-                    ? 'border border-neutral-300 dark:border-gray-700 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-gray-800'
-                    : 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100'
-                }`}
-              >
-                {strings.ctaDiscoveryCall}
-              </a>
-            </div>
-
-            {/* Upsell — an option, never a default (honesty rule §3.4) */}
-            {rec.upsellBand && (
-              <div className="mt-6 pt-6 border-t border-neutral-200 dark:border-gray-800">
-                <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-2">
-                  {strings.upsellLabel}
-                </p>
-                <a
-                  href={`#${ladderAnchor}`}
-                  className="text-sm font-semibold text-purple-700 dark:text-purple-300 hover:underline underline-offset-4"
-                >
-                  {strings.bands[rec.upsellBand]} — {strings.bandTaglines[rec.upsellBand]}
-                </a>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <div className="mt-6 flex flex-wrap gap-4 justify-center">
-          <Button variant="ghost" onClick={reset}>
-            ↺ {strings.restart}
-          </Button>
+        {/* CTAs */}
+        <div className={g.actions}>
+          {showSelfServe && selfServeHref && (
+            <a
+              href={selfServeHref}
+              target="_blank"
+              rel={outboundRel(selfServeHref)}
+              className={g.button}
+            >
+              {strings.ctaSelfServe}
+            </a>
+          )}
           <a
-            href={`#${ladderAnchor}`}
-            className="inline-flex items-center px-4 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            href={LADDER_DISCOVERY_CALL_URL}
+            target="_blank"
+            rel={outboundRel(LADDER_DISCOVERY_CALL_URL)}
+            className={showSelfServe ? g.textLink : g.button}
           >
+            {strings.ctaDiscoveryCall}
+          </a>
+        </div>
+
+        {/* Upsell — an option, never a default (honesty rule §3.4) */}
+        {rec.upsellBand && (
+          <div className={ladder.upsell}>
+            <p>{strings.upsellLabel}</p>
+            <a href={`#${ladderAnchor}`} className={g.textLink}>
+              {strings.bands[rec.upsellBand]} — {strings.bandTaglines[rec.upsellBand]}
+            </a>
+          </div>
+        )}
+
+        <div className={g.actions}>
+          <button type="button" className={g.textLink} onClick={reset}>
+            ↺ {strings.restart}
+          </button>
+          <a href={`#${ladderAnchor}`} className={g.textLink}>
             {strings.ctaExplore} →
           </a>
         </div>
@@ -248,22 +217,17 @@ function renderPricing(pricing: TierPricing, pending: string): string {
 
 function SelectorProgress({ label, percent }: { label: string; percent: number }) {
   return (
-    <div className="mb-6">
-      <div className="flex justify-between text-sm text-neutral-500 dark:text-neutral-400 mb-2">
-        <span>{label}</span>
-      </div>
+    <div className={ladder.progress}>
+      <span>{label}</span>
       <div
-        className="w-full bg-neutral-200 dark:bg-gray-800 rounded-full h-2"
+        className={ladder.track}
         role="progressbar"
         aria-label={label}
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
       >
-        <div
-          className="bg-gradient-to-r from-leaf to-lavender h-2 rounded-full transition-all duration-300"
-          style={{ width: `${percent}%` }}
-        />
+        <div className={ladder.fill} style={{ width: `${percent}%` }} />
       </div>
     </div>
   );

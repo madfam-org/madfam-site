@@ -1,8 +1,10 @@
+import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
-import { Container } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
+import ladder from '@/components/garden/ladder.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import {
   ValueLadderSelector,
   type ValueLadderSelectorStrings,
@@ -127,308 +129,225 @@ export default async function ValueLadderPage({ params }: Props) {
   const extraSlices = getExtraSlices();
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-neutral-50 to-white dark:from-gray-950 dark:to-gray-900">
-      {/* ── Hero: the reach, told as the ladder ────────────────────────────── */}
-      <section className="py-16 lg:py-24">
-        <Container>
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-6xl font-bold text-neutral-900 dark:text-white mb-6">
-              {t('hero.title')}
-            </h1>
-            <p className="text-xl text-neutral-600 dark:text-neutral-400 mb-8 leading-relaxed">
-              {t('hero.subtitle')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`#${SELECTOR_ANCHOR}`}
-                className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
-              >
-                {t('hero.ctaFindRung')}
-              </a>
-              <a
-                href={`#${LADDER_ANCHOR}`}
-                className="px-8 py-3 border border-neutral-300 dark:border-gray-700 text-neutral-700 dark:text-neutral-200 rounded-lg hover:bg-neutral-100 dark:hover:bg-gray-800 transition-colors font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
-              >
-                {t('hero.ctaExplore')}
-              </a>
-            </div>
-          </div>
+    <div className={g.page}>
+      {/* The reach, told as the ladder */}
+      <PageHead
+        ground="gold"
+        titleId="ladder-title"
+        title={t('hero.title')}
+        lead={t('hero.subtitle')}
+        tile="step-compare"
+      >
+        <div className={g.actions}>
+          <a href={`#${SELECTOR_ANCHOR}`} className={g.textLink}>
+            {t('hero.ctaFindRung')}
+          </a>
+          <a href={`#${LADDER_ANCHOR}`} className={g.textLink}>
+            {t('hero.ctaExplore')}
+          </a>
+        </div>
 
-          {/* The four bands as an ascending map (top rung first) */}
-          <div className="mt-16 max-w-3xl mx-auto space-y-3">
-            {BANDS_DESC.map(band => (
-              <a
-                key={band.id}
-                href={`#band-${band.id}`}
-                className="block rounded-xl border border-neutral-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-lavender/50 hover:shadow-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="text-2xl" aria-hidden="true">
-                    {band.icon}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
-                        {t('bands.bandLabel')} {band.order}
-                      </span>
-                      <span className="font-bold text-neutral-900 dark:text-white">
-                        {t(`bands.${band.id}.name`)}
-                      </span>
-                    </div>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
-                      {t(`bands.${band.id}.oneLine`)}
-                    </p>
-                  </div>
-                </div>
+        {/* The four bands, top rung first, each a link down to its band */}
+        <ol role="list" className={ladder.map}>
+          {BANDS_DESC.map(band => (
+            <li key={band.id}>
+              <a href={`#band-${band.id}`} className={ladder.mapLink}>
+                <span className={ladder.mapNumber}>
+                  {t('bands.bandLabel')} {band.order}
+                </span>
+                <span className={ladder.mapName}>{t(`bands.${band.id}.name`)}</span>
+                <span>{t(`bands.${band.id}.oneLine`)}</span>
               </a>
-            ))}
-          </div>
+            </li>
+          ))}
+        </ol>
 
-          {/* Ladder doctrine */}
-          <div className="mt-10 max-w-3xl mx-auto grid sm:grid-cols-3 gap-4">
-            {(['oneIdentity', 'worthMore', 'nothingLost'] as const).map(key => (
-              <div key={key} className="rounded-lg bg-leaf/5 border border-leaf/10 p-4 text-center">
-                <p className="text-sm text-neutral-700 dark:text-neutral-300">
-                  {t(`hero.doctrine.${key}`)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+        {/* Ladder doctrine */}
+        <ul role="list" className={`${g.ruledGrid} ${ladder.doctrine}`}>
+          {(['oneIdentity', 'worthMore', 'nothingLost'] as const).map(key => (
+            <li key={key}>{t(`hero.doctrine.${key}`)}</li>
+          ))}
+        </ul>
+      </PageHead>
 
-      {/* ── The self-selector ──────────────────────────────────────────────── */}
-      <section id={SELECTOR_ANCHOR} className="py-16 bg-white dark:bg-gray-900/50 scroll-mt-20">
-        <Container>
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-sm font-semibold uppercase tracking-wide text-purple-700 dark:text-purple-300 mb-3">
-              {t('selector.eyebrow')}
-            </p>
-            <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-3">
+      {/* The self-selector */}
+      <section
+        id={SELECTOR_ANCHOR}
+        aria-labelledby="ladder-selector-title"
+        className={`${g.sky} ${ladder.anchor}`}
+      >
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="ladder-selector-title" className={g.title}>
               {t('selector.title')}
             </h2>
-            <p className="text-lg text-neutral-600 dark:text-neutral-400">
-              {t('selector.subtitle')}
-            </p>
-          </div>
+            <p className={g.intro}>{t('selector.subtitle')}</p>
+          </header>
           <ValueLadderSelector strings={selectorStrings} ladderAnchor={LADDER_ANCHOR} />
-        </Container>
+        </div>
       </section>
 
-      {/* ── The ladder, interactive ────────────────────────────────────────── */}
-      <section id={LADDER_ANCHOR} className="py-16 scroll-mt-20">
-        <Container>
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-4">
+      {/* The ladder, band by band */}
+      <section
+        id={LADDER_ANCHOR}
+        aria-labelledby="ladder-bands-title"
+        className={`${g.paper} ${ladder.anchor}`}
+      >
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="ladder-bands-title" className={g.title}>
               {t('ladder.title')}
             </h2>
-            <p className="text-lg text-neutral-600 dark:text-neutral-400">{t('ladder.subtitle')}</p>
-          </div>
+            <p className={g.intro}>{t('ladder.subtitle')}</p>
+          </header>
 
-          <div className="max-w-4xl mx-auto space-y-8">
+          <ol role="list" className={`${g.ruled} ${ladder.bands}`}>
             {BANDS_DESC.map(band => (
-              <div
-                key={band.id}
-                id={`band-${band.id}`}
-                className="rounded-2xl border border-neutral-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden scroll-mt-20"
-              >
-                {/* Band header */}
-                <div className="p-6 border-b border-neutral-100 dark:border-gray-800 bg-neutral-50/60 dark:bg-gray-800/30">
-                  <div className="flex items-start gap-4">
-                    <span className="text-3xl" aria-hidden="true">
-                      {band.icon}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="text-xs font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
-                          {t('bands.bandLabel')} {band.order}
-                        </span>
-                        <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
-                          {t(`bands.${band.id}.name`)}
-                        </h3>
-                      </div>
-                      <p className="text-neutral-600 dark:text-neutral-400 mt-1">
-                        {t(`bands.${band.id}.oneLine`)}
-                      </p>
-                    </div>
-                  </div>
-                  {/* Value-vs-incumbent line */}
-                  <p className="mt-4 text-sm text-neutral-700 dark:text-neutral-300 bg-lavender/5 border border-lavender/10 rounded-lg p-3">
-                    <span className="font-semibold">{t('ladder.valueVs')}</span>{' '}
-                    {t(`bands.${band.id}.valueVs`)}
-                  </p>
+              <li key={band.id} id={`band-${band.id}`} className={ladder.anchor}>
+                <div className={ladder.bandHead}>
+                  <h3 className={g.subtitle}>{t(`bands.${band.id}.name`)}</h3>
+                  <span className={g.label}>
+                    {t('bands.bandLabel')} {band.order}
+                  </span>
                 </div>
+                <p className={ladder.bandText}>{t(`bands.${band.id}.oneLine`)}</p>
+                {/* Value-vs-incumbent line */}
+                <p className={ladder.bandText}>
+                  <span className={g.names}>{t('ladder.valueVs')}</span>{' '}
+                  {t(`bands.${band.id}.valueVs`)}
+                </p>
 
-                {/* Band body */}
-                <div className="p-6">
-                  {/* Band 1 — slices */}
-                  {band.id === 'slice' && (
-                    <div>
-                      <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-4">
-                        {t('bands.slice.grants')}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {registrySlices.map(({ platform: p, target }) => (
+                {/* Band 1 — slices */}
+                {band.id === 'slice' && (
+                  <>
+                    <p className={ladder.bandText}>{t('bands.slice.grants')}</p>
+                    <ul role="list" className={ladder.products}>
+                      {registrySlices.map(({ platform: p, target }) => (
+                        <li key={p.slug}>
                           <a
-                            key={p.slug}
                             href={target.href}
                             target="_blank"
                             rel={outboundRel(target.href)}
-                            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-neutral-200 dark:border-gray-700 text-sm text-neutral-800 dark:text-neutral-200 hover:border-lavender/50 hover:bg-neutral-50 dark:hover:bg-gray-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+                            className={g.textLink}
                           >
-                            <span aria-hidden="true">{p.icon}</span>
                             {p.name}
                           </a>
-                        ))}
-                        {extraSlices.map(s => (
+                        </li>
+                      ))}
+                      {extraSlices.map(s => (
+                        <li key={s.slug}>
                           <a
-                            key={s.slug}
                             href={s.target.href}
                             target="_blank"
                             rel={outboundRel(s.target.href)}
-                            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-neutral-200 dark:border-gray-700 text-sm text-neutral-800 dark:text-neutral-200 hover:border-lavender/50 hover:bg-neutral-50 dark:hover:bg-gray-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+                            className={g.textLink}
                           >
-                            <span aria-hidden="true">{s.icon}</span>
                             {s.name}
                           </a>
-                        ))}
-                      </div>
-                      <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
-                        {t('bands.slice.priceNote')}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* Band 2 — bundles */}
-                  {band.id === 'bundle' && (
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {BUNDLES.map(bundle => (
-                        <div
-                          key={bundle.id}
-                          className="rounded-xl border border-neutral-200 dark:border-gray-800 p-5"
-                        >
-                          <h4 className="font-bold text-neutral-900 dark:text-white mb-1">
-                            {t(`bundles.${bundle.id}.name`)}
-                          </h4>
-                          <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-3">
-                            {t(`bundles.${bundle.id}.description`)}
-                          </p>
-                          <p className="text-lg font-bold text-neutral-900 dark:text-white mb-4">
-                            {formatPrice(bundle.pricing)}
-                          </p>
-                          <a
-                            href={bundle.href}
-                            target="_blank"
-                            rel={outboundRel(bundle.href)}
-                            className="inline-flex items-center px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-lg text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
-                          >
-                            {t(
-                              bundle.motion === 'self-serve' ? 'cta.selfServe' : 'cta.discoveryCall'
-                            )}
-                          </a>
-                        </div>
+                        </li>
                       ))}
-                    </div>
-                  )}
+                    </ul>
+                    <p className={ladder.bandText}>{t('bands.slice.priceNote')}</p>
+                  </>
+                )}
 
-                  {/* Bands 3 & 4 — the registry's Nauta tiers */}
-                  {(band.id === 'erp' || band.id === 'vcto') && (
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {bandRungs[band.id].map(rung => (
-                        <div
-                          key={rung.id}
-                          className="rounded-xl border border-neutral-200 dark:border-gray-800 p-5 flex flex-col"
+                {/* Band 2 — bundles */}
+                {band.id === 'bundle' && (
+                  <ul role="list" className={`${g.items} ${ladder.offers}`}>
+                    {BUNDLES.map(bundle => (
+                      <li key={bundle.id}>
+                        <h4 className={ladder.offerName}>{t(`bundles.${bundle.id}.name`)}</h4>
+                        <p>{t(`bundles.${bundle.id}.description`)}</p>
+                        <p className={ladder.price}>{formatPrice(bundle.pricing)}</p>
+                        <a
+                          href={bundle.href}
+                          target="_blank"
+                          rel={outboundRel(bundle.href)}
+                          className={g.arrowLink}
                         >
-                          <h4 className="font-bold text-neutral-900 dark:text-white mb-1">
-                            {rung.label}
-                          </h4>
-                          <p className="text-2xl font-bold text-neutral-900 dark:text-white mb-1">
-                            {formatPrice(rung.pricing)}
-                          </p>
-                          <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4 flex-1">
-                            {t(`bands.${band.id}.grants`)}
-                          </p>
-                          <a
-                            href={rung.href}
-                            target="_blank"
-                            rel={outboundRel(rung.href)}
-                            className="inline-flex items-center justify-center px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-lg text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
-                          >
-                            {t(
-                              rung.motion === 'self-serve' ? 'cta.selfServe' : 'cta.discoveryCall'
-                            )}
-                          </a>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
+                          {t(
+                            bundle.motion === 'self-serve' ? 'cta.selfServe' : 'cta.discoveryCall'
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {/* Bands 3 & 4 — the registry's Nauta tiers */}
+                {(band.id === 'erp' || band.id === 'vcto') && (
+                  <ul role="list" className={`${g.items} ${ladder.offers}`}>
+                    {bandRungs[band.id].map(rung => (
+                      <li key={rung.id}>
+                        <h4 className={ladder.offerName}>{rung.label}</h4>
+                        <p className={ladder.price}>{formatPrice(rung.pricing)}</p>
+                        <p>{t(`bands.${band.id}.grants`)}</p>
+                        <a
+                          href={rung.href}
+                          target="_blank"
+                          rel={outboundRel(rung.href)}
+                          className={g.arrowLink}
+                        >
+                          {t(rung.motion === 'self-serve' ? 'cta.selfServe' : 'cta.discoveryCall')}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
             ))}
-          </div>
-        </Container>
+          </ol>
+        </div>
       </section>
 
-      {/* ── Proof: the moats ───────────────────────────────────────────────── */}
-      <section className="py-16 bg-white dark:bg-gray-900/50">
-        <Container>
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-4">
+      {/* Proof: the moats */}
+      <section aria-labelledby="ladder-proof-title" className={g.lilac}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="ladder-proof-title" className={g.title}>
               {t('proof.title')}
             </h2>
-            <p className="text-lg text-neutral-600 dark:text-neutral-400">{t('proof.subtitle')}</p>
-          </div>
-          <div className="max-w-4xl mx-auto grid sm:grid-cols-2 gap-6">
+            <p className={g.intro}>{t('proof.subtitle')}</p>
+          </header>
+          <ul role="list" className={g.items}>
             {(['fiscalNative', 'salidaDigna', 'vctoInBox', 'bestOfBreed'] as const).map(key => (
-              <div
-                key={key}
-                className="rounded-xl border border-neutral-200 dark:border-gray-800 p-6"
-              >
-                <h3 className="font-bold text-neutral-900 dark:text-white mb-2">
-                  {t(`proof.moats.${key}.title`)}
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                  {t(`proof.moats.${key}.description`)}
-                </p>
-              </div>
+              <li key={key}>
+                <h3 className={g.subtitle}>{t(`proof.moats.${key}.title`)}</h3>
+                <p>{t(`proof.moats.${key}.description`)}</p>
+              </li>
             ))}
-          </div>
-        </Container>
+          </ul>
+        </div>
       </section>
 
-      {/* ── Closing CTA ────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-neutral-900">
-        <Container>
-          <div className="text-center max-w-4xl mx-auto">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">{t('closing.title')}</h2>
-            <p className="text-xl text-white/80 mb-12">{t('closing.subtitle')}</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`#${SELECTOR_ANCHOR}`}
-                className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
-              >
-                {t('hero.ctaFindRung')}
-              </a>
+      {/* The way out */}
+      <section aria-labelledby="ladder-closing-title" className={g.paper}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="ladder-closing-title" className={g.title}>
+              {t('closing.title')}
+            </h2>
+            <p className={g.intro}>{t('closing.subtitle')}</p>
+          </header>
+          <ul role="list" className={g.ways}>
+            <li>
+              <a href={`#${SELECTOR_ANCHOR}`}>{t('hero.ctaFindRung')}</a>
+            </li>
+            <li>
               <a
                 href={LADDER_DISCOVERY_CALL_URL}
                 target="_blank"
                 rel={outboundRel(LADDER_DISCOVERY_CALL_URL)}
-                className="px-8 py-3 border border-white text-white rounded-lg hover:bg-white/10 transition-colors font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {t('cta.discoveryCall')}
               </a>
-            </div>
-            <p className="mt-8 text-sm text-white/50">
-              <Link
-                href={getLocalizedUrl('products', validLocale)}
-                className="underline hover:text-white/80 transition-colors"
-              >
-                {t('closing.exploreProducts')}
-              </Link>
-            </p>
-          </div>
-        </Container>
+            </li>
+          </ul>
+          <Link href={getLocalizedUrl('products', validLocale)} className={g.textLink}>
+            {t('closing.exploreProducts')}
+          </Link>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
