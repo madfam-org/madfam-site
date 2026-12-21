@@ -1,0 +1,439 @@
+/* The previews of the platform pages: each one is a small drawing of a
+   product's screen, set on one white sign with a black outline, the same by day
+   and by night. The frame, grounds, type, links, signs, status and lists with
+   rules are in garden.module.css. */
+
+/* ── The sign a preview is drawn on ───────────────────────────────────────── */
+
+/* A larger sign than g.sign: left-aligned, with room for a screen inside. */
+.preview {
+  --focus: #111111;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 1.5rem;
+  border: 3px solid var(--garden-line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: clamp(1.125rem, 3vw, 2rem);
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+/* A screen the width of a phone. */
+.narrow {
+  max-width: 24rem;
+}
+
+/* A screen the width of a terminal window. */
+.medium {
+  max-width: 42rem;
+}
+
+/* Two parts of one screen: side by side on a wide screen, one above the other
+   on a phone, with a rule between them. */
+.parts > * + * {
+  border-top: var(--line);
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  /* The first part takes two thirds. */
+  .partsWide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .parts > :first-child {
+    padding-right: 2rem;
+  }
+
+  .parts > * + * {
+    border-top: 0;
+    border-left: var(--line);
+    padding-top: 0;
+    padding-left: 2rem;
+  }
+}
+
+/* ── Type inside a preview: Figtree only ──────────────────────────────────── */
+
+/* A product's name at the top of its screen. */
+.name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* A heading on the screen. */
+.heading {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.small {
+  font-size: 0.9375rem;
+}
+
+/* Code, commands and file names. */
+.mono {
+  font-family: var(--mono);
+}
+
+/* Lines of code or of a terminal: black on the white sign, wrapped rather than
+   scrolled, so a phone never scrolls sideways. */
+.code {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The title line of a window, above a rule. */
+.windowTitle {
+  border-bottom: var(--line);
+  padding-bottom: 0.625rem;
+}
+
+/* The terminal's cursor, still, a line below the last command. */
+.cursorLine {
+  margin-top: 0.75rem;
+}
+
+/* A line at the foot of a part, under a rule. */
+.ruledAbove {
+  margin-top: 0.5rem;
+  border-top: var(--line);
+  padding-top: 1rem;
+}
+
+/* A unit after a figure, in regular weight. */
+.unit {
+  margin-left: 0.125rem;
+  font-weight: 400;
+}
+
+/* A large figure. */
+.count {
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ── Arrangements ─────────────────────────────────────────────────────────── */
+
+/* Things in a row that wrap on a phone. */
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+/* A name on the left and its value on the right. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+/* A short column; each thing keeps the width of its words. */
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+/* A column whose things fill its width. */
+.fill {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Labels in a row. */
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A smaller outlined label, for formats and protocols. */
+.labelSmall {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Columns of a ruled grid whose things keep the width of their words. */
+.features {
+  --column: 12rem;
+}
+
+.steps {
+  --column: 11rem;
+}
+
+.features > *,
+.steps > * {
+  justify-items: start;
+}
+
+.machines {
+  --column: 14rem;
+}
+
+/* ── Drawn controls: they look like the product's, and do nothing here ────── */
+
+/* The site's button, drawn: gold, black outline, a darker front edge. */
+.mockButton {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--garden-line);
+  border-radius: 10px;
+  background: var(--garden-button);
+  box-shadow: inset 0 -6px 0 var(--garden-button-edge);
+  padding: 0.75rem 1.5rem calc(0.75rem + 6px);
+  color: #111111;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: default;
+}
+
+/* The gold of the button on the one thing a screen shows as its result. */
+.mark {
+  border: 2px solid var(--garden-line);
+  border-radius: 6px;
+  background: var(--garden-button);
+  padding: 0.0625rem 0.5rem;
+  color: #111111;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* A field, drawn: an outline with what it holds. */
+.field {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 0.375rem 0.875rem;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* A link, drawn: bold and underlined. */
+.mockLink {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  cursor: default;
+}
+
+.icon,
+.iconSmall {
+  display: block;
+  flex: none;
+}
+
+.icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.iconSmall {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ── Tabs that a visitor switches ─────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+  border-bottom: var(--line);
+}
+
+/* The tab in use is bold and stands on a heavier rule, so colour says nothing. */
+.tab {
+  min-height: 2.75rem;
+  margin-bottom: -3px;
+  border-bottom: 6px solid transparent;
+  padding: 0.5rem 0.875rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.tab:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: currentColor;
+  font-weight: 700;
+}
+
+/* Tabs that share the width equally. */
+.tabsEven .tab {
+  flex: 1;
+}
+
+/* ── Charts, flat ─────────────────────────────────────────────────────────── */
+
+/* A name and its value above a bar. */
+.meter {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* A bar: black inside a black outline, on white. */
+.track {
+  overflow: hidden;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.trackTall {
+  height: 1.25rem;
+}
+
+.bar {
+  height: 100%;
+  background: currentColor;
+}
+
+/* Rows of bars: a name, the bar and its value. */
+.barChart {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 5rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barValue {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A line chart: a 3px black line over thin guides, on a black base line. */
+.chart {
+  position: relative;
+  height: 7rem;
+  border-bottom: var(--line);
+}
+
+.guides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 0.5rem;
+}
+
+.guides > * {
+  border-bottom: 1px dashed currentColor;
+}
+
+.curve {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.months {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+/* ── A gallery of designs ─────────────────────────────────────────────────── */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.gallery > * {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  border-top: var(--line);
+  padding-top: 0.875rem;
+}
+
+@media (min-width: 40rem) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The shape of a design, in black line. */
+.drawing {
+  width: 100%;
+  height: 5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Sliders ──────────────────────────────────────────────────────────────── */
+
+/* The browser's own slider in black, 2.75rem high, so it is a full touch target. */
+.slider {
+  width: 100%;
+  height: 2.75rem;
+  accent-color: #111111;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}
+
+.wide {
+  width: 100%;
+}

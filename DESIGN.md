@@ -196,6 +196,17 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
   40rem.
 - **Closing links:** the way out of a page: its links in Amarante at 1.5rem to 2.25rem, between 3px rules, each with
   an arrow.
+- **Product item** (the catalogue, the index of platforms): a product's name as the item's heading, its status, its
+  labels, one paragraph, a plain list of features and its links, under a 3px rule. The name is the link, 2.75rem
+  high; an item is never one whole link. A product's status always comes from
+  `apps/web/components/ecosystem/LifecycleBadge.tsx`.
+- **Table:** real table markup with 3px rules and no fills. The column that is the page's own subject is bold.
+  Under 40rem the rows become a stacked list.
+- **Disclosure:** the browser's own `details` between 3px rules, with a summary at least 2.75rem high. It opens
+  without motion.
+- **Preview:** a product's mock screen is one large sign: white, black outline, black text, by day and by night. Its
+  rows are separated by rules, one thing in it is gold, a chart is black bars or a 3px black line, and code and
+  commands are monospace, the only place monospace is used. Nothing in it moves unless the visitor moves it.
 
 **Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `apps/web/public/images/garden.svg`. A test
 fails when the two disagree, or when a drawing uses a colour that one of the themes lacks.

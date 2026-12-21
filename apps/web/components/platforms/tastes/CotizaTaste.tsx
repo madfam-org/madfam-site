@@ -1,13 +1,16 @@
+import g from '@/components/garden/garden.module.css';
+import pv from '@/components/garden/previews.module.css';
+
 const STEPS = [
   {
     label: 'Upload',
     icon: (
       <svg
-        className="w-6 h-6"
+        className={pv.iconSmall}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={2}
       >
         <path
           strokeLinecap="round"
@@ -17,23 +20,21 @@ const STEPS = [
       </svg>
     ),
     content: (
-      <div className="mt-3 text-xs">
-        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800">
-          <span className="text-blue-600 dark:text-blue-400 font-mono">gear-bracket.stl</span>
-        </div>
-        <p className="mt-1.5 text-gray-400">12.4 MB</p>
-      </div>
+      <>
+        <span className={`${g.label} ${pv.mono}`}>gear-bracket.stl</span>
+        <p className={pv.small}>12.4 MB</p>
+      </>
     ),
   },
   {
     label: 'Material',
     icon: (
       <svg
-        className="w-6 h-6"
+        className={pv.iconSmall}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={2}
       >
         <path
           strokeLinecap="round"
@@ -43,23 +44,21 @@ const STEPS = [
       </svg>
     ),
     content: (
-      <div className="mt-3 text-xs space-y-1">
-        <div className="px-3 py-2 rounded-lg bg-green-50 dark:bg-green-900/30 border border-green-300 dark:border-green-700 font-semibold text-green-700 dark:text-green-300">
-          PETG
-        </div>
-        <p className="text-gray-400">PLA, ABS, Nylon</p>
-      </div>
+      <>
+        <span className={g.label}>PETG</span>
+        <p className={pv.small}>PLA, ABS, Nylon</p>
+      </>
     ),
   },
   {
     label: 'Process',
     icon: (
       <svg
-        className="w-6 h-6"
+        className={pv.iconSmall}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={2}
       >
         <path
           strokeLinecap="round"
@@ -70,23 +69,21 @@ const STEPS = [
       </svg>
     ),
     content: (
-      <div className="mt-3 text-xs space-y-1">
-        <div className="px-3 py-2 rounded-lg bg-purple-100 dark:bg-purple-900/30 border border-purple-300 dark:border-purple-700 font-semibold text-purple-700 dark:text-purple-300">
-          FDM 3D Printing
-        </div>
-        <p className="text-gray-400">CNC, Laser</p>
-      </div>
+      <>
+        <span className={g.label}>FDM 3D Printing</span>
+        <p className={pv.small}>CNC, Laser</p>
+      </>
     ),
   },
   {
     label: 'Price',
     icon: (
       <svg
-        className="w-6 h-6"
+        className={pv.iconSmall}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={2}
       >
         <path
           strokeLinecap="round"
@@ -96,70 +93,33 @@ const STEPS = [
       </svg>
     ),
     content: (
-      <div className="mt-3">
-        <span className="text-2xl font-bold text-gray-900 dark:text-white">$23.50</span>
-        <span className="ml-2 inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300">
-          Instant quote
-        </span>
-      </div>
+      <>
+        <span className={`${pv.mark} ${pv.amount}`}>$23.50</span>
+        <span className={g.label}>Instant quote</span>
+      </>
     ),
   },
 ];
 
+/** A drawing of Cotiza's four steps, in order under rules, on a sign. Nothing in it moves or responds. */
 export function CotizaTaste() {
   return (
     <div
       role="img"
       aria-label="Cotiza automated quoting flow: upload file, select material, choose process, receive instant price"
+      className={pv.preview}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 items-start">
-        {STEPS.map((step, i) => (
-          <div key={step.label} className="flex items-start">
-            {/* Step card */}
-            <div className="flex-1 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-                <span aria-hidden="true">{step.icon}</span>
-                <span className="text-sm font-semibold">{step.label}</span>
-              </div>
-              {step.content}
+      <ol role="list" className={`${g.ruledGrid} ${pv.steps}`}>
+        {STEPS.map(step => (
+          <li key={step.label}>
+            <div className={pv.inline}>
+              <span aria-hidden="true">{step.icon}</span>
+              <span className={pv.heading}>{step.label}</span>
             </div>
-
-            {/* Arrow connector (desktop) / vertical dots (mobile) */}
-            {i < STEPS.length - 1 && (
-              <>
-                <span
-                  className="hidden lg:flex items-center px-2 pt-8 text-gray-300 dark:text-gray-600"
-                  aria-hidden="true"
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M13 7l5 5m0 0l-5 5m5-5H6"
-                    />
-                  </svg>
-                </span>
-                <span
-                  className="flex lg:hidden justify-center w-full py-2 text-gray-300 dark:text-gray-600"
-                  aria-hidden="true"
-                >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <circle cx="12" cy="4" r="2" />
-                    <circle cx="12" cy="12" r="2" />
-                    <circle cx="12" cy="20" r="2" />
-                  </svg>
-                </span>
-              </>
-            )}
-          </div>
+            {step.content}
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
