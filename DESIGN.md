@@ -213,6 +213,10 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
   carries no meaning the list has no numbers.
 - **Questions:** each question is a disclosure; opening one closes the others where the browser supports it.
 - **Goal:** a development goal is a label with its number and its name. It has no colour of its own.
+- **Form beside its aside:** from 64rem the form takes seven parts and the other ways to reach us five; on a phone
+  the form comes first.
+- **Code to scan:** a QR code stands on a white sign with a black outline, by day and by night, because a code needs
+  its light ground.
 
 **Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `apps/web/public/images/garden.svg`. A test
 fails when the two disagree, or when a drawing uses a colour that one of the themes lacks.
