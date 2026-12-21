@@ -207,6 +207,8 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
 - **Preview:** a product's mock screen is one large sign: white, black outline, black text, by day and by night. Its
   rows are separated by rules, one thing in it is gold, a chart is black bars or a 3px black line, and code and
   commands are monospace, the only place monospace is used. Nothing in it moves unless the visitor moves it.
+- **Progress:** an outlined track with a solid fill in the text colour. It stands still.
+- **Price:** bold, in the text colour, and only on the value ladder, from the registry.
 
 **Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `apps/web/public/images/garden.svg`. A test
 fails when the two disagree, or when a drawing uses a colour that one of the themes lacks.
