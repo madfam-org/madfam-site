@@ -29,8 +29,8 @@ apps/web/
 │   ├── api/               # API routes
 │   ├── (pages)/          # Page routes
 │   ├── layout.tsx        # Root layout
-│   └── globals.css       # Global styles AND the live Tailwind config
-│                         #   (@theme tokens, @plugin registrations)
+│   └── globals.css       # Base styles and the live Tailwind config
+│                         #   (the dark variant, @plugin registrations)
 ├── components/            # React components
 ├── lib/                  # Utilities
 ├── public/               # Static assets
@@ -118,22 +118,15 @@ and `/unsubscribe`. Removed routes (`/assessment`, `/calculator`, `/estimator`, 
 
 ## Styling
 
-We use Tailwind CSS with custom configuration:
+The look is the garden block, described in the repository's `DESIGN.md`:
 
-- Custom colors matching brand
-- Fluid typography with clamp()
-- Animation utilities
-- Custom component classes
-
-### Design Tokens
-
-```css
---color-sun: #ffd93d;
---color-leaf: #6bcb77;
---color-lavender: #9b59b6;
---color-obsidian: #0a0e27;
---color-pearl: #fafafa;
-```
+- Colours, by day and by night, as custom properties in
+  `components/garden/garden.css`
+- Shared parts (grounds, type, links, signs, lists with rules, the page head,
+  forms) in `components/garden/garden.module.css`, and one small stylesheet per
+  page family beside it
+- The drawings as code in `scripts/garden/draw.mjs`, written to one SVG sprite by
+  `pnpm garden`
 
 ## Performance
 

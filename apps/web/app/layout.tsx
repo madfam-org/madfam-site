@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { DarkModeScript } from './dark-mode-script';
 import { garden } from '@/components/garden/garden-fonts';
-import { BrandThemeProvider } from '@/components/ui';
 import { PLAUSIBLE_HOST } from '@/lib/plausible';
 import {
   LOCALE_HEADER,
@@ -17,8 +16,7 @@ import '@/components/garden/garden.css';
 // The garden block's colours (`.garden`) and its two typefaces are set on the
 // body, so the navigation bar, the footer, every page and anything rendered in
 // a portal read the same ones. A page uses them through
-// components/garden/garden.module.css; a page still in the earlier style is not
-// changed by them.
+// components/garden/garden.module.css.
 
 export const metadata: Metadata = {
   // Resolves the file-based opengraph-image / twitter-image URLs.
@@ -71,13 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           />
         )}
       </head>
-      <body
-        className={`garden ${garden} font-body antialiased bg-white dark:bg-obsidian text-obsidian dark:text-pearl transition-colors`}
-      >
-        <BrandThemeProvider defaultBrandMode="solarpunk-legacy" defaultColorMode="light">
-          {children}
-        </BrandThemeProvider>
-      </body>
+      <body className={`garden ${garden} antialiased`}>{children}</body>
     </html>
   );
 }

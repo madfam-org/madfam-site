@@ -62,8 +62,9 @@ projection (`apps/web/lib/data/projection.public.json`). Copy and code must not 
 - No licence is named by hand; the share of platforms that publish their code is computed (R57).
 - No sign-in (R42), and no public phone line (R47).
 
-**Technical:** Next.js (App Router), next-intl, Tailwind CSS v4 with tokens in `apps/web/app/globals.css` and the garden
-block's in `apps/web/components/garden/garden.css`, a nonce-based content security policy, deployed on Enclii.
+**Technical:** Next.js (App Router), next-intl, Tailwind CSS v4, the garden block's colours in
+`apps/web/components/garden/garden.css` and its shared parts in `apps/web/components/garden/garden.module.css`, a
+nonce-based content security policy, deployed on Enclii.
 
 **Open, and not to be filled in by an agent**
 

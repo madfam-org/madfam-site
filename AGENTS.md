@@ -8,7 +8,7 @@
 
 <!-- MADFAM-AGENTS-CANONICAL v1 -->
 
-> Last Updated: 2026-11-26
+> Last Updated: 2026-12-20
 
 This is the canonical instruction file for Claude, Codex, and any other LLM
 agent working in this repository. `CLAUDE.md` is kept only as a compatibility
@@ -372,7 +372,6 @@ otherwise delete. SPARK and Primavera3D are likewise retired brands.
 ### Mobile Optimization
 
 - Touch targets: 44px minimum, 48px recommended
-- Use MobileButton and MobileInput components
 - Font size 16px minimum for inputs (prevents iOS zoom)
 
 ## Key Data Files
@@ -434,10 +433,15 @@ export function NewComponent({ className }: NewComponentProps) {
 
 ### Styling
 
-- Tailwind CSS only (no inline styles)
+- The look is the garden block, described in `DESIGN.md`. A page is built from
+  the shared parts in `apps/web/components/garden/garden.module.css` (grounds,
+  type, links, signs, lists with rules, the page head, forms) plus one small
+  stylesheet of its own; colours are the custom properties in
+  `apps/web/components/garden/garden.css`, by day and by night.
+- No inline styles, no `dark:` utilities, no hex colour in a component.
+  Tailwind utilities are for layout helpers only (`sr-only`, `hidden`).
 - Mobile-first responsive design
-- Use design tokens from the `@theme` block in `apps/web/app/globals.css`.
-  **Not `tailwind.config.ts`** — Tailwind v4 never reads it (no `@config`
+- **Not `tailwind.config.ts`** — Tailwind v4 never reads it (no `@config`
   directive exists), so anything added there silently emits nothing.
 
 ### Git Commits
@@ -520,10 +524,10 @@ pnpm test
 - **Build errors**: Run `pnpm clean && pnpm install`
 - **Type errors**: Check `pnpm typecheck`
 - **Import errors**: Verify package exports
-- **Style issues**: Check `apps/web/app/globals.css` — the `@theme` block for
-  tokens, the `@plugin` lines for plugins. `tailwind.config.ts` is inert under
-  v4 and is the wrong file to debug in; a utility that emits no CSS is usually
-  one that only exists there.
+- **Style issues**: Check `apps/web/components/garden/garden.css` for a colour
+  and `garden.module.css` for a shared part; `apps/web/app/globals.css` holds
+  only the base and the `@plugin` lines. `tailwind.config.ts` is inert under v4
+  and is the wrong file to debug in.
 
 ### Useful Commands
 
