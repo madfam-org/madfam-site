@@ -1,0 +1,40 @@
+/* The impact page's own parts, and the goal labels of SDGBadge. The frame,
+   grounds, type, links, labels and lists with rules are in garden.module.css. */
+
+/* ── What each piece of work serves ───────────────────────────────────────── */
+
+.mappings {
+  --column: 20rem;
+}
+
+/* The goals under a summary stand a little apart from it. */
+.mappings .goals {
+  margin-top: 0.5rem;
+}
+
+/* ── SDGBadge: goals named in the ground's text colour, never by colour ───── */
+
+.goals {
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+/* The labels and the words after them, as one link. */
+.goalsLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.goalsLinkText {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.goalsLink:hover .goalsLinkText {
+  text-decoration-thickness: 4px;
+}

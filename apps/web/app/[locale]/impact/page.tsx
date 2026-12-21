@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { Container, Heading } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
+import s from '@/components/garden/impact.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo-urls';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,9 +25,15 @@ interface SDGMapping {
   product: string;
   summary: string;
   sdgs: string[];
-  icon?: string;
 }
 
+const PILLARS = ['circularity', 'traceability', 'ethicalData', 'latamTalent'] as const;
+
+/**
+ * The impact page as a garden block: the goals each piece of work serves, the
+ * pillars, and the way out. A goal is named by its number and its name, in the
+ * ground's text colour; nothing is said by colour.
+ */
 export default async function ImpactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations('impact');
@@ -37,37 +45,31 @@ export default async function ImpactPage({ params }: { params: Promise<{ locale:
       product: 'Dhanam',
       summary: t('sdgMap.dhanam.summary'),
       sdgs: t.raw('sdgMap.dhanam.sdgs') as string[],
-      icon: '🏦',
     },
     {
       product: 'Cotiza',
       summary: t('sdgMap.cotizaStudio.summary'),
       sdgs: t.raw('sdgMap.cotizaStudio.sdgs') as string[],
-      icon: '📊',
     },
     {
       product: 'Forgesight',
       summary: t('sdgMap.forgeSight.summary'),
       sdgs: t.raw('sdgMap.forgeSight.sdgs') as string[],
-      icon: '🔍',
     },
     {
       product: t('sdgMap.platforms.name'),
       summary: t('sdgMap.platforms.summary'),
       sdgs: t.raw('sdgMap.platforms.sdgs') as string[],
-      icon: '🧪',
     },
     {
       product: t('sdgMap.manufacturing.name'),
       summary: t('sdgMap.manufacturing.summary'),
       sdgs: t.raw('sdgMap.manufacturing.sdgs') as string[],
-      icon: '🏭',
     },
     {
       product: t('sdgMap.programs.name'),
       summary: t('sdgMap.programs.summary'),
       sdgs: t.raw('sdgMap.programs.sdgs') as string[],
-      icon: '📚',
     },
   ];
 
@@ -76,185 +78,89 @@ export default async function ImpactPage({ params }: { params: Promise<{ locale:
     return match ? match[0] : '';
   };
 
-  const getSDGColor = (sdgNumber: string): string => {
-    const colors: { [key: string]: string } = {
-      '1': '#E5243B',
-      '2': '#DDA63A',
-      '3': '#4C9F38',
-      '4': '#C5192D',
-      '5': '#FF3A21',
-      '6': '#26BDE2',
-      '7': '#FCC30B',
-      '8': '#A21942',
-      '9': '#FD6925',
-      '10': '#DD1367',
-      '11': '#FD9D24',
-      '12': '#BF8B2E',
-      '13': '#3F7E44',
-      '14': '#0A97D9',
-      '15': '#56C02B',
-      '16': '#00689D',
-      '17': '#19486A',
-    };
-    return colors[sdgNumber] || '#666666';
-  };
-
   return (
-    <main className="min-h-screen bg-gradient-to-b from-neutral-50 to-white">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-brand-green/5 to-brand-purple/5">
-        <Container>
-          <div className="text-center max-w-4xl mx-auto">
-            <Heading
-              level={1}
-              className="text-4xl lg:text-6xl font-bold text-neutral-900 mb-6 dark:text-white"
-            >
-              {t('hero.title')}
-            </Heading>
-            <p className="text-xl text-neutral-600 mb-8 leading-relaxed dark:text-neutral-400">
-              {corporateT('purpose')}
-            </p>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-green/10 rounded-full text-sm text-brand-green">
-              <span className="w-2 h-2 bg-brand-green rounded-full animate-pulse" />
-              {t('hero.badge')}
-            </div>
-          </div>
-        </Container>
-      </section>
+    <div className={g.page}>
+      {/* Head */}
+      <PageHead
+        ground="meadow"
+        titleId="impact-title"
+        title={t('hero.title')}
+        lead={corporateT('purpose')}
+        tile="tile-plaza"
+      >
+        <p className={g.status}>{t('hero.badge')}</p>
+      </PageHead>
 
-      {/* SDG Alignment Section */}
-      <section className="py-16">
-        <Container>
-          <div className="mb-12 text-center">
-            <Heading level={2} className="text-3xl font-bold text-neutral-900 mb-4 dark:text-white">
+      {/* SDG alignment */}
+      <section aria-labelledby="impact-sdg-heading" className={g.paper}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="impact-sdg-heading" className={g.title}>
               {t('sdgAlignment.title')}
-            </Heading>
-            <p className="text-lg text-neutral-600 max-w-3xl mx-auto dark:text-neutral-400">
-              {t('sdgAlignment.description')}
-            </p>
-          </div>
+            </h2>
+            <p className={g.intro}>{t('sdgAlignment.description')}</p>
+          </header>
 
-          {/* SDG Grid */}
-          <div className="space-y-8 max-w-6xl mx-auto">
+          <ul role="list" className={`${g.ruledGrid} ${s.mappings}`}>
             {sdgMappings.map(mapping => (
-              <div
-                key={mapping.product}
-                className="bg-white rounded-xl border border-neutral-200 p-6 hover:shadow-lg transition-shadow dark:bg-gray-900 dark:border-gray-800"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="text-3xl">{mapping.icon}</div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-neutral-900 mb-2 dark:text-white">
-                      {mapping.product}
-                    </h3>
-                    <p className="text-neutral-600 mb-4 dark:text-neutral-400">{mapping.summary}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {mapping.sdgs.map(sdg => {
-                        const sdgNumber = getSDGNumber(sdg);
-                        return (
-                          <div
-                            key={sdg}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium text-white transition-transform hover:scale-105"
-                            style={{ backgroundColor: getSDGColor(sdgNumber) }}
-                          >
-                            <span className="font-bold">{sdgNumber}</span>
-                            <span className="hidden sm:inline">
-                              {sdg.replace(/SDG\d+\s*|ODS\d+\s*/, '')}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <li key={mapping.product}>
+                <h3 className={g.subtitle}>{mapping.product}</h3>
+                <p>{mapping.summary}</p>
+                <ul role="list" className={`${g.labels} ${s.goals}`}>
+                  {mapping.sdgs.map(sdg => (
+                    <li key={sdg}>
+                      {getSDGNumber(sdg)} {sdg.replace(/SDG\d+\s*|ODS\d+\s*/, '')}
+                    </li>
+                  ))}
+                </ul>
+              </li>
             ))}
-          </div>
+          </ul>
 
           {/* Disclaimer */}
-          <div className="mt-12 p-4 bg-amber-50 border border-amber-200 rounded-lg max-w-4xl mx-auto">
-            <p className="text-sm text-amber-800 text-center">{t('sdgAlignment.disclaimer')}</p>
-          </div>
-        </Container>
+          <p className={g.note}>{t('sdgAlignment.disclaimer')}</p>
+        </div>
       </section>
 
-      {/* Pillars Section */}
-      <section className="py-16 bg-neutral-50 dark:bg-white/5">
-        <Container>
-          <div className="mb-12 text-center">
-            <Heading level={2} className="text-3xl font-bold text-neutral-900 mb-4 dark:text-white">
+      {/* Pillars */}
+      <section aria-labelledby="impact-pillars-heading" className={g.lilac}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="impact-pillars-heading" className={g.title}>
               {t('pillars.title')}
-            </Heading>
-            <p className="text-lg text-neutral-600 max-w-3xl mx-auto dark:text-neutral-400">
-              {t('pillars.description')}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <div className="bg-white p-6 rounded-xl border border-neutral-200 dark:bg-gray-900 dark:border-gray-800">
-              <div className="text-3xl mb-3">♾️</div>
-              <h3 className="font-semibold text-lg mb-2">
-                {corporateT('pillars.circularity.title')}
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                {corporateT('pillars.circularity.body')}
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-xl border border-neutral-200 dark:bg-gray-900 dark:border-gray-800">
-              <div className="text-3xl mb-3">📍</div>
-              <h3 className="font-semibold text-lg mb-2">
-                {corporateT('pillars.traceability.title')}
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                {corporateT('pillars.traceability.body')}
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-xl border border-neutral-200 dark:bg-gray-900 dark:border-gray-800">
-              <div className="text-3xl mb-3">🔐</div>
-              <h3 className="font-semibold text-lg mb-2">
-                {corporateT('pillars.ethicalData.title')}
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                {corporateT('pillars.ethicalData.body')}
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-xl border border-neutral-200 dark:bg-gray-900 dark:border-gray-800">
-              <div className="text-3xl mb-3">🌎</div>
-              <h3 className="font-semibold text-lg mb-2">
-                {corporateT('pillars.latamTalent.title')}
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                {corporateT('pillars.latamTalent.body')}
-              </p>
-            </div>
-          </div>
-        </Container>
+            </h2>
+            <p className={g.intro}>{t('pillars.description')}</p>
+          </header>
+          <ul role="list" className={g.items}>
+            {PILLARS.map(pillar => (
+              <li key={pillar}>
+                <h3 className={g.subtitle}>{corporateT(`pillars.${pillar}.title`)}</h3>
+                <p>{corporateT(`pillars.${pillar}.body`)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-neutral-900">
-        <Container>
-          <div className="text-center max-w-4xl mx-auto">
-            <Heading level={2} className="text-3xl lg:text-4xl font-bold text-white mb-6">
+      {/* The way out */}
+      <section aria-labelledby="impact-final-heading" className={g.gold}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="impact-final-heading" className={g.title}>
               {t('cta.title')}
-            </Heading>
-            <p className="text-xl text-white/80 mb-12">{t('cta.subtitle')}</p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href={`/${locale}/contact`}>
-                <button className="px-8 py-3 bg-white text-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors font-medium">
-                  {t('cta.contact')}
-                </button>
-              </Link>
-              <Link href={`/${locale}/programs`}>
-                <button className="px-8 py-3 border border-white text-white rounded-lg hover:bg-white/10 transition-colors font-medium">
-                  {t('cta.programs')}
-                </button>
-              </Link>
-            </div>
-          </div>
-        </Container>
+            </h2>
+            <p className={g.intro}>{t('cta.subtitle')}</p>
+          </header>
+          <ul role="list" className={g.ways}>
+            <li>
+              <Link href={`/${locale}/contact`}>{t('cta.contact')}</Link>
+            </li>
+            <li>
+              <Link href={`/${locale}/programs`}>{t('cta.programs')}</Link>
+            </li>
+          </ul>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
