@@ -23,6 +23,6 @@ labels:
     enclii.dev/managed-by: switchyard
 
 images:
-- digest: sha256:f8f1b1168904f5805194fbaf46e8e283f1a0158952a3fc96ef84b258715bfbb0
+- digest: sha256:989f70839ac759c58a2606bd3a37c16fb781ac2dac76f727fee448b1b7475f19
   name: ghcr.io/madfam-org/madfam-site/web
   newName: ghcr.io/madfam-org/madfam-site/web
