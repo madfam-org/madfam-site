@@ -8,8 +8,8 @@
  * at `@import "tailwindcss";`, so `darkMode`, `content`, `theme.extend` and
  * `plugins` below are all inert.
  *
- * How that was proved, rather than reasoned about — compile `globals.css` and
- * look for utilities that exist ONLY here:
+ * How that was proved, rather than reasoned about — compile `globals.css` (as it
+ * was then) and look for utilities that exist ONLY here:
  *
  *     .prose            (registered via @plugin in globals.css)  -> emitted
  *     --color-sun       (declared in @theme in globals.css)      -> emitted
@@ -23,15 +23,14 @@
  * registration into `globals.css`. The rest of this file has the same defect and
  * has not been migrated.
  *
- * STILL OUTSTANDING, and the reason this file is annotated rather than deleted:
- * `font-heading` is used in 16 files, `text-brand-green` in 2 and
- * `animate-fade-up` in 1, and every one of them currently emits no CSS. The
- * values below are the record of what those utilities are meant to be. Migrating
- * them into `@theme` / `@utility` in `globals.css` is a visual change that wants
- * reviewing on its own; deleting this file first would throw the record away.
+ * Since the garden block replaced the earlier style (2026-12), no file uses
+ * `font-heading`, `text-brand-green` or `animate-fade-up` any more; the values
+ * below are only the record of the earlier style.
  *
- * DO NOT add anything here expecting it to take effect. Design tokens go in the
- * `@theme` block in `app/globals.css`; plugins go in `@plugin` lines beside it.
+ * DO NOT add anything here expecting it to take effect. The look's colours are in
+ * `components/garden/garden.css` and its shared parts in
+ * `components/garden/garden.module.css` (see DESIGN.md); plugins go in `@plugin`
+ * lines in `app/globals.css`.
  */
 import type { Config } from 'tailwindcss';
 

@@ -17,7 +17,7 @@ import { DarkModeToggle } from './DarkModeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import s from './shell.module.css';
 import g from '@/components/garden/garden.module.css';
-import { cn } from '@/components/ui';
+import { cn } from '@/components/ui/utils';
 import { PLATFORMS, LAYERS, isComingSoon } from '@/lib/data/platforms';
 
 interface NavItem {

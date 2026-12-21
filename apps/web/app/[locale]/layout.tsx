@@ -11,7 +11,6 @@ import { Navbar } from '@/components/Navbar';
 import { OrganizationStructuredData } from '@/components/StructuredData';
 import { locales, getMessages, type Locale } from '@/i18n.config';
 import { PATHNAME_HEADER, localizedAlternates, pathWithoutLocale } from '@/lib/seo';
-import { MotionPreferences } from '@/components/MotionPreferences';
 import { SkipLink } from '@/components/SkipLink';
 
 export function generateStaticParams() {
@@ -55,20 +54,18 @@ export default async function LocaleLayout({
   return (
     <LoggerProvider>
       <NextIntlClientProvider messages={messages} locale={locale}>
-        <MotionPreferences>
-          <OrganizationStructuredData />
-          <GlobalAnalytics />
-          <AttributionCapture />
+        <OrganizationStructuredData />
+        <GlobalAnalytics />
+        <AttributionCapture />
 
-          <SkipLink />
+        <SkipLink />
 
-          <Navbar />
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-          <CookieConsent />
-        </MotionPreferences>
+        <Navbar />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <CookieConsent />
       </NextIntlClientProvider>
     </LoggerProvider>
   );
