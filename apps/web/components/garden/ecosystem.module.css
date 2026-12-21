@@ -1,0 +1,110 @@
+/* The ecosystem page's own parts. The frame, grounds, type, links, signs,
+   status and lists with rules are in garden.module.css. */
+
+/* ── Every platform, as a list with rules ─────────────────────────────────── */
+
+.platforms {
+  --column: 17rem;
+}
+
+/* Status and labels keep the width of their words. */
+.platforms > li {
+  justify-items: start;
+}
+
+/* A label that stands on its own line and keeps the width of its words. */
+.inlineLabel {
+  display: inline-block;
+}
+
+/* ── The membership waitlist ──────────────────────────────────────────────── */
+
+.waitlist {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  border-top: var(--line);
+  padding-top: 1.5rem;
+}
+
+/* ── The Maker Node ───────────────────────────────────────────────────────── */
+
+.makerText {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.makerText > * {
+  max-width: 40rem;
+}
+
+.soon {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+  border-top: var(--line);
+  padding-top: 1rem;
+}
+
+.services {
+  --column: 13rem;
+
+  margin-top: 2rem;
+}
+
+/* The Maker Node's tiles and its services, after its text on a phone, so the
+   services never come before the title they belong to. */
+.makerArt {
+  display: grid;
+}
+
+/* ── Questions: each opens in place, one at a time ────────────────────────── */
+
+.faq {
+  max-width: 48rem;
+  border-bottom: var(--line);
+}
+
+.faq > li {
+  padding-block: 0.5rem;
+}
+
+.question {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+.question:hover span {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.chevron {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+details[open] > .question .chevron {
+  rotate: 180deg;
+}
+
+.answer {
+  max-width: 44rem;
+  padding-bottom: 1rem;
+}

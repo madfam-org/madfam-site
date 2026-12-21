@@ -1,5 +1,3 @@
-'use client';
-
 // The Ecosystem Membership block — a waitlist, not a price card.
 //
 // Ruling R29 (coherence audit 2026-09-23): no membership price card, no
@@ -9,42 +7,31 @@
 // surface, from the registry). Ruling MH-10 (2026-10-01): R29 overrides the
 // deck §5.4 benefit list — the membership is one waitlist sentence, with no
 // benefits, anywhere on the site.
+//
+// In the garden block it is not a card: a title, its sentence, one button and
+// its note, under a rule. A server component: nothing here needs the browser.
 
 import Link from 'next/link';
-import { useTranslations, useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
-import { Button } from '@/components/ui';
+import s from '@/components/garden/ecosystem.module.css';
+import g from '@/components/garden/garden.module.css';
 
 export function MembershipWaitlist() {
   const t = useTranslations('ecosystem.pricing');
   const locale = useLocale() as Locale;
 
   return (
-    <div className="max-w-md mx-auto">
-      <div className="relative p-px rounded-2xl bg-gradient-to-br from-leaf via-lavender to-sun">
-        <div className="bg-white dark:bg-gray-950 rounded-2xl p-8">
-          <h3 className="text-center text-lg font-semibold text-gray-900 dark:text-white mb-6">
-            {t('membershipTitle')}
-          </h3>
-
-          <p className="text-center text-sm text-gray-700 dark:text-gray-300 mb-8">
-            {t('subtitle')}
-          </p>
-
-          <Link href={`${getLocalizedUrl('contact', locale)}?intent=ecosystem-membership`}>
-            <Button
-              size="lg"
-              className="w-full bg-gradient-to-r from-forest to-lavender hover:brightness-95 text-white font-semibold"
-            >
-              {t('cta')}
-            </Button>
-          </Link>
-
-          <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-3">
-            {t('waitlistNote')}
-          </p>
-        </div>
-      </div>
+    <div className={s.waitlist}>
+      <h3 className={g.subtitle}>{t('membershipTitle')}</h3>
+      <p>{t('subtitle')}</p>
+      <Link
+        href={`${getLocalizedUrl('contact', locale)}?intent=ecosystem-membership`}
+        className={g.button}
+      >
+        {t('cta')}
+      </Link>
+      <p>{t('waitlistNote')}</p>
     </div>
   );
 }
