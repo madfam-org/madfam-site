@@ -1,0 +1,86 @@
+/* The "Build with MADFAM" pages' own parts: programs, solutions and Co-Labs.
+   The frame, grounds, type, links and lists with rules are in garden.module.css. */
+
+/* ── Programs and solutions: items of a list with rules ───────────────────── */
+
+/* Two items side by side once each can be 24rem wide; one on a phone. */
+.list {
+  --column: 24rem;
+}
+
+.item {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.875rem;
+}
+
+/* A part of an item under its own small heading: schedule, deliverables, products. */
+.part {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.partTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The word that names a line: "Duration:", "Ideal for:", the tagline. */
+.term {
+  font-weight: 700;
+}
+
+/* Features as a plain list. */
+.features {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.features li + li {
+  margin-top: 0.25rem;
+}
+
+/* ── Programs: the journey, numbered because the order carries meaning ────── */
+
+.journey {
+  max-width: 48rem;
+  counter-reset: step;
+}
+
+.journey > li {
+  display: grid;
+  justify-items: start;
+  gap: 0.625rem;
+  counter-increment: step;
+}
+
+.journey h3::before {
+  content: counter(step) '. ';
+}
+
+/* The program that carries a phase, and how long it takes. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+/* ── Solutions: the company, its solutions and its products, in a line ───── */
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.chain strong {
+  font-weight: 700;
+}
