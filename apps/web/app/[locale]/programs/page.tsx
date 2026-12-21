@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { Badge } from '@/components/corporate/Badge';
 import { ProgramCard } from '@/components/corporate/ProgramCard';
+import b from '@/components/garden/build.module.css';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo-urls';
 
 type Props = {
@@ -108,112 +110,62 @@ export default async function ProgramsPage({ params }: Props) {
     },
   ];
 
+  // The three phases of the journey, in order, each with the program that carries it.
+  const journey = [
+    { id: 'strategy', program: 'strategyEnablement' },
+    { id: 'pilot', program: 'platformPilots' },
+    { id: 'scale', program: 'strategicPartnerships' },
+  ] as const;
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-white">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-6xl font-bold text-neutral-900 mb-6">
-              {t('hero.title')}
-            </h1>
-            <p className="text-xl text-neutral-600 mb-8 leading-relaxed">{t('hero.subtitle')}</p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href={`/${locale}/contact`}
-                className="inline-flex items-center justify-center px-8 py-3 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors font-medium"
-              >
-                {commonT('nav.contact')}
-              </Link>
-            </div>
-          </div>
+    <div className={g.page}>
+      <PageHead
+        ground="forest"
+        titleId="programs-title"
+        title={t('hero.title')}
+        lead={t('hero.subtitle')}
+        tile="tile-workshop"
+      >
+        <div className={g.actions}>
+          <Link href={`/${locale}/contact`} className={g.button}>
+            {commonT('nav.contact')}
+          </Link>
         </div>
-      </section>
+      </PageHead>
 
-      {/* Programs Grid */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      {/* The programs. The list has no title of its own: each program's name is a heading of the page. */}
+      <section className={g.paper}>
+        <div className={g.wrap}>
+          <ul role="list" className={`${g.ruledGrid} ${b.list}`}>
             {programs.map(program => (
-              <ProgramCard key={program.id} program={program} />
+              <li key={program.id}>
+                <ProgramCard program={program} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Program Journey */}
-      <section className="py-16 bg-neutral-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-neutral-900 mb-12 text-center">
+      {/* The journey: three phases in order, numbered by the list */}
+      <section aria-labelledby="programs-journey-heading" className={g.gold}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="programs-journey-heading" className={g.title}>
               {t('journey.title')}
             </h2>
-
-            <div className="relative">
-              {/* Progress Line */}
-              <div className="absolute left-8 top-8 bottom-8 w-px bg-gradient-to-b from-green-400 via-amber-400 via-blue-400 to-purple-400" />
-
-              <div className="space-y-12">
-                {/* Strategy Phase */}
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
-                    1
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-neutral-900 mb-2">
-                      {t('journey.strategy.title')}
-                    </h3>
-                    <p className="text-neutral-600 mb-4">{t('journey.strategy.description')}</p>
-                    <div className="flex flex-wrap gap-2">
-                      <Badge variant="program">{t('strategyEnablement.name')}</Badge>
-                      <span className="text-sm text-neutral-500">
-                        {t('strategyEnablement.timeline')}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Pilot Phase */}
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
-                    2
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-neutral-900 mb-2">
-                      {t('journey.pilot.title')}
-                    </h3>
-                    <p className="text-neutral-600 mb-4">{t('journey.pilot.description')}</p>
-                    <div className="flex flex-wrap gap-2">
-                      <Badge variant="program">{t('platformPilots.name')}</Badge>
-                      <span className="text-sm text-neutral-500">
-                        {t('platformPilots.timeline')}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Scale Phase */}
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
-                    3
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-neutral-900 mb-2">
-                      {t('journey.scale.title')}
-                    </h3>
-                    <p className="text-neutral-600 mb-4">{t('journey.scale.description')}</p>
-                    <div className="flex flex-wrap gap-2">
-                      <Badge variant="program">{t('strategicPartnerships.name')}</Badge>
-                      <span className="text-sm text-neutral-500">
-                        {t('strategicPartnerships.timeline')}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </header>
+          <ol role="list" className={`${g.ruled} ${b.journey}`}>
+            {journey.map(({ id, program }) => (
+              <li key={id}>
+                <h3 className={g.subtitle}>{t(`journey.${id}.title`)}</h3>
+                <p>{t(`journey.${id}.description`)}</p>
+                <p className={b.meta}>
+                  <span className={g.label}>{t(`${program}.name`)}</span>
+                  <span>{t(`${program}.timeline`)}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </div>

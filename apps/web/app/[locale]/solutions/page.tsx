@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { SolutionCard } from '@/components/corporate/SolutionCard';
+import b from '@/components/garden/build.module.css';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo-urls';
 
 type Props = {
@@ -64,46 +67,44 @@ export default async function SolutionsPage({ params }: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-white">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-6xl font-bold text-neutral-900 mb-6">
-              {t('hero.title')}
-            </h1>
-            <p className="text-xl text-neutral-600 mb-8 leading-relaxed">{t('hero.subtitle')}</p>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-neutral-100 rounded-full text-sm text-neutral-600">
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              {t('hero.badge')}
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className={g.page}>
+      {/* The word that used to stand under the title as a badge hangs on the tile as its sign. */}
+      <PageHead
+        ground="forest"
+        titleId="solutions-title"
+        title={t('hero.title')}
+        lead={t('hero.subtitle')}
+        tile="step-design"
+        tileSign={t('hero.badge')}
+      />
 
-      {/* Solutions Grid */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      {/* The solutions. The list has no title of its own: each solution's name is a heading of the page. */}
+      <section className={g.paper}>
+        <div className={g.wrap}>
+          <ul role="list" className={`${g.ruledGrid} ${b.list}`}>
             {solutions.map(solution => (
-              <SolutionCard key={solution.id} solution={solution} />
+              <li key={solution.id}>
+                <SolutionCard solution={solution} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Solution Architecture */}
-      <section className="py-16 bg-neutral-50">
-        <div className="container mx-auto px-4 text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-neutral-900 mb-8">{t('structure.title')}</h2>
-          <div className="flex items-center justify-center gap-4 text-lg text-neutral-600">
-            <span className="font-semibold text-neutral-900">MADFAM</span>
+      {/* How the company, its solutions and its products relate */}
+      <section aria-labelledby="solutions-structure-heading" className={g.gold}>
+        <div className={g.wrap}>
+          <h2 id="solutions-structure-heading" className={g.title}>
+            {t('structure.title')}
+          </h2>
+          <p className={b.chain}>
+            <strong>MADFAM</strong>
             <span>→</span>
             <span>{t('structure.solutionsLabel')}</span>
             <span>→</span>
             <span>{t('structure.productsLabel')}</span>
-          </div>
-          <p className="mt-6 text-neutral-600 leading-relaxed">{t('structure.description')}</p>
+          </p>
+          <p className={g.intro}>{t('structure.description')}</p>
         </div>
       </section>
     </div>
