@@ -22,6 +22,19 @@ import {
   logoUrl,
   siteUrl,
 } from '../brand';
+import {
+  button,
+  buttonContainer,
+  container,
+  footer,
+  h1,
+  hr,
+  link,
+  logo,
+  main,
+  signature,
+  text,
+} from '../garden';
 
 interface WelcomeEmailProps {
   name: string;
@@ -92,7 +105,7 @@ export const WelcomeEmail: React.FC<WelcomeEmailProps> = ({ name, language }) =>
               {t.cta}
             </Button>
           </Section>
-          <Text style={centered}>
+          <Text style={text}>
             <Link href={DISCOVERY_CALL_URL} style={link}>
               {t.call}
             </Link>
@@ -112,83 +125,4 @@ export const WelcomeEmail: React.FC<WelcomeEmailProps> = ({ name, language }) =>
       </Body>
     </Html>
   );
-};
-
-const main = {
-  backgroundColor: '#ffffff',
-  fontFamily: 'Inter, system-ui, sans-serif',
-};
-
-const container = {
-  margin: '0 auto',
-  padding: '20px 0 48px',
-  maxWidth: '560px',
-};
-
-const logo = {
-  margin: '0 auto 20px',
-};
-
-const h1 = {
-  color: '#0A0E27',
-  fontSize: '24px',
-  fontWeight: '600',
-  lineHeight: '40px',
-  margin: '0 0 20px',
-};
-
-const text = {
-  color: '#374151',
-  fontSize: '16px',
-  lineHeight: '26px',
-  margin: '16px 0',
-};
-
-const buttonContainer = {
-  textAlign: 'center' as const,
-  margin: '32px 0',
-};
-
-const button = {
-  backgroundColor: '#0A0E27',
-  borderRadius: '8px',
-  color: '#ffffff',
-  fontSize: '16px',
-  fontWeight: '600',
-  textDecoration: 'none',
-  textAlign: 'center' as const,
-  display: 'block',
-  padding: '12px 24px',
-  margin: '0 auto',
-  maxWidth: '200px',
-};
-
-const centered = {
-  ...text,
-  textAlign: 'center' as const,
-};
-
-const hr = {
-  borderColor: '#e5e7eb',
-  margin: '32px 0',
-};
-
-const signature = {
-  color: '#6B7280',
-  fontSize: '16px',
-  fontWeight: '600',
-  margin: '16px 0',
-};
-
-const footer = {
-  color: '#6B7280',
-  fontSize: '14px',
-  lineHeight: '24px',
-  margin: '16px 0',
-  textAlign: 'center' as const,
-};
-
-const link = {
-  color: '#9B59B6',
-  textDecoration: 'underline',
 };

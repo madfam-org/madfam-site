@@ -15,6 +15,20 @@ import {
 } from '@react-email/components';
 
 import { ENTITY_LINE, emailLanguage, localizedSiteUrl, logoUrl, siteUrl } from '../brand';
+import {
+  button,
+  buttonContainer,
+  container,
+  footer,
+  h1,
+  h2,
+  hr,
+  link,
+  logo,
+  main,
+  signature,
+  text,
+} from '../garden';
 
 interface ROIResultsEmailProps {
   calculationId: string;
@@ -114,13 +128,6 @@ export const ROIResultsEmail: React.FC<ROIResultsEmailProps> = ({
 
   const contactUrl = `${localizedSiteUrl(lang, '/contact')}?ref=roi&id=${encodeURIComponent(calculationId)}`;
 
-  const getROIColor = (roi: number) => {
-    if (roi >= 100) return '#10B981'; // Green
-    if (roi >= 50) return '#F59E0B'; // Yellow
-    if (roi >= 20) return '#EF4444'; // Red
-    return '#6B7280'; // Gray
-  };
-
   return (
     <Html lang={lang}>
       <Head />
@@ -133,9 +140,7 @@ export const ROIResultsEmail: React.FC<ROIResultsEmailProps> = ({
           <Section style={roiContainer}>
             <div style={roiBox}>
               <Text style={roiLabel}>{t.roiTitle}</Text>
-              <Text style={{ ...roiNumber, color: getROIColor(results.roi.percentage) }}>
-                {results.roi.percentage}%
-              </Text>
+              <Text style={roiNumber}>{results.roi.percentage}%</Text>
               <Text style={roiSubLabel}>
                 {t.paybackTitle} {results.roi.paybackMonths} {t.months}
               </Text>
@@ -195,44 +200,6 @@ export const ROIResultsEmail: React.FC<ROIResultsEmailProps> = ({
   );
 };
 
-const main = {
-  backgroundColor: '#ffffff',
-  fontFamily: 'Inter, system-ui, sans-serif',
-};
-
-const container = {
-  margin: '0 auto',
-  padding: '20px 0 48px',
-  maxWidth: '560px',
-};
-
-const logo = {
-  margin: '0 auto 20px',
-};
-
-const h1 = {
-  color: '#0A0E27',
-  fontSize: '24px',
-  fontWeight: '600',
-  lineHeight: '40px',
-  margin: '0 0 20px',
-};
-
-const h2 = {
-  color: '#0A0E27',
-  fontSize: '20px',
-  fontWeight: '600',
-  lineHeight: '28px',
-  margin: '30px 0 15px',
-};
-
-const text = {
-  color: '#374151',
-  fontSize: '16px',
-  lineHeight: '26px',
-  margin: '16px 0',
-};
-
 const roiContainer = {
   textAlign: 'center' as const,
   margin: '32px 0',
@@ -241,13 +208,14 @@ const roiContainer = {
 const roiBox = {
   display: 'inline-block',
   padding: '32px',
-  backgroundColor: '#f9fafb',
-  borderRadius: '12px',
+  backgroundColor: '#FFFFFF',
+  border: '3px solid #111111',
+  borderRadius: '8px',
   textAlign: 'center' as const,
 };
 
 const roiLabel = {
-  color: '#6B7280',
+  color: '#111111',
   fontSize: '16px',
   fontWeight: '500',
   margin: '0 0 8px 0',
@@ -261,7 +229,7 @@ const roiNumber = {
 };
 
 const roiSubLabel = {
-  color: '#6B7280',
+  color: '#111111',
   fontSize: '14px',
   fontWeight: '500',
   margin: '8px 0 0 0',
@@ -276,20 +244,21 @@ const metricsContainer = {
 const metricBox = {
   flex: '1',
   padding: '20px',
-  backgroundColor: '#f0f9ff',
+  backgroundColor: '#FFFFFF',
+  border: '3px solid #111111',
   borderRadius: '8px',
   textAlign: 'center' as const,
 };
 
 const metricLabel = {
-  color: '#6B7280',
+  color: '#111111',
   fontSize: '14px',
   fontWeight: '500',
   margin: '0 0 8px 0',
 };
 
 const metricValue = {
-  color: '#0A0E27',
+  color: '#111111',
   fontSize: '20px',
   fontWeight: '600',
   margin: '0',
@@ -300,7 +269,8 @@ const section = {
 };
 
 const benefitsList = {
-  backgroundColor: '#f9fafb',
+  backgroundColor: '#FFFFFF',
+  border: '3px solid #111111',
   borderRadius: '8px',
   padding: '20px',
 };
@@ -313,59 +283,15 @@ const benefitItem = {
 };
 
 const benefitLabel = {
-  color: '#374151',
+  color: '#111111',
   fontSize: '16px',
   fontWeight: '500',
   margin: '0',
 };
 
 const benefitValue = {
-  color: '#0A0E27',
+  color: '#111111',
   fontSize: '16px',
   fontWeight: '600',
   margin: '0',
-};
-
-const buttonContainer = {
-  textAlign: 'center' as const,
-  margin: '32px 0',
-};
-
-const button = {
-  backgroundColor: '#0A0E27',
-  borderRadius: '8px',
-  color: '#ffffff',
-  fontSize: '16px',
-  fontWeight: '600',
-  textDecoration: 'none',
-  textAlign: 'center' as const,
-  display: 'block',
-  padding: '12px 24px',
-  margin: '0 auto',
-  maxWidth: '320px',
-};
-
-const hr = {
-  borderColor: '#e5e7eb',
-  margin: '32px 0',
-};
-
-const signature = {
-  color: '#6B7280',
-  fontSize: '16px',
-  fontWeight: '600',
-  margin: '16px 0',
-};
-
-const footer = {
-  color: '#6B7280',
-  fontSize: '14px',
-  lineHeight: '24px',
-  margin: '16px 0',
-  textAlign: 'center' as const,
-};
-
-const link = {
-  color: '#9B59B6',
-  textDecoration: 'underline',
 };
