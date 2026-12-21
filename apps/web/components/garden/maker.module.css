@@ -1,0 +1,52 @@
+/* The Maker Node page's own parts. The frame, grounds, type, links and lists
+   with rules are in garden.module.css. */
+
+/* ── Services: the title beside the three machines, then one item each ───── */
+
+.servicesHead {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.machines {
+  max-width: 28rem;
+}
+
+.services {
+  --column: 16rem;
+}
+
+/* "Materials" and the materials of one service. */
+.materials {
+  display: grid;
+  gap: 0.125rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Workflow: four steps in order, numbered by the list ──────────────────── */
+
+.steps {
+  --column: 13rem;
+
+  counter-reset: step;
+}
+
+.steps > li {
+  justify-items: start;
+  counter-increment: step;
+}
+
+.steps h3::before {
+  content: counter(step, decimal-leading-zero) ' ';
+}
+
+/* ── Ecosystem: the member benefit after the list ─────────────────────────── */
+
+.benefit {
+  display: grid;
+  max-width: 44rem;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  border-top: var(--line);
+  padding-top: 1.5rem;
+}
