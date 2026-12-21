@@ -1,11 +1,8 @@
-import { vi } from 'vitest';
 import { messages } from '@madfam-site/i18n';
 import { GardenHomePage } from '@/components/home/GardenHomePage';
 import { PLATFORMS, type Platform } from '@/lib/data/platforms';
 import { REGISTRY_PRODUCTS } from '@/lib/data/platforms.generated';
 import { render, screen, within } from '@/test-utils/providers';
-
-vi.mock('@/components/home/garden-fonts', () => ({ garden: 'garden-fonts' }));
 
 const LOCALES = ['es', 'en', 'pt'] as const;
 

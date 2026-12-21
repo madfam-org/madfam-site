@@ -3,6 +3,7 @@
 import { Sun, Moon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import s from './shell.module.css';
 
 export function DarkModeToggle() {
   const [darkMode, setDarkMode] = useState<boolean | null>(null);
@@ -55,29 +56,18 @@ export function DarkModeToggle() {
 
   // Don't render until we know the theme to avoid flashing
   if (darkMode === null) {
-    return (
-      <button
-        className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 w-10 h-10"
-        aria-label={t('toggle')}
-        disabled
-      >
-        <div className="w-6 h-6" />
-      </button>
-    );
+    return <button type="button" className={s.tool} aria-label={t('toggle')} disabled />;
   }
 
   return (
     <button
+      type="button"
       onClick={toggleDarkMode}
-      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+      className={s.tool}
       aria-label={darkMode ? t('switchToLight') : t('switchToDark')}
       title={darkMode ? t('switchToLight') : t('switchToDark')}
     >
-      {darkMode ? (
-        <Sun className="w-5 h-5 text-yellow-500" />
-      ) : (
-        <Moon className="w-5 h-5 text-gray-700" />
-      )}
+      {darkMode ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </button>
   );
 }

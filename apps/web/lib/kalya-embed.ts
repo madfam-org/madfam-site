@@ -123,25 +123,47 @@ export interface KalyaEmbedTheme {
 }
 
 /**
- * madfam.io's card world as literal values (the `@theme` tokens in
- * app/globals.css: obsidian #0A0E27, leaf #6BCB77, sun #FFD93D, pearl #FAFAFA).
- * Primary buttons are obsidian on leaf→sun, the card's AA-safe pairing; the
- * background is transparent so the host panel's obsidian and glows show
- * through. Surfaces mirror the card's white/5 chips and white/15 borders.
+ * The garden block as literal values, by day (components/garden/garden.css:
+ * ink #111111, the gold button #EEBC15). The background is transparent so the
+ * dialog's own ground shows through. Lines and text are ink, with no grey, and
+ * the button is one flat gold: the look has no gradient.
  */
 export const MADFAM_EMBED_THEME: KalyaEmbedTheme = {
-  scheme: 'dark',
-  radius: 12,
-  accent: '#6BCB77',
-  accentEnd: '#FFD93D',
-  onAccent: '#0A0E27',
+  scheme: 'light',
+  radius: 10,
+  accent: '#EEBC15',
+  onAccent: '#111111',
   bg: 'transparent',
-  surface: 'rgba(255, 255, 255, 0.05)',
-  field: 'rgba(255, 255, 255, 0.07)',
-  text: '#FAFAFA',
-  muted: 'rgba(250, 250, 250, 0.7)',
-  border: 'rgba(255, 255, 255, 0.15)',
+  surface: '#FFFFFF',
+  field: '#FFFFFF',
+  text: '#111111',
+  muted: '#111111',
+  border: '#111111',
 };
+
+/** The same block by night: the night page's text on the night sky, the night's gold. */
+export const MADFAM_EMBED_THEME_NIGHT: KalyaEmbedTheme = {
+  scheme: 'dark',
+  radius: 10,
+  accent: '#F2C242',
+  onAccent: '#111111',
+  bg: 'transparent',
+  surface: '#1D1330',
+  field: '#1D1330',
+  text: '#F6F0FB',
+  muted: '#F6F0FB',
+  border: '#F6F0FB',
+};
+
+/**
+ * Whether the page is showing its night colours: the `.dark` class the theme
+ * toggle sets, or a dark system setting that no `.light` class overrides (the
+ * same two signals as the `dark` variant in app/globals.css).
+ */
+export function isNight(root: Element, systemDark: boolean): boolean {
+  if (root.classList.contains('dark')) return true;
+  return systemDark && !root.classList.contains('light');
+}
 
 // ─── Embed URL ───────────────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 ---
 name: madfam.io
-description: The Garden Block, the corporate site's visual system, first built on the home; the earlier style of the other pages is kept at the end
+description: The Garden Block, the corporate site's visual system, built on the home and the shell; the earlier style of the pages not yet moved is kept at the end
 colors:
   ink: '#111111'
   sky: '#58326F'
@@ -62,8 +62,10 @@ components:
 > Boundary checkpoint (2026-12-20, madfam-site): public sink. It records colours, type and components already public in
 > this repository. Policy: `internal-devops/docs/repo-boundary-contract.md`.
 >
-> **Status: DRAFT.** The first part records the Garden Block as built on the home page, which lands with its own change.
-> The last section records the earlier style, which every other page still has. Build no new page in the earlier style.
+> **Status: DRAFT.** The first part records the Garden Block as built on the home page and on the shell (the
+> navigation bar, the footer, the cookie notice, the booking dialog, and the 404, error and loading screens). The last
+> section records the earlier style, which the other pages have until each is moved. Build no new page in the earlier
+> style.
 
 ## Overview
 
@@ -87,8 +89,8 @@ from the next. There are no cards, no shadows, no gradients and no emoji.
 
 ## Colors
 
-The mark's purple, green and yellow, used as whole grounds. They live in `apps/web/components/home/garden.css`, once by
-day and once by night. Signs stay white with black text in both, and so does the black text of the gold button, which is
+The mark's purple, green and yellow, used as whole grounds. They live in `apps/web/components/garden/garden.css`, once by
+day and once by night, and are set on the page's body, so the shell and every page read the same ones. Signs stay white with black text in both, and so does the black text of the gold button, which is
 `#EEBC15` by day and `#F2C242` by night.
 
 | Ground      | Day       | Night     | Text on it, day / night | Contrast, day / night | Used for                               |
@@ -105,10 +107,15 @@ typed colour, so one file serves both themes.
 
 **The One Text Colour Rule.** Each ground has one text colour. There is no grey text.
 
+**The Shell on the Page Ground Rule.** _(proposed; the owner chooses between this and the alternatives shown with the
+change that built the shell.)_ The navigation bar and the footer stand on the page ground, with a black rule between
+them and the page. The six grounds belong to the sections of a page, so the first colour a visitor sees is the page's
+own.
+
 ## Typography
 
 **Display Font:** Amarante, with Georgia behind it. **Body and Label Font:** Figtree, with the system sans behind it. Both
-are self-hosted by `next/font`.
+are self-hosted by `next/font` and load with every page.
 
 ### Hierarchy
 
@@ -118,9 +125,22 @@ are self-hosted by `next/font`.
   1.5rem to 2.25rem.
 - **Body** (Figtree 400, 1.0625rem, 1.6): paragraphs. Section introductions are 1.1875rem and held to 40rem wide; the
   promise's own paragraph grows to 1.375rem and is held to 34rem.
-- **Label** (Figtree 700, 0.9375rem and up): signs, links, buttons and status.
+- **Label** (Figtree 700, 0.9375rem and up): signs, links, buttons and status. The navigation bar and its menus are set
+  in it.
 
 Amarante has one weight. Emphasis comes from size, never from a synthetic bold.
+
+## Layout
+
+One container, 80rem at most, with a gutter of 1.25rem to 3rem. A page is a column of sections, each one ground from
+edge to edge, 4rem to 7rem of space above and below, and a 6px black rule between two sections. The navigation bar is
+fixed and 5rem high, so the first section of a page starts 5rem lower.
+
+Every page but the home opens with the same head: its title in Display, one paragraph and its links, beside one tile of
+the garden. The tile stands to the right from 48rem and under the text on a phone. Long reading text is held to 44rem.
+
+The shared parts are `apps/web/components/garden/garden.module.css`; a page's own stylesheet holds only what is its
+own.
 
 ## Elevation
 
@@ -128,11 +148,34 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
 
 ## Components
 
-- **The town** (`GardenHomePage.tsx`): seven joined tiles and four houses. Each house is a link with its name on a sign.
+- **Navigation bar** (`apps/web/components/Navbar.tsx`): the mark and the name in Amarante, four entries, the language, the day
+  and night toggle, one text link and one button. Under 80rem the entries fold into a menu that opens below the bar and
+  scrolls inside the window. The bar leaves when the page scrolls down and returns when it scrolls up or takes focus.
+- **Menu:** a sign that hangs from the bar: white, black outline, 8px corners, black text by day and by night. The
+  platforms' menu has one column for each layer, under a 3px rule. It opens by pointer, click or keyboard, and Escape
+  closes it and returns focus to its entry. The language in use carries the status hexagon.
+- **Footer** (`apps/web/components/Footer.tsx`): three bands separated by 3px rules: four columns of links, the name with the
+  tagline and the social links, and the legal line with the legal links.
+- **Cookie notice:** one sign at the foot of the window, with the button and a close control. It asks for nothing.
+- **Dialog** (the booking calendar): the page ground with a black outline and 10px corners, a full sheet on a phone. Its
+  title is Amarante. The calendar inside is Kalya's and receives the garden's colours by day or by night.
+- **Page head** (`PageHead` in `apps/web/components/garden/PageHead.tsx`): the head described under Layout. A tile may carry a
+  sign, as the houses of the town do, and the sign is read out after the head's text unless it only repeats the
+  title. No label stands above a title.
+- **Loading:** still bars in the text colour at 14%, where the title and the first list will be.
+- **Field:** the page ground inside a 3px outline of its own text colour, 8px corners, 3rem high, with its label above
+  it in Label. A mistake is said in words under the field, in bold, and the field's outline doubles; no colour says it.
+  A placeholder is the one place where the text colour is thinned, to 72%.
+- **Message:** what a form says back, inside a 3px outline with the status hexagon.
+- **Choice:** one answer among a few, as an outlined label that turns gold with black text when it is the one taken.
+- **Reading text and tables:** long text is set in Body with Title-size headings under a 3px rule; a table's rows are
+  separated by 3px rules, and a wide table scrolls inside its own box.
+- **The town** (`apps/web/components/home/GardenHomePage.tsx`): seven joined tiles and four houses. Each house is a link with its name on a sign.
   Under 64rem the town becomes four single tiles, two by two on a phone and four across on a tablet.
-- **Joined tiles** (`GardenTiles` in `GardenArt.tsx`): any number of tiles on the hexagonal grid, as one drawing. Two
+- **Joined tiles** (`GardenTiles` in `apps/web/components/garden/GardenArt.tsx`): any number of tiles on the hexagonal grid, as one drawing. Two
   tiles that share an edge sit 1.5 radii apart across and half a radius apart down.
-- **Button:** gold, black outline, a darker front edge 6px deep, 10px corners. One per section at most.
+- **Button:** gold, black outline, a darker front edge 6px deep, 10px corners. One per section at most. The bar's and
+  the notice's are the same button, 2.75rem high.
 - **Text link:** bold and underlined. The four routes' links and the closing links add an arrow. A platform's name links to
   its own site and is underlined.
 - **Sign:** white, black outline, 8px corners. It names what it hangs on.
@@ -140,20 +183,21 @@ Flat. Depth comes from the drawing: a tile, a step or a button has a top and a f
 - **Status:** a small hexagon and the site's word for the registry's lifecycle. Never colour alone.
 - **Lists with rules:** items separated by 3px lines in the text colour, in place of cards.
 
-**Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `public/images/garden.svg`. A test
+**Drawings.** `apps/web/scripts/garden/draw.mjs` draws them and `pnpm garden` writes `apps/web/public/images/garden.svg`. A test
 fails when the two disagree, or when a drawing uses a colour that one of the themes lacks.
 
 **Focus.** A 3px ring in the ground's text colour, 5px away from the link. On the town, where the ground is a drawing, the
 ring goes on the sign: white between two dark lines, with the sign in gold.
 
-**Motion.** A house rises 6px under the pointer, and only for visitors who accept motion. Nothing moves by itself and
-nothing waits for motion to appear.
+**Motion.** A house rises 6px under the pointer, and the navigation bar slides out and back with the scroll, both only
+for visitors who accept motion; otherwise the bar switches at once. Nothing moves by itself and nothing waits for
+motion to appear: menus, the notice and the dialog appear in place, and a loading mark stands still.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** draw a new thing on a hexagonal tile, from the same angle, with the helpers in `draw.mjs`.
+- **Do** draw a new thing on a hexagonal tile, from the same angle, with the helpers in `apps/web/scripts/garden/draw.mjs`.
 - **Do** let a drawing say what its text says, hide it from assistive technology, and write the text anyway.
 - **Do** check every change by day and by night, at 1440 px and 390 px, in Spanish, English and Portuguese.
 - **Do** take names, counts and status from the registry.
@@ -162,17 +206,16 @@ nothing waits for motion to appear.
 
 ### Don't:
 
-- **Don't** use square tiles, cards, drop shadows, gradients, glows or emoji in the garden block. The booking dialog that
-  opens from the home still has the earlier style.
+- **Don't** use square tiles, cards, drop shadows, gradients, glows, blur or emoji in the garden block.
+- **Don't** put a label above a title. A name that belongs to a drawing goes on a sign on that drawing.
 - **Don't** put a product's house in the town. The houses are the four routes.
 - **Don't** set long text in Amarante.
 - **Don't** raise the accessibility baseline to make a check pass.
 
 ## The earlier style
 
-Every page except the home still has it, and so do the navigation bar, the footer, the cookie notice and the booking
-dialog on every page. A small change to one of those
-pages follows what is described here. A page changes style whole, never in parts.
+Every page except the home still has it, between a navigation bar and a footer that no longer do. A small change to one
+of those pages follows what is described here. A page changes style whole, never in parts.
 
 ### Colors
 
@@ -214,7 +257,8 @@ that job; on a tinted surface the green has to be a step darker. Lavender falls 
 
 ### Typography
 
-**Display, Body and Label Font:** the system sans stack. Only the home loads web fonts.
+**Display, Body and Label Font:** the system sans stack. The garden's typefaces load with every page, and a page in the
+earlier style does not use them.
 
 #### Hierarchy
 
@@ -242,14 +286,12 @@ Buttons and inputs 8px, cards 12px to 16px, some panels 24px, badges fully round
 
 ### Components
 
-- **Buttons:** `components/ui/Button.tsx` offers blue, grey, outline, ghost, a blue-to-purple gradient, red and green.
+- **Buttons:** `apps/web/components/ui/Button.tsx` offers blue, grey, outline, ghost, a blue-to-purple gradient, red and green.
   Pages add their own in black, leaf, lavender and a leaf-to-lavender gradient.
-- **Badges** (`components/corporate/Badge.tsx`): fully round, 0.75rem, grey, amber or blue.
-- **Cards** (`components/ui/Card.tsx`, `components/corporate/*`): white or grey-900 with 12px corners. The shared card has
+- **Badges** (`apps/web/components/corporate/Badge.tsx`): fully round, 0.75rem, grey, amber or blue.
+- **Cards** (`apps/web/components/ui/Card.tsx`, `components/corporate/*`): white or grey-900 with 12px corners. The shared card has
   a shadow by default and a border only in one variant; the corporate cards have a border.
-- **Navigation** (`components/Navbar.tsx`): fixed and solid, hides when scrolling down, with two dropdowns that open by
-  pointer or keyboard.
-- **Forms** (`components/LeadForm.tsx`): labelled fields, inline errors, and a status message announced to screen readers.
-- **Hero decoration** (`components/ui/BrandParticles.tsx`): dots placed at random, which do not move.
-- **Product accents** (`lib/data/platforms.presentation.ts`): one colour per product, kept by hand in this repository,
+- **Forms** (`apps/web/components/LeadForm.tsx`): labelled fields, inline errors, and a status message announced to screen readers.
+- **Hero decoration** (`apps/web/components/ui/BrandParticles.tsx`): dots placed at random, which do not move.
+- **Product accents** (`apps/web/lib/data/platforms.presentation.ts`): one colour per product, kept by hand in this repository,
   used on cards, icons, glows and comparison tables.

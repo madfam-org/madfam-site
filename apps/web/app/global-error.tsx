@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect } from 'react';
+import { garden } from '@/components/garden/garden-fonts';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
+import './globals.css';
+import '@/components/garden/garden.css';
 
+// This boundary replaces the root layout when it fails, so it brings its own
+// <html> and <body>, and loads the stylesheets and typefaces itself.
 export default function GlobalError({
   error,
   reset,
@@ -15,30 +22,32 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html>
-      <body>
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <div className="text-center p-8 max-w-md">
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">Something went wrong!</h1>
-            <p className="text-gray-600 mb-8">
-              A critical error occurred. Please try refreshing the page.
-            </p>
-            <button
-              onClick={() => reset()}
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
+    <html lang="en">
+      <body className={`garden ${garden}`}>
+        <main className={g.page}>
+          <PageHead
+            ground="paper"
+            titleId="global-error-title"
+            title="Something went wrong!"
+            lead="A critical error occurred. Please try refreshing the page."
+            tile="tile-plaza"
+          >
+            <button type="button" onClick={() => reset()} className={g.button}>
               Try again
             </button>
             {process.env.NODE_ENV === 'development' && (
-              <div className="mt-8 p-4 bg-red-100 rounded-lg text-left">
-                <p className="text-sm font-mono text-red-700">Error: {error.message}</p>
+              <p>
+                Error: {error.message}
                 {error.digest && (
-                  <p className="text-xs text-red-600 mt-2">Digest: {error.digest}</p>
+                  <>
+                    <br />
+                    Digest: {error.digest}
+                  </>
                 )}
-              </div>
+              </p>
             )}
-          </div>
-        </div>
+          </PageHead>
+        </main>
       </body>
     </html>
   );

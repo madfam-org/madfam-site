@@ -1,0 +1,710 @@
+/* The garden block's shared parts: the frame, the six grounds, type, links,
+   signs, status, lists with rules and the head of a page. Colours come from
+   garden.css. A page's own module holds only what is its own.
+
+   The frame's rules sit inside :where(), so that any class of a page's own
+   module can change them without counting selectors. */
+
+.frame,
+.page {
+  --line: 3px solid currentColor;
+  font-family: var(--font-garden-text), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:where(.page) > section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+/* The fixed navigation bar covers the first 5rem. */
+:where(.page) > section:first-child {
+  padding-block: calc(5rem + clamp(2rem, 4vw, 3.5rem)) clamp(3rem, 5vw, 4rem);
+}
+
+:where(.page) > section + section {
+  border-top: 6px solid var(--garden-line);
+}
+
+:where(.frame, .page) :is(a, button, summary, [tabindex]):focus-visible {
+  border-radius: 6px;
+  box-shadow: none;
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+:where(.frame, .page) ::selection {
+  background: var(--garden-button);
+  color: #111111;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ── Grounds ──────────────────────────────────────────────────────────────── */
+
+.sky {
+  --focus: var(--garden-on-sky);
+
+  background: var(--garden-sky);
+  color: var(--garden-on-sky);
+}
+
+.paper {
+  --focus: var(--garden-on-page);
+
+  background: var(--garden-page);
+  color: var(--garden-on-page);
+}
+
+.gold {
+  --focus: var(--garden-on-gold);
+
+  background: var(--garden-gold);
+  color: var(--garden-on-gold);
+}
+
+.meadow {
+  --focus: var(--garden-on-meadow);
+
+  background: var(--garden-meadow);
+  color: var(--garden-on-meadow);
+}
+
+.lilac {
+  --focus: var(--garden-on-lilac);
+
+  background: var(--garden-lilac);
+  color: var(--garden-on-lilac);
+}
+
+.forest {
+  --focus: var(--garden-on-forest);
+
+  background: var(--garden-forest);
+  color: var(--garden-on-forest);
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+
+.display,
+.title,
+.subtitle {
+  font-family: var(--font-garden-display), Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
+  /* A long single word breaks rather than push the page sideways on a phone. */
+  overflow-wrap: break-word;
+}
+
+.display {
+  font-size: clamp(2.875rem, 1.9rem + 3.1vw, 5rem);
+  line-height: 1.04;
+}
+
+.title {
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.375rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.intro {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.heading {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.names {
+  font-weight: 700;
+}
+
+.note {
+  max-width: 44rem;
+  margin-top: 2.5rem;
+}
+
+/* ── Links ────────────────────────────────────────────────────────────────── */
+
+/* A slab with a front edge, like the tiles. */
+.button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--garden-line);
+  border-radius: 10px;
+  background: var(--garden-button);
+  box-shadow: inset 0 -6px 0 var(--garden-button-edge);
+  padding: 0.75rem 1.5rem calc(0.75rem + 6px);
+  color: #111111;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* The same button a little lower, for the navigation bar and the cookie notice. */
+.buttonLow {
+  min-height: 2.75rem;
+  padding: 0.4375rem 1.125rem calc(0.4375rem + 6px);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.button:focus-visible {
+  border-radius: 10px;
+  box-shadow: inset 0 -6px 0 var(--garden-button-edge);
+  outline-color: var(--focus, currentColor);
+}
+
+.button:hover {
+  background: color-mix(in oklab, var(--garden-button), white 25%);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  background: var(--garden-button-edge);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.textLink,
+.arrowLink {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.textLink:hover,
+.arrowLink:hover {
+  text-decoration-thickness: 4px;
+}
+
+.textLink {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+}
+
+/* 2.75rem high with one line of text, so it is a full touch target. */
+.arrowLink {
+  display: inline-block;
+  padding-block: 0.5625rem;
+}
+
+.arrowLink::after {
+  content: ' →';
+  content: ' →' / '';
+}
+
+/* A name that is a link, inside a heading set in Amarante: tall enough to touch. */
+.nameLink {
+  display: inline-block;
+  padding-block: 0.4375rem;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.nameLink:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* A link inside a sentence. */
+.inlineLink {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.inlineLink:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* A link or a button that follows a paragraph. */
+.after {
+  margin-top: 1.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+/* ── Signs, labels and status ─────────────────────────────────────────────── */
+
+/* White with black text by day and by night. */
+.sign {
+  display: inline-block;
+  border: 3px solid var(--garden-line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.375rem 0.75rem;
+  color: #111111;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Names a thing and is not a control. */
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.labels li,
+.label {
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  padding: 0.375rem 0.875rem;
+  font-weight: 700;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.status::before {
+  width: 1.125rem;
+  flex: none;
+  aspect-ratio: 2 / 1.732;
+  background: currentColor;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  content: '';
+}
+
+/* ── Lists with rules, in place of cards ──────────────────────────────────── */
+
+.ruled > * {
+  border-top: var(--line);
+  padding-block: 1.5rem;
+}
+
+.ruledGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column, 14rem)), 1fr));
+  gap: 2rem 1.75rem;
+}
+
+.ruledGrid > * {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  border-top: var(--line);
+  padding-top: 1.125rem;
+}
+
+/* Titled items side by side: pillars, values, ways of working. */
+.items {
+  display: grid;
+  gap: 2.25rem 3rem;
+}
+
+.items > * {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+}
+
+@media (min-width: 40rem) {
+  .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The way out of a page: its closing links, large, between rules. */
+.ways {
+  border-bottom: var(--line);
+  margin-bottom: 1.75rem;
+}
+
+.ways a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: var(--line);
+  padding-block: 1rem;
+  font-family: var(--font-garden-display), Georgia, serif;
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.ways a::after {
+  content: '→';
+  content: '→' / '';
+  font-family: var(--font-garden-text), sans-serif;
+}
+
+.ways a:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+/* ── Ground beside text ───────────────────────────────────────────────────── */
+
+.split {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.cluster {
+  overflow: visible;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── The head of a page: its title beside the house of its route ──────────── */
+
+.headGrid {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.headText {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.headArt {
+  display: grid;
+  width: 100%;
+  max-width: 11rem;
+  justify-items: center;
+}
+
+.headTile {
+  overflow: visible;
+  width: 100%;
+}
+
+/* A sign hung on the tile sits at its feet, as on the houses of the town. */
+.headTile + .sign {
+  margin-top: -0.875rem;
+}
+
+@media (min-width: 48rem) {
+  .headGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  }
+
+  .headArt {
+    max-width: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .headGrid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .headArt {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+
+/* ── Reading: long text on the page ground ────────────────────────────────── */
+
+.prose {
+  max-width: 44rem;
+  overflow-wrap: break-word;
+}
+
+.prose > * + * {
+  margin-top: 1.125rem;
+}
+
+.prose :is(h2, h3) {
+  font-family: var(--font-garden-display), Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.prose h2 {
+  margin-top: 3rem;
+  border-top: var(--line);
+  padding-top: 1.5rem;
+  font-size: 1.625rem;
+}
+
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.3125rem;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose a {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.prose strong {
+  font-weight: 700;
+}
+
+/* ── While a page loads: still bars in the text colour ────────────────────── */
+
+.bar {
+  height: 1rem;
+  border-radius: 8px;
+  background: color-mix(in oklab, currentColor 14%, transparent);
+}
+
+.bar + .bar {
+  margin-top: 0.875rem;
+}
+
+.barTitle {
+  width: min(100%, 26rem);
+  height: 3.5rem;
+}
+
+.barLead {
+  width: min(100%, 34rem);
+  height: 1.5rem;
+}
+
+.barName {
+  width: 60%;
+  height: 1.75rem;
+}
+
+.barShort {
+  width: 70%;
+}
+
+.bars {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ── Forms: fields are signs you write on ─────────────────────────────────── */
+
+.form {
+  display: grid;
+  width: 100%;
+  max-width: 34rem;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  width: 100%;
+  gap: 0.375rem;
+}
+
+.field > label,
+.fieldLabel {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The page ground inside an outline of its own text colour, so a field shows
+   on every ground, by day and by night. */
+.input {
+  width: 100%;
+  min-height: 3rem;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  background: var(--garden-page);
+  padding: 0.5rem 0.875rem;
+  color: var(--garden-on-page);
+  font: inherit;
+  line-height: 1.4;
+}
+
+textarea.input {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* A list of choices keeps the browser's own arrow, drawn in the text colour. */
+select.input {
+  appearance: auto;
+  background-image: none;
+}
+
+/* A placeholder is an example, not text: the one place the text colour is thinned. */
+.input::placeholder {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.input:focus-visible {
+  box-shadow: none;
+  outline: 3px solid var(--focus, currentColor);
+  outline-offset: 3px;
+}
+
+/* A field with a mistake is said in words under it and drawn with a double line, never by colour. */
+.input[aria-invalid='true'] {
+  border-style: double;
+  border-width: 6px;
+}
+
+.fieldHint {
+  font-size: 0.9375rem;
+}
+
+.fieldError {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* What a form says back: sent, or not sent. */
+.message {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 0.875rem 1rem;
+  font-weight: 700;
+}
+
+.message::before {
+  width: 1.125rem;
+  flex: none;
+  aspect-ratio: 2 / 1.732;
+  margin-top: 0.3em;
+  background: currentColor;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  content: '';
+}
+
+/* One choice among a few: a label that fills with gold when it is the one taken. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.choice {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 0.375rem 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(input:checked),
+.choice[aria-pressed='true'],
+.choice[aria-checked='true'] {
+  border-color: var(--garden-line);
+  background: var(--garden-button);
+  color: #111111;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus, currentColor);
+  outline-offset: 3px;
+}
+
+/* ── Tables and nested sections in reading text ───────────────────────────── */
+
+.prose :where(section) > * + * {
+  margin-top: 1.125rem;
+}
+
+.prose > section + section {
+  margin-top: 0;
+}
+
+.prose table,
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.prose :is(th, td),
+.table :is(th, td) {
+  border-bottom: 3px solid currentColor;
+  padding: 0.75rem 1rem 0.75rem 0;
+  vertical-align: top;
+}
+
+.prose th,
+.table th {
+  font-weight: 700;
+}
+
+/* A wide table scrolls inside its own box, never the page. */
+.tableScroll {
+  overflow-x: auto;
+}

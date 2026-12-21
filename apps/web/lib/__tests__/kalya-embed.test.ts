@@ -5,6 +5,8 @@ import {
   KALYA_EMBED_PROTOCOL,
   KALYA_ORIGIN,
   MADFAM_EMBED_THEME,
+  MADFAM_EMBED_THEME_NIGHT,
+  isNight,
   MAX_FRAME_HEIGHT,
   cardAttribution,
   kalyaBookingUrl,
@@ -100,16 +102,29 @@ describe('kalyaEmbedUrl', () => {
   it('URL-encodes values (the decoded value is what Kalya validates)', () => {
     expect(src).toContain('origin=https%3A%2F%2Fmadfam.io');
     expect(src).toContain('ref=%2Fes%2Fc%2Fcarolina');
-    expect(src).toContain('surface=rgba%28255%2C+255%2C+255%2C+0.05%29');
+    expect(src).toContain('accent=%23EEBC15');
   });
 
-  it('carries the MADFAM theme as literal tokens', () => {
-    expect(url.searchParams.get('scheme')).toBe('dark');
-    expect(url.searchParams.get('radius')).toBe('12');
-    expect(url.searchParams.get('accent')).toBe('#6BCB77');
-    expect(url.searchParams.get('accentEnd')).toBe('#FFD93D');
-    expect(url.searchParams.get('onAccent')).toBe('#0A0E27');
+  it('carries the garden block by day as literal tokens, with one flat accent', () => {
+    expect(url.searchParams.get('scheme')).toBe('light');
+    expect(url.searchParams.get('radius')).toBe('10');
+    expect(url.searchParams.get('accent')).toBe('#EEBC15');
+    expect(url.searchParams.has('accentEnd')).toBe(false);
+    expect(url.searchParams.get('onAccent')).toBe('#111111');
     expect(url.searchParams.get('bg')).toBe('transparent');
+  });
+
+  it('carries the night colours when the page shows them', () => {
+    const night = new URL(
+      kalyaEmbedUrl({
+        hostOrigin: 'https://madfam.io',
+        attribution: siteAttribution('contact'),
+        theme: MADFAM_EMBED_THEME_NIGHT,
+      })
+    );
+    expect(night.searchParams.get('scheme')).toBe('dark');
+    expect(night.searchParams.get('accent')).toBe('#F2C242');
+    expect(night.searchParams.get('text')).toBe('#F6F0FB');
   });
 
   it('omits the event type to let the visitor pick a service', () => {
@@ -136,24 +151,43 @@ describe('kalyaEmbedUrl', () => {
   });
 });
 
-describe('MADFAM_EMBED_THEME', () => {
+describe('isNight', () => {
+  const root = (...classes: string[]) => {
+    const element = document.createElement('html');
+    element.classList.add(...classes);
+    return element;
+  };
+
+  it('follows the theme toggle first, then the system setting', () => {
+    expect(isNight(root('dark'), false)).toBe(true);
+    expect(isNight(root('light'), true)).toBe(false);
+    expect(isNight(root(), true)).toBe(true);
+    expect(isNight(root(), false)).toBe(false);
+  });
+});
+
+describe.each([
+  ['MADFAM_EMBED_THEME', MADFAM_EMBED_THEME],
+  ['MADFAM_EMBED_THEME_NIGHT', MADFAM_EMBED_THEME_NIGHT],
+])('%s', (_name, theme) => {
   // Kalya's color grammar: hex, `transparent`, or one function with a plain body.
   const COLOR =
     /^(#[0-9a-fA-F]{3,4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|transparent|(oklch|oklab|rgb|rgba|hsl|hsla)\([0-9.,%/+\- a-z]*\))$/;
   const BODY = /^[0-9.,%/+\- ]*$/;
 
-  it.each(
-    Object.entries(MADFAM_EMBED_THEME).filter(([key]) => key !== 'scheme' && key !== 'radius')
-  )('%s is a color Kalya accepts', (_key, value) => {
-    expect(String(value)).toMatch(COLOR);
-    const body = String(value).match(/\((.*)\)/)?.[1];
-    if (body) expect(body.replace(/deg|none/g, '')).toMatch(BODY);
-    expect(String(value)).not.toContain('var(');
-  });
+  it.each(Object.entries(theme).filter(([key]) => key !== 'scheme' && key !== 'radius'))(
+    '%s is a color Kalya accepts',
+    (_key, value) => {
+      expect(String(value)).toMatch(COLOR);
+      const body = String(value).match(/\((.*)\)/)?.[1];
+      if (body) expect(body.replace(/deg|none/g, '')).toMatch(BODY);
+      expect(String(value)).not.toContain('var(');
+    }
+  );
 
   it('keeps the radius in Kalya’s 0–32 px range', () => {
-    expect(MADFAM_EMBED_THEME.radius).toBeGreaterThanOrEqual(0);
-    expect(MADFAM_EMBED_THEME.radius).toBeLessThanOrEqual(32);
+    expect(theme.radius).toBeGreaterThanOrEqual(0);
+    expect(theme.radius).toBeLessThanOrEqual(32);
   });
 });
 

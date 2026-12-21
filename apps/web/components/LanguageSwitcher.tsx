@@ -4,13 +4,16 @@ import { i18nConfig, type Locale } from '@madfam-site/i18n';
 import { ChevronDown } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useState, useRef, useEffect } from 'react';
+import s from './shell.module.css';
 import { translatePathname } from '@/lib/route-translations';
 
+/** The bar shows the language in use by its code; the menu spells each one out. */
 export function LanguageSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Detect locale from pathname
   const pathSegments = pathname.split('/').filter(Boolean);
@@ -25,9 +28,18 @@ export function LanguageSwitcher() {
         setIsOpen(false);
       }
     }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || !dropdownRef.current?.querySelector('ul')) return;
+      setIsOpen(false);
+      buttonRef.current?.focus();
+    }
 
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const switchLocale = (newLocale: string) => {
@@ -42,53 +54,35 @@ export function LanguageSwitcher() {
     i18nConfig.localeNames[locale as keyof typeof i18nConfig.localeNames] || locale;
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className={s.item} ref={dropdownRef}>
       <button
+        ref={buttonRef}
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-        aria-label="Language switcher"
+        className={s.tool}
+        aria-label={`Language switcher: ${currentLocaleName} (${locale.toUpperCase()})`}
         aria-expanded={isOpen}
-        aria-haspopup="true"
       >
-        <span className="text-lg" role="img" aria-label={currentLocaleName}>
-          {locale === 'es' ? '🇲🇽' : locale === 'pt' ? '🇧🇷' : '🇺🇸'}
-        </span>
-        <span className="hidden sm:inline">{currentLocaleName}</span>
-        <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <span aria-hidden="true">{locale.toUpperCase()}</span>
+        <ChevronDown aria-hidden="true" className={s.chevron} />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 z-50">
-          <div className="py-1" role="menu" aria-orientation="vertical">
-            {i18nConfig.locales.map(loc => {
-              const localeName = i18nConfig.localeNames[loc as keyof typeof i18nConfig.localeNames];
-              const isActive = locale === loc;
-
-              return (
+        <div className={`${s.panel} ${s.panelEnd}`}>
+          <ul role="list" className={s.panelLinks}>
+            {i18nConfig.locales.map(loc => (
+              <li key={loc}>
                 <button
-                  key={loc}
+                  type="button"
                   onClick={() => switchLocale(loc)}
-                  className={`
-                    w-full text-left px-4 py-2 text-sm flex items-center gap-3
-                    ${
-                      isActive
-                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
-                    }
-                    transition-colors
-                  `}
-                  role="menuitem"
+                  aria-current={locale === loc ? 'true' : undefined}
                   lang={loc}
                 >
-                  <span className="text-lg" role="img" aria-label={localeName}>
-                    {loc === 'es' ? '🇲🇽' : loc === 'pt' ? '🇧🇷' : '🇺🇸'}
-                  </span>
-                  <span>{localeName}</span>
-                  {isActive && <span className="ml-auto text-sun">✓</span>}
+                  {i18nConfig.localeNames[loc as keyof typeof i18nConfig.localeNames]}
                 </button>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>

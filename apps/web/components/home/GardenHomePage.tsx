@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
-import { GardenPiece, GardenTiles, placeIn, type PlacedTile } from './GardenArt';
-import { garden } from './garden-fonts';
-import { HOUSE, TILE, TOWN, type Piece } from './garden-geometry';
-import './garden.css';
-import styles from './garden.module.css';
+import styles from './home.module.css';
 import { BookingLauncher } from '@/components/booking/BookingLauncher';
+import g from '@/components/garden/garden.module.css';
+import { GardenPiece, GardenTiles, placeIn, type PlacedTile } from '@/components/garden/GardenArt';
+import { HOUSE, TILE, TOWN, type Piece } from '@/components/garden/garden-geometry';
 import { getOfferPaths, type OfferPathId } from '@/lib/data/offer-paths';
 import {
   PLATFORMS,
@@ -81,19 +80,19 @@ export function GardenHomePage() {
   );
 
   return (
-    <div className={`garden ${garden} ${styles.page}`}>
-      <section aria-labelledby="home-title" className={styles.hero}>
-        <div className={`${styles.wrap} ${styles.heroGrid}`}>
+    <div className={g.page}>
+      <section aria-labelledby="home-title" className={`${g.sky} ${styles.hero}`}>
+        <div className={`${g.wrap} ${styles.heroGrid}`}>
           <div className={styles.heroText}>
-            <h1 id="home-title" className={styles.display}>
+            <h1 id="home-title" className={g.display}>
               {t('hero.title')}
             </h1>
-            <p className={styles.lead}>{t('hero.body')}</p>
-            <div className={styles.actions}>
-              <Link href={pathTo('ecosystem')} className={styles.button}>
+            <p className={g.lead}>{t('hero.body')}</p>
+            <div className={`${g.actions} ${styles.actions}`}>
+              <Link href={pathTo('ecosystem')} className={g.button}>
                 {t('hero.explore')}
               </Link>
-              <Link href={pathTo('build')} className={styles.textLink}>
+              <Link href={pathTo('build')} className={g.textLink}>
                 {t('hero.work')}
               </Link>
             </div>
@@ -113,7 +112,7 @@ export function GardenHomePage() {
                     <Link href={href} className={styles.house}>
                       <GardenPiece id={town} size={HOUSE} className={styles.inTown} />
                       <GardenPiece id={tile} size={TILE} className={styles.onTile} />
-                      <span className={styles.sign}>{t(`routes.${id}.title`)}</span>
+                      <span className={`${g.sign} ${styles.sign}`}>{t(`routes.${id}.title`)}</span>
                     </Link>
                   </li>
                 );
@@ -124,29 +123,29 @@ export function GardenHomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="routes-title" className={styles.routes}>
-        <div className={styles.wrap}>
-          <header className={styles.heading}>
-            <h2 id="routes-title" className={styles.title}>
+      <section aria-labelledby="routes-title" className={g.paper}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="routes-title" className={g.title}>
               {t('routes.title')}
             </h2>
-            <p className={styles.intro}>{t('routes.intro')}</p>
+            <p className={g.intro}>{t('routes.intro')}</p>
           </header>
           <ul role="list" className={styles.routeList}>
             {paths.map(({ id, href }) => (
               <li key={id}>
                 <GardenPiece id={HOUSES[id].town} size={HOUSE} className={styles.routeHouse} />
                 <div>
-                  <h3 className={styles.subtitle}>{t(`routes.${id}.title`)}</h3>
+                  <h3 className={g.subtitle}>{t(`routes.${id}.title`)}</h3>
                   <p>{t(`routes.${id}.body`)}</p>
                   {id === 'platform' && (
-                    <p className={styles.names}>
+                    <p className={g.names}>
                       {live(READY)
                         .map(platform => platform.name)
                         .join(' · ')}
                     </p>
                   )}
-                  <Link href={href} className={styles.arrowLink}>
+                  <Link href={href} className={g.arrowLink}>
                     {t(`routes.${id}.cta`)}
                   </Link>
                 </div>
@@ -156,18 +155,18 @@ export function GardenHomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="production-title" className={styles.production}>
-        <div className={styles.wrap}>
-          <header className={styles.heading}>
-            <h2 id="production-title" className={styles.title}>
+      <section aria-labelledby="production-title" className={g.gold}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="production-title" className={g.title}>
               {t('production.title')}
             </h2>
-            <p className={styles.intro}>{t('production.intro')}</p>
+            <p className={g.intro}>{t('production.intro')}</p>
           </header>
           <ul role="list" className={styles.proof}>
             {live(PROOF).map(platform => (
               <li key={platform.slug}>
-                <h3 className={styles.subtitle}>
+                <h3 className={g.subtitle}>
                   {platform.externalUrl ? (
                     <a {...siteLink(platform.externalUrl, 'cta')}>{platform.name}</a>
                   ) : (
@@ -175,44 +174,44 @@ export function GardenHomePage() {
                   )}
                 </h3>
                 <p>{tPlatforms(`${platform.slug}.tagline`)}</p>
-                <p className={styles.status}>{tPlatforms(lifecycleLabelKey(platform))}</p>
+                <p className={g.status}>{tPlatforms(lifecycleLabelKey(platform))}</p>
               </li>
             ))}
           </ul>
-          <p className={styles.note}>{t('production.note')}</p>
+          <p className={g.note}>{t('production.note')}</p>
         </div>
       </section>
 
-      <section aria-labelledby="ecosystem-title" className={styles.ecosystem}>
-        <div className={`${styles.wrap} ${styles.split}`}>
-          <GardenTiles tiles={GROUPS.map(group => group.tile)} className={styles.cluster} />
+      <section aria-labelledby="ecosystem-title" className={g.meadow}>
+        <div className={`${g.wrap} ${g.split}`}>
+          <GardenTiles tiles={GROUPS.map(group => group.tile)} className={g.cluster} />
           <div>
-            <h2 id="ecosystem-title" className={styles.title}>
+            <h2 id="ecosystem-title" className={g.title}>
               {t('ecosystem.title')}
             </h2>
-            <p className={styles.intro}>{t('ecosystem.intro', { count: PLATFORMS.length })}</p>
+            <p className={g.intro}>{t('ecosystem.intro', { count: PLATFORMS.length })}</p>
             <dl className={styles.groups}>
               {GROUPS.map(({ id }) => (
                 <div key={id}>
-                  <dt className={styles.subtitle}>{t(`ecosystem.groups.${id}.name`)}</dt>
+                  <dt className={g.subtitle}>{t(`ecosystem.groups.${id}.name`)}</dt>
                   <dd>{t(`ecosystem.groups.${id}.line`)}</dd>
                 </div>
               ))}
             </dl>
-            <Link href={getLocalizedUrl('products', locale)} className={styles.button}>
+            <Link href={getLocalizedUrl('products', locale)} className={g.button}>
               {t('ecosystem.cta')}
             </Link>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="journey-title" className={styles.journey}>
-        <div className={styles.wrap}>
-          <header className={styles.heading}>
-            <h2 id="journey-title" className={styles.title}>
+      <section aria-labelledby="journey-title" className={g.paper}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="journey-title" className={g.title}>
               {t('journey.title')}
             </h2>
-            <p className={styles.intro}>{t('journey.intro')}</p>
+            <p className={g.intro}>{t('journey.intro')}</p>
           </header>
           <GardenTiles
             tiles={STEPS.map((step, column) => ({ id: `step-${step}`, column, row: column % 2 }))}
@@ -223,7 +222,7 @@ export function GardenHomePage() {
               <li key={step}>
                 <GardenPiece id={`step-${step}`} size={TILE} className={styles.stepTile} />
                 <div>
-                  <h3 className={styles.subtitle}>{t(`journey.steps.${step}.name`)}</h3>
+                  <h3 className={g.subtitle}>{t(`journey.steps.${step}.name`)}</h3>
                   <p>{t(`journey.steps.${step}.line`, names)}</p>
                 </div>
               </li>
@@ -232,19 +231,19 @@ export function GardenHomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="why-title" className={styles.why}>
-        <div className={`${styles.wrap} ${styles.whyGrid}`}>
-          <h2 id="why-title" className={styles.title}>
+      <section aria-labelledby="why-title" className={g.lilac}>
+        <div className={`${g.wrap} ${styles.whyGrid}`}>
+          <h2 id="why-title" className={g.title}>
             {t('why.title')}
           </h2>
           <GardenPiece id="tile-plaza" size={TILE} className={styles.sunflower} />
           <ul role="list" className={styles.pillars}>
             {PILLARS.map(pillar => (
               <li key={pillar}>
-                <h3 className={styles.subtitle}>{t(`why.${pillar}.title`)}</h3>
+                <h3 className={g.subtitle}>{t(`why.${pillar}.title`)}</h3>
                 <p>{t(`why.${pillar}.body`, names)}</p>
                 {pillar === 'sovereign' && (
-                  <p className={styles.names}>{t('why.openness', getOpenSourceSummary())}</p>
+                  <p className={g.names}>{t('why.openness', getOpenSourceSummary())}</p>
                 )}
               </li>
             ))}
@@ -252,42 +251,46 @@ export function GardenHomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="maker-title" className={styles.maker}>
-        <div className={`${styles.wrap} ${styles.split}`}>
+      <section aria-labelledby="maker-title" className={g.forest}>
+        <div className={`${g.wrap} ${g.split}`}>
           <div>
-            <h2 id="maker-title" className={styles.title}>
+            <h2 id="maker-title" className={g.title}>
               {t('maker.title')}
             </h2>
-            <p className={styles.intro}>{t('maker.body', names)}</p>
-            <ul aria-label={t('maker.servicesLabel')} role="list" className={styles.services}>
+            <p className={g.intro}>{t('maker.body', names)}</p>
+            <ul
+              aria-label={t('maker.servicesLabel')}
+              role="list"
+              className={`${g.labels} ${styles.services}`}
+            >
               {MAKER_SERVICES.map(service => (
                 <li key={service}>{t(`maker.services.${service}`)}</li>
               ))}
             </ul>
-            <Link href={getLocalizedUrl('solutions.maker-node', locale)} className={styles.button}>
+            <Link href={getLocalizedUrl('solutions.maker-node', locale)} className={g.button}>
               {t('maker.cta')}
             </Link>
           </div>
-          <GardenTiles tiles={MAKER_TILES} className={styles.cluster} />
+          <GardenTiles tiles={MAKER_TILES} className={`${g.cluster} ${styles.makerTiles}`} />
         </div>
       </section>
 
-      <section aria-labelledby="final-title" className={styles.final}>
-        <div className={styles.wrap}>
-          <header className={styles.heading}>
-            <h2 id="final-title" className={styles.title}>
+      <section aria-labelledby="final-title" className={g.gold}>
+        <div className={g.wrap}>
+          <header className={g.heading}>
+            <h2 id="final-title" className={g.title}>
               {t('final.title')}
             </h2>
-            <p className={styles.intro}>{t('final.body')}</p>
+            <p className={g.intro}>{t('final.body')}</p>
           </header>
-          <ul role="list" className={styles.intents}>
+          <ul role="list" className={g.ways}>
             {paths.map(({ id, contactHref }) => (
               <li key={id}>
                 <Link href={contactHref}>{t(`routes.${id}.intent`)}</Link>
               </li>
             ))}
           </ul>
-          <BookingLauncher attribution={FINAL_BOOKING} target="_blank" className={styles.textLink}>
+          <BookingLauncher attribution={FINAL_BOOKING} target="_blank" className={g.textLink}>
             {t('final.booking')}
           </BookingLauncher>
         </div>

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* TAILWIND v4 DOES NOT READ `tailwind.config.ts` PLUGINS.
    The three plugins below are installed and declared in that file's v3-style
@@ -21,9 +21,13 @@
    is dark still gets dark before any script runs — except when they have
    explicitly chosen light, which `.light` records. */
 @custom-variant dark {
-  &:where(.dark, .dark *) { @slot; }
+  &:where(.dark, .dark *) {
+    @slot;
+  }
   @media (prefers-color-scheme: dark) {
-    &:where(:not(.light *)) { @slot; }
+    &:where(:not(.light *)) {
+      @slot;
+    }
   }
 }
 
@@ -33,18 +37,18 @@
 
 @theme {
   /* Register custom colors for Tailwind v4 utilities */
-  --color-sun: #FFD93D;
-  --color-leaf: #6BCB77;
+  --color-sun: #ffd93d;
+  --color-leaf: #6bcb77;
   /* `leaf` is 2.0:1 against white, so it must not carry text on a light surface
      nor sit under white text. Use `forest` there: the mark's green, one step
      darker, so it also holds 4.5:1 on the grey and tinted surfaces of the site.
      Obsidian text on leaf works too (9.4:1). On dark surfaces `text-leaf`
      stays (10:1). */
-  --color-forest: #26752F;
-  --color-lavender: #9B59B6;
-  --color-obsidian: #0A0E27;
-  --color-pearl: #FAFAFA;
-  --color-surface: #FAFAFA;
+  --color-forest: #26752f;
+  --color-lavender: #9b59b6;
+  --color-obsidian: #0a0e27;
+  --color-pearl: #fafafa;
+  --color-surface: #fafafa;
 }
 
 @layer base {
@@ -52,19 +56,19 @@
     /* MADFAM Logo Colors - 8 Official Brand Colors */
     --logo-white: #fdfdfd;
     --logo-black: #030303;
-    --logo-green: #2c8136;  /* Forest green - primary accent */
+    --logo-green: #2c8136; /* Forest green - primary accent */
     --logo-purple: #58326f; /* Deep purple - secondary accent */
     --logo-yellow: #eebc15; /* Golden yellow - tertiary accent */
     --logo-gray-light: #d2d3cc;
     --logo-gray-medium: #a1a49c;
     --logo-gray-dark: #5d5e5a;
-    
+
     /* Legacy Creative Colors */
-    --color-sun: #FFD93D;
-    --color-leaf: #6BCB77;
-    --color-lavender: #9B59B6;
-    --color-obsidian: #0A0E27;
-    --color-pearl: #FAFAFA;
+    --color-sun: #ffd93d;
+    --color-leaf: #6bcb77;
+    --color-lavender: #9b59b6;
+    --color-obsidian: #0a0e27;
+    --color-pearl: #fafafa;
 
     /* Semantic Colors - Elegant Brand Integration */
     --color-primary: var(--logo-green);
@@ -75,9 +79,8 @@
     --color-surface: var(--color-pearl);
     --color-muted: var(--logo-gray-medium);
 
-    
     /* === ACCESSIBILITY-FOCUSED SEMANTIC TOKENS === */
-    
+
     /* Background Colors - WCAG AA Compliant */
     --bg-primary: #ffffff;
     --bg-secondary: #f9fafb;
@@ -87,17 +90,17 @@
     --bg-success: #f0f9f4;
     --bg-warning: #fffbeb;
     --bg-error: #fef2f2;
-    
+
     /* Text Colors - Minimum 4.5:1 contrast ratio */
-    --text-primary: #111827;        /* 16:1 contrast on white */
-    --text-secondary: #4b5563;      /* 7.3:1 contrast on white */
-    --text-tertiary: #6b7280;       /* 5.2:1 contrast on white */
-    --text-muted: #9ca3af;          /* 3.1:1 contrast on white (large text only) */
-    --text-inverse: #ffffff;        /* 16:1 contrast on dark */
-    --text-success: #065f46;        /* 8.2:1 contrast on white */
-    --text-warning: #92400e;        /* 6.1:1 contrast on white */
-    --text-error: #b91c1c;          /* 5.7:1 contrast on white */
-    
+    --text-primary: #111827; /* 16:1 contrast on white */
+    --text-secondary: #4b5563; /* 7.3:1 contrast on white */
+    --text-tertiary: #6b7280; /* 5.2:1 contrast on white */
+    --text-muted: #9ca3af; /* 3.1:1 contrast on white (large text only) */
+    --text-inverse: #ffffff; /* 16:1 contrast on dark */
+    --text-success: #065f46; /* 8.2:1 contrast on white */
+    --text-warning: #92400e; /* 6.1:1 contrast on white */
+    --text-error: #b91c1c; /* 5.7:1 contrast on white */
+
     /* Border Colors */
     --border-primary: #e5e7eb;
     --border-secondary: #d1d5db;
@@ -105,7 +108,7 @@
     --border-success: #10b981;
     --border-warning: #f59e0b;
     --border-error: #ef4444;
-    
+
     /* Interactive Colors - Enhanced visibility */
     --interactive-primary: #3b82f6;
     --interactive-primary-hover: #2563eb;
@@ -119,20 +122,20 @@
     --interactive-warning-hover: #d97706;
     --interactive-error: #ef4444;
     --interactive-error-hover: #dc2626;
-    
+
     /* Focus and Selection */
     --focus-ring: var(--color-creative);
     --focus-ring-offset: #ffffff;
     --selection-bg: #bfdbfe;
     --selection-text: #1e40af;
-    
+
     /* Shadows with accessibility considerations */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
   }
-  
+
   /* Dark mode overrides for accessibility */
   .dark {
     /* Background Colors - Dark mode */
@@ -144,17 +147,17 @@
     --bg-success: #0f2419;
     --bg-warning: #2d1b0e;
     --bg-error: #2d0f0f;
-    
+
     /* Text Colors - Dark mode with maintained contrast */
-    --text-primary: #f1f5f9;        /* 15:1 contrast on dark */
-    --text-secondary: #cbd5e1;      /* 9.2:1 contrast on dark */
-    --text-tertiary: #94a3b8;       /* 6.4:1 contrast on dark */
-    --text-muted: #64748b;          /* 4.6:1 contrast on dark */
-    --text-inverse: #0f172a;        /* 15:1 contrast on light */
-    --text-success: #34d399;        /* 7.8:1 contrast on dark */
-    --text-warning: #fbbf24;        /* 8.1:1 contrast on dark */
-    --text-error: #f87171;          /* 6.2:1 contrast on dark */
-    
+    --text-primary: #f1f5f9; /* 15:1 contrast on dark */
+    --text-secondary: #cbd5e1; /* 9.2:1 contrast on dark */
+    --text-tertiary: #94a3b8; /* 6.4:1 contrast on dark */
+    --text-muted: #64748b; /* 4.6:1 contrast on dark */
+    --text-inverse: #0f172a; /* 15:1 contrast on light */
+    --text-success: #34d399; /* 7.8:1 contrast on dark */
+    --text-warning: #fbbf24; /* 8.1:1 contrast on dark */
+    --text-error: #f87171; /* 6.2:1 contrast on dark */
+
     /* Border Colors - Dark mode */
     --border-primary: #334155;
     --border-secondary: #475569;
@@ -162,7 +165,7 @@
     --border-success: #10b981;
     --border-warning: #f59e0b;
     --border-error: #ef4444;
-    
+
     /* Interactive Colors - Dark mode enhanced visibility */
     --interactive-primary: #60a5fa;
     --interactive-primary-hover: #3b82f6;
@@ -176,12 +179,12 @@
     --interactive-warning-hover: #f59e0b;
     --interactive-error: #f87171;
     --interactive-error-hover: #ef4444;
-    
+
     /* Focus and Selection - Dark mode */
     --focus-ring-offset: #0f172a;
     --selection-bg: #1e3a8a;
     --selection-text: #bfdbfe;
-    
+
     /* Shadows - More subtle in dark mode */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
@@ -189,10 +192,11 @@
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6);
   }
 
-
   body {
     @apply bg-surface text-obsidian;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
   }
 
   /* Smooth scrolling, only for visitors who have not asked for less motion */
@@ -206,7 +210,7 @@
   *:focus-visible {
     @apply ring-2 ring-lavender ring-offset-2 ring-offset-surface outline-none;
   }
-  
+
   /* Specific focus styles for better accessibility */
   button:focus-visible,
   a:focus-visible,
@@ -215,7 +219,7 @@
   select:focus-visible {
     @apply ring-2 ring-lavender ring-offset-2 ring-offset-surface outline-none;
   }
-  
+
   /* Ensure focus is always visible for keyboard navigation */
   *:focus:not(:focus-visible) {
     outline: none;
@@ -227,9 +231,9 @@
   .container {
     @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
   }
-  
+
   /* === ACCESSIBILITY-FOCUSED UTILITY CLASSES === */
-  
+
   /* Screen Reader Only - Visually hidden but available to screen readers */
   .sr-only {
     position: absolute;
@@ -242,7 +246,7 @@
     white-space: nowrap;
     border: 0;
   }
-  
+
   .sr-only-focusable:focus,
   .sr-only-focusable:active {
     position: static;
@@ -254,33 +258,33 @@
     clip: auto;
     white-space: inherit;
   }
-  
+
   /* Surface Styles - Semantic background/text combinations */
   .surface-primary {
     background-color: var(--bg-primary);
     color: var(--text-primary);
   }
-  
+
   .surface-secondary {
     background-color: var(--bg-secondary);
     color: var(--text-primary);
   }
-  
+
   .surface-tertiary {
     background-color: var(--bg-tertiary);
     color: var(--text-primary);
   }
-  
+
   .surface-accent {
     background-color: var(--bg-accent);
     color: var(--text-primary);
   }
-  
+
   .surface-inverse {
     background-color: var(--bg-inverse);
     color: var(--text-inverse);
   }
-  
+
   /* Card Styles with Accessibility */
   .card {
     background-color: var(--bg-primary);
@@ -290,17 +294,17 @@
     box-shadow: var(--shadow-sm);
     transition: box-shadow 0.2s ease;
   }
-  
+
   .card-hover:hover {
     box-shadow: var(--shadow-md);
   }
-  
+
   .card-interactive:focus-within {
     box-shadow: var(--shadow-lg);
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
-  
+
   /* Button Styles - Accessible by default */
   .btn {
     display: inline-flex;
@@ -317,51 +321,51 @@
     min-height: 44px; /* Minimum touch target */
     min-width: 44px;
   }
-  
+
   .btn:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
-  
+
   .btn-primary {
     background-color: var(--interactive-primary);
     color: var(--text-inverse);
   }
-  
+
   .btn-primary:hover:not(:disabled) {
     background-color: var(--interactive-primary-hover);
   }
-  
+
   .btn-primary:active:not(:disabled) {
     background-color: var(--interactive-primary-active);
   }
-  
+
   .btn-secondary {
     background-color: var(--interactive-secondary);
     color: var(--text-inverse);
   }
-  
+
   .btn-secondary:hover:not(:disabled) {
     background-color: var(--interactive-secondary-hover);
   }
-  
+
   .btn-outline {
     background-color: transparent;
     color: var(--interactive-primary);
     border: 2px solid var(--interactive-primary);
   }
-  
+
   .btn-outline:hover:not(:disabled) {
     background-color: var(--interactive-primary);
     color: var(--text-inverse);
   }
-  
+
   .btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     pointer-events: none;
   }
-  
+
   /* Form Styles - Accessible inputs */
   .input {
     display: block;
@@ -376,97 +380,104 @@
     transition: border-color 0.2s ease;
     min-height: 44px; /* Minimum touch target */
   }
-  
+
   .input::placeholder {
     color: var(--text-muted);
     opacity: 1;
   }
-  
+
   .input:focus {
     outline: none;
     border-color: var(--border-accent);
     box-shadow: 0 0 0 1px var(--border-accent);
   }
-  
+
   .input:invalid {
     border-color: var(--border-error);
   }
-  
+
   .input:invalid:focus {
     box-shadow: 0 0 0 1px var(--border-error);
   }
-  
+
   /* Text Hierarchy - Accessible typography */
   .text-primary {
     color: var(--text-primary);
   }
-  
+
   .text-secondary {
     color: var(--text-secondary);
   }
-  
+
   .text-tertiary {
     color: var(--text-tertiary);
   }
-  
+
   .text-muted {
     color: var(--text-muted);
   }
-  
+
   .text-success {
     color: var(--text-success);
   }
-  
+
   .text-warning {
     color: var(--text-warning);
   }
-  
+
   .text-error {
     color: var(--text-error);
   }
-  
+
   /* Skip Link - For keyboard navigation. Fixed above the fixed navbar and
      moved up by its own full height, so no sliver of it shows until it takes
-     focus (a fixed -40px offset left the bottom 4px of a 44px link visible). */
+     focus (a fixed -40px offset left the bottom 4px of a 44px link visible).
+     A sign of the garden block: white with black text by day and by night. */
   .skip-link {
     position: fixed;
     top: 0;
-    left: 6px;
+    left: 0.75rem;
     transform: translateY(-100%);
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    padding: 8px;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    background: #ffffff;
+    color: #111111;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-garden-text), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
     text-decoration: none;
-    border-radius: 0 0 4px 4px;
-    border: 2px solid var(--border-accent);
+    border-radius: 0 0 8px 8px;
+    border: 3px solid var(--garden-line, #111111);
+    border-top: 0;
     z-index: 999;
-    transition: transform 0.3s ease;
+    transition: transform 0.2s ease;
   }
-  
+
   .skip-link:focus {
     transform: translateY(0);
   }
-  
+
   /* Focus Management */
   .focus-trap {
     outline: none;
   }
-  
+
   /* High Contrast Mode Support */
   @media (prefers-contrast: high) {
     .card {
       border-width: 2px;
     }
-    
+
     .btn {
       border: 2px solid currentColor;
     }
-    
+
     .input {
       border-width: 2px;
     }
   }
-  
+
   /* Reduced Motion Support */
   @media (prefers-reduced-motion: reduce) {
     .btn,
@@ -474,7 +485,7 @@
     .input {
       transition: none;
     }
-    
+
     .skip-link {
       transition: none;
     }
@@ -489,7 +500,7 @@
   .gradient-text {
     @apply bg-gradient-to-r from-lavender to-forest dark:to-sun bg-clip-text text-transparent;
   }
-  
+
   /* Logo-based gradient text - subtle elegance */
   .text-logo-gradient {
     background: linear-gradient(135deg, var(--logo-green), var(--logo-purple));
@@ -497,7 +508,7 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   /* Solarpunk accent gradient - use sparingly */
   .text-solarpunk-gradient {
     background: linear-gradient(90deg, var(--logo-green), var(--logo-yellow), var(--logo-purple));
@@ -505,39 +516,39 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   /* Logo color utilities */
   .text-logo-green {
     color: var(--logo-green);
   }
-  
+
   .text-logo-purple {
     color: var(--logo-purple);
   }
-  
+
   .text-logo-yellow {
     color: var(--logo-yellow);
   }
-  
+
   /* Subtle accent borders */
   .border-logo-accent {
     border-color: var(--logo-gray-light);
   }
-  
+
   .border-logo-green {
     border-color: var(--logo-green);
   }
-  
+
   .border-logo-purple {
     border-color: var(--logo-purple);
   }
-  
+
   /* Hover states with logo colors */
   .hover-logo-green:hover {
     color: var(--logo-green);
     transition: color 0.2s ease;
   }
-  
+
   .hover-logo-purple:hover {
     color: var(--logo-purple);
     transition: color 0.2s ease;
@@ -567,11 +578,11 @@
   .animation-delay-200 {
     animation-delay: 200ms;
   }
-  
+
   .animation-delay-400 {
     animation-delay: 400ms;
   }
-  
+
   .animation-delay-600 {
     animation-delay: 600ms;
   }
@@ -581,7 +592,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -590,43 +601,45 @@
   .text-balance {
     text-wrap: balance;
   }
-  
+
   /* Animated gradient background */
   @keyframes gradient-shift {
-    0%, 100% {
+    0%,
+    100% {
       background-position: 0% 50%;
     }
     50% {
       background-position: 100% 50%;
     }
   }
-  
+
   .animate-gradient {
     background-size: 200% 200%;
     animation: gradient-shift 5s ease infinite;
   }
-  
+
   /* Subtle logo-based shadows */
   .shadow-logo-soft {
     box-shadow: 0 2px 8px rgba(93, 94, 90, 0.1);
   }
-  
+
   .shadow-logo-medium {
     box-shadow: 0 4px 16px rgba(93, 94, 90, 0.15);
   }
-  
+
   .shadow-logo-accent {
-    box-shadow: 0 1px 3px rgba(44, 129, 54, 0.1),
-                0 1px 2px rgba(88, 50, 111, 0.06);
+    box-shadow:
+      0 1px 3px rgba(44, 129, 54, 0.1),
+      0 1px 2px rgba(88, 50, 111, 0.06);
   }
-  
+
   /* Elegant hover elevations */
   .hover-elevate:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(44, 129, 54, 0.15);
     transition: all 0.3s ease;
   }
-  
+
   /* Subtle solarpunk accents */
   .solarpunk-accent::after {
     content: '';
@@ -639,7 +652,7 @@
     opacity: 0;
     transition: opacity 0.3s ease;
   }
-  
+
   .solarpunk-accent:hover::after {
     opacity: 1;
   }
@@ -652,7 +665,12 @@
   }
 
   .bg-gradient-brand-full {
-    background: linear-gradient(135deg, var(--logo-green), var(--logo-purple) 50%, var(--logo-yellow));
+    background: linear-gradient(
+      135deg,
+      var(--logo-green),
+      var(--logo-purple) 50%,
+      var(--logo-yellow)
+    );
   }
 
   .bg-gradient-brand-subtle {

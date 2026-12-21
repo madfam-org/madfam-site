@@ -2,7 +2,7 @@
 // Policy: internal-devops/docs/repo-boundary-contract.md.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PIECES } from '../../components/home/garden-geometry.ts';
+import { PIECES } from '../../components/garden/garden-geometry.ts';
 import { drawSprite } from './draw.mjs';
 
 const target = fileURLToPath(new URL('../../public/images/garden.svg', import.meta.url));

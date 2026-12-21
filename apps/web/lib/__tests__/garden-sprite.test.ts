@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { drawSprite } from '../../scripts/garden/draw.mjs';
-import { PIECES } from '@/components/home/garden-geometry';
+import { PIECES } from '@/components/garden/garden-geometry';
 
 const web = join(__dirname, '../..');
 const sprite = readFileSync(join(web, 'public/images/garden.svg'), 'utf8');
-const theme = readFileSync(join(web, 'components/home/garden.css'), 'utf8');
+const theme = readFileSync(join(web, 'components/garden/garden.css'), 'utf8');
 
 describe('the garden drawings', () => {
   it('are the ones the code draws (run `pnpm garden` after changing it)', () => {
