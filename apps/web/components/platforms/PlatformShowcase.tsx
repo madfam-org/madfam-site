@@ -3,13 +3,16 @@
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 
-import { isComingSoon, type Platform } from '@/lib/data/platforms';
+import { PlatformComparison } from './PlatformComparison';
+import { PlatformCTA } from './PlatformCTA';
+import { PlatformEcosystem } from './PlatformEcosystem';
 import { PlatformHero } from './PlatformHero';
 import { PlatformProblemSolution } from './PlatformProblemSolution';
-import { PlatformComparison } from './PlatformComparison';
-import { PlatformEcosystem } from './PlatformEcosystem';
 import { PlatformTechSpecs } from './PlatformTechSpecs';
-import { PlatformCTA } from './PlatformCTA';
+import c from '@/components/garden/catalogue.module.css';
+import g from '@/components/garden/garden.module.css';
+import type { Ground } from '@/components/garden/PageHead';
+import { getPlatformBySlug, isComingSoon, type Platform } from '@/lib/data/platforms';
 
 // Lazy-load taste components per platform
 const TASTE_COMPONENTS: Record<string, ReturnType<typeof dynamic>> = {
@@ -56,19 +59,44 @@ function getI18nKey(slug: string): string {
   return map[slug] || slug;
 }
 
+type MiddleSection = 'taste' | 'features' | 'comparison' | 'ecosystem' | 'techSpecs';
+
 interface PlatformShowcaseProps {
   platform: Platform;
   locale: string;
 }
 
+/**
+ * A platform's page. The head is gold, the challenge and the solution lilac,
+ * the way out paper. The sections between them alternate meadow and paper,
+ * counting back from the way out, so two neighbours never share a ground
+ * whichever optional sections a platform has.
+ */
 export function PlatformShowcase({ platform, locale }: PlatformShowcaseProps) {
   const t = useTranslations('platforms');
   const key = getI18nKey(platform.slug);
   const comingSoon = isComingSoon(platform);
   const TasteComponent = TASTE_COMPONENTS[platform.slug];
 
+  const showComparison = platform.hasComparison && !comingSoon;
+  const showTechSpecs = platform.hasTechSpecs && !comingSoon;
+  // The same test PlatformEcosystem makes before it renders anything.
+  const showEcosystem = platform.ecosystemConnections.some(connection =>
+    Boolean(getPlatformBySlug(connection.slug))
+  );
+
+  const middle: MiddleSection[] = [
+    ...(TasteComponent ? (['taste'] as const) : []),
+    'features',
+    ...(showComparison ? (['comparison'] as const) : []),
+    ...(showEcosystem ? (['ecosystem'] as const) : []),
+    ...(showTechSpecs ? (['techSpecs'] as const) : []),
+  ];
+  const groundOf = (section: MiddleSection): Ground =>
+    (middle.length - 1 - middle.indexOf(section)) % 2 === 0 ? 'meadow' : 'paper';
+
   return (
-    <main className="min-h-screen" aria-label={`${platform.name} platform page`}>
+    <div className={g.page}>
       {/* 1. Hero */}
       <PlatformHero platform={platform} i18nKey={key} locale={locale} />
 
@@ -79,17 +107,14 @@ export function PlatformShowcase({ platform, locale }: PlatformShowcaseProps) {
       {TasteComponent && (
         <section
           data-section="taste"
-          className="py-20 bg-white dark:bg-gray-950"
+          className={g[groundOf('taste')]}
           aria-labelledby="taste-heading"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              id="taste-heading"
-              className="text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center"
-            >
+          <div className={g.wrap}>
+            <h2 id="taste-heading" className={g.title}>
               {t('shared.sections.taste')}
             </h2>
-            <div className="mt-10">
+            <div className={c.taste}>
               <TasteComponent />
             </div>
           </div>
@@ -99,52 +124,43 @@ export function PlatformShowcase({ platform, locale }: PlatformShowcaseProps) {
       {/* 4. Key Features */}
       <section
         data-section="features"
-        className="py-20 bg-gray-50 dark:bg-gray-900"
+        className={g[groundOf('features')]}
         aria-labelledby="features-heading"
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2
-            id="features-heading"
-            className="text-3xl font-bold text-gray-900 dark:text-white mb-12 text-center"
-          >
+        <div className={g.wrap}>
+          <h2 id="features-heading" className={`${g.title} ${g.heading}`}>
             {t('shared.sections.features')}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ul role="list" className={`${g.ruledGrid} ${c.platforms}`}>
             {Array.from({ length: platform.featureCount }, (_, i) => (
-              <div
-                key={i}
-                className={`p-6 rounded-xl border bg-white dark:bg-gray-800 ${platform.accentColor.border} hover:shadow-md transition-shadow`}
-              >
-                <div
-                  className={`w-10 h-10 rounded-lg ${platform.accentColor.bg} flex items-center justify-center text-lg mb-4`}
-                  aria-hidden="true"
-                >
-                  {platform.icon}
-                </div>
-                <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
-                  {t(`${key}.features.${i}`)}
-                </p>
-              </div>
+              <li key={i}>
+                <p>{t(`${key}.features.${i}`)}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* 5. Comparison Table (optional) */}
-      {platform.hasComparison && !comingSoon && (
-        <PlatformComparison platform={platform} i18nKey={key} />
+      {showComparison && (
+        <PlatformComparison platform={platform} i18nKey={key} ground={groundOf('comparison')} />
       )}
 
       {/* 6. Ecosystem Integration */}
-      <PlatformEcosystem platform={platform} i18nKey={key} locale={locale} />
+      <PlatformEcosystem
+        platform={platform}
+        i18nKey={key}
+        locale={locale}
+        ground={groundOf('ecosystem')}
+      />
 
       {/* 7. Technical Specs (optional) */}
-      {platform.hasTechSpecs && !comingSoon && (
-        <PlatformTechSpecs i18nKey={key} slug={platform.slug} />
+      {showTechSpecs && (
+        <PlatformTechSpecs i18nKey={key} slug={platform.slug} ground={groundOf('techSpecs')} />
       )}
 
       {/* 8. Final CTA */}
       <PlatformCTA platform={platform} i18nKey={key} locale={locale} comingSoon={comingSoon} />
-    </main>
+    </div>
   );
 }

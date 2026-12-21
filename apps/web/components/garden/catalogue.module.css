@@ -1,0 +1,186 @@
+/* The catalogue, the platforms index, the platform pages and Nauta: their own
+   parts. The frame, grounds, type, links, status and lists with rules are in
+   garden.module.css. */
+
+/* ── Groups of the catalogue ──────────────────────────────────────────────── */
+
+.group + .group {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* A group's title sits between a section's title and an item's. */
+.groupTitle {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-garden-display), Georgia, serif;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Two products to a row on a wide screen, one on a phone. */
+.products {
+  --column: 22rem;
+}
+
+/* Three platforms or connections to a row on a wide screen. */
+.platforms {
+  --column: 17rem;
+}
+
+/* One product: its name, what it is, its features and its links. */
+.product {
+  display: grid;
+  justify-items: start;
+  gap: 0.875rem;
+}
+
+/* Status and labels in one row. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1.25rem;
+}
+
+.listTitle {
+  font-weight: 700;
+}
+
+.features {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.features li + li {
+  margin-top: 0.25rem;
+}
+
+/* ── The head of a platform page ──────────────────────────────────────────── */
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+.metrics li {
+  border-top: var(--line);
+  padding-top: 0.625rem;
+}
+
+.metricValue {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.metricKey {
+  text-transform: capitalize;
+}
+
+/* ── A preview of a platform ──────────────────────────────────────────────── */
+
+.taste {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* ── Comparison: a table from 40rem, a stacked list on a phone ────────────── */
+
+.tableWrap {
+  display: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.875rem 1rem;
+  vertical-align: top;
+}
+
+.table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.table thead th {
+  border-bottom: var(--line);
+  font-weight: 700;
+}
+
+.table tbody tr {
+  border-bottom: var(--line);
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+/* The product's own column is bold. */
+.own {
+  font-weight: 700;
+}
+
+.stack dl {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.stack dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.stack dd {
+  text-align: right;
+}
+
+@media (min-width: 40rem) {
+  .tableWrap {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .stack {
+    display: none;
+  }
+}
+
+/* ── Technical specifications: disclosures between rules ──────────────────── */
+
+.specs {
+  max-width: 44rem;
+  border-bottom: var(--line);
+}
+
+.specs details {
+  border-top: var(--line);
+}
+
+.specs summary {
+  display: list-item;
+  min-height: 3rem;
+  padding-block: 0.875rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.specs summary:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.specText {
+  padding-bottom: 1.25rem;
+  white-space: pre-line;
+}

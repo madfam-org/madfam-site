@@ -1,15 +1,23 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import c from '@/components/garden/catalogue.module.css';
+import g from '@/components/garden/garden.module.css';
+import type { Ground } from '@/components/garden/PageHead';
 import type { Platform } from '@/lib/data/platforms';
-import { cn } from '@/components/ui/utils';
 
 interface PlatformComparisonProps {
   platform: Platform;
   i18nKey: string;
+  ground?: Ground;
 }
 
-export function PlatformComparison({ platform, i18nKey }: PlatformComparisonProps) {
+/**
+ * The comparison table. From 40rem it is a table with rules; on a phone the
+ * same rows are a stacked list. The platform's own column (the second) is bold,
+ * and its header carries the status hexagon: it is never marked by colour.
+ */
+export function PlatformComparison({ i18nKey, ground = 'paper' }: PlatformComparisonProps) {
   const t = useTranslations('platforms');
 
   const headers = t.raw(`${i18nKey}.comparison.headers`) as string[];
@@ -17,40 +25,19 @@ export function PlatformComparison({ platform, i18nKey }: PlatformComparisonProp
   const rowEntries = Object.entries(rows);
 
   return (
-    <section
-      data-section="comparison"
-      className="py-20 bg-white dark:bg-gray-950"
-      aria-labelledby="comparison-heading"
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2
-          id="comparison-heading"
-          className="text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center"
-        >
+    <section data-section="comparison" className={g[ground]} aria-labelledby="comparison-heading">
+      <div className={g.wrap}>
+        <h2 id="comparison-heading" className={`${g.title} ${g.heading}`}>
           {t(`${i18nKey}.comparison.title`)}
         </h2>
 
-        {/* Desktop table */}
-        <div className="mt-12 hidden sm:block overflow-x-auto">
-          <table className="w-full border-collapse" role="table">
+        {/* From 40rem: the table */}
+        <div className={c.tableWrap}>
+          <table className={c.table}>
             <thead>
               <tr>
                 {headers.map((header, i) => (
-                  <th
-                    key={i}
-                    scope="col"
-                    className={cn(
-                      'px-6 py-4 text-left text-sm font-semibold border-b-2',
-                      i === 1
-                        ? cn(
-                            'border-b-2',
-                            platform.accentColor.text,
-                            platform.accentColor.border,
-                            platform.accentColor.bg
-                          )
-                        : 'text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'
-                    )}
-                  >
+                  <th key={i} scope="col" className={i === 1 ? c.own : undefined}>
                     {header}
                   </th>
                 ))}
@@ -58,63 +45,40 @@ export function PlatformComparison({ platform, i18nKey }: PlatformComparisonProp
             </thead>
             <tbody>
               {rowEntries.map(([key, values]) => (
-                <tr
-                  key={key}
-                  className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors"
-                >
-                  {values.map((cell, i) => (
-                    <td
-                      key={i}
-                      className={cn(
-                        'px-6 py-4 text-sm',
-                        i === 0
-                          ? 'font-medium text-gray-900 dark:text-white'
-                          : 'text-gray-600 dark:text-gray-300',
-                        i === 1 &&
-                          cn(platform.accentColor.bg, 'font-semibold', platform.accentColor.text)
-                      )}
-                    >
-                      {cell}
-                    </td>
-                  ))}
+                <tr key={key}>
+                  {values.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={i} className={i === 1 ? c.own : undefined}>
+                        {cell}
+                      </td>
+                    )
+                  )}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        {/* Mobile card layout */}
-        <div className="mt-12 sm:hidden space-y-6">
+        {/* On a phone: one item per row */}
+        <ul role="list" className={`${g.ruled} ${c.stack}`}>
           {rowEntries.map(([key, values]) => (
-            <div
-              key={key}
-              className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 p-5"
-            >
-              <p className="font-semibold text-gray-900 dark:text-white mb-3 text-base">
-                {values[0]}
-              </p>
-              <div className="space-y-2">
+            <li key={key}>
+              <p className={g.names}>{values[0]}</p>
+              <dl>
                 {headers.slice(1).map((header, i) => (
-                  <div key={i} className="flex justify-between items-baseline gap-2">
-                    <span className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-                      {header}
-                    </span>
-                    <span
-                      className={cn(
-                        'text-sm font-medium text-right',
-                        i === 0
-                          ? cn(platform.accentColor.text, 'font-semibold')
-                          : 'text-gray-700 dark:text-gray-300'
-                      )}
-                    >
-                      {values[i + 1]}
-                    </span>
+                  <div key={i}>
+                    <dt>{header}</dt>
+                    <dd className={i === 0 ? c.own : undefined}>{values[i + 1]}</dd>
                   </div>
                 ))}
-              </div>
-            </div>
+              </dl>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

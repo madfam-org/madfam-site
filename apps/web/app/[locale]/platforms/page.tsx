@@ -2,9 +2,10 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { getLocalizedUrl, type Locale } from '@madfam-site/i18n';
-import { Container } from '@/components/ui';
-import { Badge } from '@/components/corporate/Badge';
 import { LifecycleBadge } from '@/components/ecosystem/LifecycleBadge';
+import c from '@/components/garden/catalogue.module.css';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { PLATFORMS, LAYERS, isComingSoon, hasFreeTier } from '@/lib/data/platforms';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo-urls';
 
@@ -47,164 +48,123 @@ export default async function PlatformsPage({ params }: Props) {
   const productionPlatforms = PLATFORMS.filter(p => !isComingSoon(p));
   const comingSoonPlatforms = PLATFORMS.filter(p => isComingSoon(p));
 
+  // One section per layer, then the platforms still to come. Neighbouring
+  // sections never share a ground, and the last one before the way out (paper)
+  // is meadow, so the grounds alternate counting back from the end.
+  const layers = LAYERS.map(layer => ({
+    layer,
+    platforms: productionPlatforms.filter(p => p.layer === layer.key),
+  })).filter(group => group.platforms.length > 0);
+  const groupCount = layers.length + (comingSoonPlatforms.length > 0 ? 1 : 0);
+  const groundOf = (index: number) => ((groupCount - 1 - index) % 2 === 0 ? g.meadow : g.paper);
+
   return (
-    <main className="min-h-screen bg-gradient-to-b from-neutral-50 to-white dark:from-gray-950 dark:to-gray-900">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24">
-        <Container>
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-6xl font-bold text-neutral-900 dark:text-white mb-6">
-              {t('heroTitle')}
-            </h1>
-            <p className="text-xl text-neutral-600 dark:text-neutral-400 mb-8 leading-relaxed">
-              {t('heroSubtitle')}
-            </p>
+    <div className={g.page}>
+      <PageHead
+        ground="gold"
+        titleId="platforms-title"
+        title={t('heroTitle')}
+        lead={t('heroSubtitle')}
+        tile="tile-tower"
+      >
+        <ul role="list" className={g.labels}>
+          {LAYERS.map(layer => (
+            <li key={layer.key}>{platformsT(`shared.layers.${layer.key}`)}</li>
+          ))}
+        </ul>
+      </PageHead>
 
-            {/* Layer badges */}
-            <div className="flex flex-wrap justify-center gap-3 mb-8">
-              {LAYERS.map(layer => (
-                <Badge key={layer.key} variant="program">
-                  <span aria-hidden="true">{layer.icon}</span>{' '}
-                  {platformsT(`shared.layers.${layer.key}`)}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Platforms by Layer */}
-      <section className="py-16">
-        <Container>
-          <div className="max-w-6xl mx-auto">
-            {LAYERS.map(layer => {
-              const layerPlatforms = productionPlatforms.filter(p => p.layer === layer.key);
-              if (layerPlatforms.length === 0) return null;
-              return (
-                <div key={layer.key} className="mb-12">
-                  <h2 className="text-xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-2">
-                    <span aria-hidden="true">{layer.icon}</span>
-                    {platformsT(`shared.layers.${layer.key}`)}
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {layerPlatforms.map(platform => {
-                      const key = slugToKey(platform.slug);
-                      return (
-                        <Link
-                          key={platform.slug}
-                          href={
-                            platform.hasDetailPage
-                              ? `/${locale}/platforms/${platform.slug}`
-                              : platform.externalUrl || getLocalizedUrl('products', validLocale)
-                          }
-                          className="group flex flex-col p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 hover:border-leaf/50 dark:hover:border-leaf/50 hover:shadow-md transition-all duration-300"
-                        >
-                          <div className="flex items-center gap-3 mb-3">
-                            <div
-                              className={`w-10 h-10 rounded-lg flex items-center justify-center text-xl ${platform.accentColor.bg}`}
-                              aria-hidden="true"
-                            >
-                              {platform.icon}
-                            </div>
-                            <div>
-                              <h3 className="font-semibold text-gray-900 dark:text-white">
-                                {platform.name}
-                              </h3>
-                              <p className="text-xs text-gray-500 dark:text-gray-400">
-                                {platformsT('shared.byMadfam')}
-                              </p>
-                            </div>
-                          </div>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4 flex-1">
-                            {platformsT(`${key}.tagline`)}
-                          </p>
-                          <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
-                              {platform.track === 'self-serve'
-                                ? platformsT(
-                                    hasFreeTier(platform.slug)
-                                      ? 'shared.freeTier'
-                                      : 'shared.badges.selfServe'
-                                  )
-                                : platformsT(`shared.access.${platform.track}`)}
-                            </span>
-                            <LifecycleBadge
-                              lifecycle={platform.lifecycle}
-                              className="text-[10px]"
-                            />
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Coming Soon */}
-          {comingSoonPlatforms.length > 0 && (
-            <div className="mt-16 max-w-6xl mx-auto">
-              <h2 className="text-xl font-bold text-neutral-900 dark:text-white mb-6 text-center">
-                {platformsT('shared.lifecycle.incubating')}
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 opacity-75">
-                {comingSoonPlatforms.map(platform => {
-                  const key = slugToKey(platform.slug);
-                  return (
-                    <div
-                      key={platform.slug}
-                      className="flex flex-col p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900"
-                    >
-                      <div className="flex items-center gap-3 mb-3">
-                        <div
-                          className={`w-10 h-10 rounded-lg flex items-center justify-center text-xl ${platform.accentColor.bg}`}
-                          aria-hidden="true"
-                        >
-                          {platform.icon}
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-gray-900 dark:text-white">
-                            {platform.name}
-                          </h3>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
-                            {platformsT('shared.byMadfam')}
-                          </p>
-                        </div>
-                      </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4 flex-1">
-                        {platformsT(`${key}.tagline`)}
-                      </p>
-                      <LifecycleBadge
-                        lifecycle={platform.lifecycle}
-                        className="text-[10px] w-fit"
-                      />
+      {/* Platforms by layer */}
+      {layers.map(({ layer, platforms }, index) => (
+        <section
+          key={layer.key}
+          aria-labelledby={`platforms-${layer.key}-title`}
+          className={groundOf(index)}
+        >
+          <div className={g.wrap}>
+            <h2 id={`platforms-${layer.key}-title`} className={`${g.title} ${g.heading}`}>
+              {platformsT(`shared.layers.${layer.key}`)}
+            </h2>
+            <ul role="list" className={`${g.ruledGrid} ${c.platforms}`}>
+              {platforms.map(platform => {
+                const key = slugToKey(platform.slug);
+                return (
+                  <li key={platform.slug}>
+                    <h3 className={g.subtitle}>
+                      <Link
+                        href={
+                          platform.hasDetailPage
+                            ? `/${locale}/platforms/${platform.slug}`
+                            : platform.externalUrl || getLocalizedUrl('products', validLocale)
+                        }
+                        className={g.nameLink}
+                      >
+                        {platform.name}
+                      </Link>
+                    </h3>
+                    <p>{platformsT('shared.byMadfam')}</p>
+                    <p>{platformsT(`${key}.tagline`)}</p>
+                    <div className={c.facts}>
+                      <span className={g.label}>
+                        {platform.track === 'self-serve'
+                          ? platformsT(
+                              hasFreeTier(platform.slug)
+                                ? 'shared.freeTier'
+                                : 'shared.badges.selfServe'
+                            )
+                          : platformsT(`shared.access.${platform.track}`)}
+                      </span>
+                      <LifecycleBadge lifecycle={platform.lifecycle} />
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </Container>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-neutral-900">
-        <Container>
-          <div className="text-center max-w-4xl mx-auto">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">{t('ctaTitle')}</h2>
-            <p className="text-xl text-white/80 mb-12">{t('ctaSubtitle')}</p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href={getLocalizedUrl('ecosystem', validLocale)}>
-                <button className="px-8 py-3 bg-gradient-to-r from-forest to-lavender text-white rounded-lg hover:brightness-95 transition font-medium">
-                  {t('ctaButton')}
-                </button>
-              </Link>
-            </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </Container>
+        </section>
+      ))}
+
+      {/* Coming soon */}
+      {comingSoonPlatforms.length > 0 && (
+        <section aria-labelledby="platforms-incubating-title" className={groundOf(layers.length)}>
+          <div className={g.wrap}>
+            <h2 id="platforms-incubating-title" className={`${g.title} ${g.heading}`}>
+              {platformsT('shared.lifecycle.incubating')}
+            </h2>
+            <ul role="list" className={`${g.ruledGrid} ${c.platforms}`}>
+              {comingSoonPlatforms.map(platform => {
+                const key = slugToKey(platform.slug);
+                return (
+                  <li key={platform.slug}>
+                    <h3 className={g.subtitle}>{platform.name}</h3>
+                    <p>{platformsT('shared.byMadfam')}</p>
+                    <p>{platformsT(`${key}.tagline`)}</p>
+                    <div className={c.facts}>
+                      <LifecycleBadge lifecycle={platform.lifecycle} />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* The way out */}
+      <section aria-labelledby="platforms-final-title" className={g.paper}>
+        <div className={g.wrap}>
+          <h2 id="platforms-final-title" className={g.title}>
+            {t('ctaTitle')}
+          </h2>
+          <p className={g.intro}>{t('ctaSubtitle')}</p>
+          <Link
+            href={getLocalizedUrl('ecosystem', validLocale)}
+            className={`${g.button} ${g.after}`}
+          >
+            {t('ctaButton')}
+          </Link>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
