@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
-import { Container, Heading } from '@/components/ui';
+import g from '@/components/garden/garden.module.css';
+import { PageHead } from '@/components/garden/PageHead';
 import { TranslationList } from '@/components/TranslationList';
 
 // Force dynamic rendering to bypass SSG issue
@@ -10,26 +11,20 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('legal');
 
   return (
-    <main className="min-h-screen">
-      <section className="pt-20 pb-16 bg-gradient-to-br from-obsidian/5 to-lavender/5">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <Heading level={1} className="mb-6">
-              {t('privacy.title')}
-            </Heading>
-            <p className="text-lg text-obsidian/70 dark:text-pearl/70">
-              {t('privacy.lastUpdated', { date: t('privacy.lastUpdatedDate') })}
-            </p>
-            <p className="mt-2 text-sm text-obsidian/60 dark:text-pearl/60">
-              {t('privacy.reviewNote')}
-            </p>
-          </div>
-        </Container>
-      </section>
+    <div className={g.page}>
+      <PageHead
+        ground="lilac"
+        titleId="privacy-title"
+        title={t('privacy.title')}
+        lead={t('privacy.lastUpdated', { date: t('privacy.lastUpdatedDate') })}
+        tile="tile-gate"
+      >
+        <p>{t('privacy.reviewNote')}</p>
+      </PageHead>
 
-      <section className="section">
-        <Container>
-          <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert">
+      <section className={g.paper}>
+        <div className={g.wrap}>
+          <div className={g.prose}>
             <h2>{t('privacy.intro.title')}</h2>
             <p>{t('privacy.intro.content')}</p>
 
@@ -83,8 +78,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             <h2>{t('privacy.authority.title')}</h2>
             <p>{t('privacy.authority.content')}</p>
           </div>
-        </Container>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
