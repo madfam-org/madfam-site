@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { DarkModeScript } from './dark-mode-script';
+import { garden } from '@/components/garden/garden-fonts';
 import { BrandThemeProvider } from '@/components/ui';
 import { PLAUSIBLE_HOST } from '@/lib/plausible';
 import {
@@ -11,11 +12,13 @@ import {
   type SeoLocale,
 } from '@/lib/seo-urls';
 import './globals.css';
+import '@/components/garden/garden.css';
 
-// No web fonts are loaded here. Inter, Poppins and Space Mono were preloaded on
-// every page (8 files) while every element rendered in the system stack, because
-// nothing applied them. The garden block's two fonts load only with the pages
-// that use them (components/home/garden-fonts.ts).
+// The garden block's colours (`.garden`) and its two typefaces are set on the
+// body, so the navigation bar, the footer, every page and anything rendered in
+// a portal read the same ones. A page uses them through
+// components/garden/garden.module.css; a page still in the earlier style is not
+// changed by them.
 
 export const metadata: Metadata = {
   // Resolves the file-based opengraph-image / twitter-image URLs.
@@ -29,8 +32,8 @@ export const metadata: Metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A0E27' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#130C20' },
   ],
 };
 
@@ -68,7 +71,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           />
         )}
       </head>
-      <body className="font-body antialiased bg-white dark:bg-obsidian text-obsidian dark:text-pearl transition-colors">
+      <body
+        className={`garden ${garden} font-body antialiased bg-white dark:bg-obsidian text-obsidian dark:text-pearl transition-colors`}
+      >
         <BrandThemeProvider defaultBrandMode="solarpunk-legacy" defaultColorMode="light">
           {children}
         </BrandThemeProvider>

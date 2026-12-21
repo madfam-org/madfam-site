@@ -5,14 +5,14 @@
 //
 // Everything stands on isometric hexagonal tiles and is outlined in the mark's
 // thick, rounded black line. Colours are CSS custom properties (`--g-*`, set in
-// components/home/garden.css), so one drawing serves the light and the
+// components/garden/garden.css), so one drawing serves the light and the
 // dark theme. A page shows a piece with
 // `<svg viewBox="…"><use href="/images/garden.svg#tower" /></svg>`.
 //
 // `pnpm garden` writes the file; lib/__tests__/garden-sprite.test.ts fails when
 // the file and this code disagree.
 
-import { HOUSE, PIECES, TILE, TOWN } from '../../components/home/garden-geometry.ts';
+import { HOUSE, PIECES, TILE, TOWN } from '../../components/garden/garden-geometry.ts';
 
 const PI = Math.PI;
 /** A flat hexagon seen in isometric view: its depth is squashed by 1/√3. */

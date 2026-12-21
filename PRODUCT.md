@@ -63,7 +63,7 @@ projection (`apps/web/lib/data/projection.public.json`). Copy and code must not 
 - No sign-in (R42), and no public phone line (R47).
 
 **Technical:** Next.js (App Router), next-intl, Tailwind CSS v4 with tokens in `apps/web/app/globals.css` and the garden
-block's in `apps/web/components/home/garden.css`, a nonce-based content security policy, deployed on Enclii.
+block's in `apps/web/components/garden/garden.css`, a nonce-based content security policy, deployed on Enclii.
 
 **Open, and not to be filled in by an agent**
 

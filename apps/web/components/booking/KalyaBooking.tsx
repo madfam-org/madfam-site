@@ -4,9 +4,14 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowUpRight, CalendarCheck } from 'lucide-react';
 import { analytics } from '@madfam-site/analytics';
+import g from '@/components/garden/garden.module.css';
+import s from '@/components/shell.module.css';
 import { cn } from '@/components/ui/utils';
 import {
   INITIAL_EMBED_STATE,
+  MADFAM_EMBED_THEME,
+  MADFAM_EMBED_THEME_NIGHT,
+  isNight,
   kalyaBookingUrl,
   kalyaEmbedReducer,
   kalyaEmbedUrl,
@@ -21,9 +26,6 @@ const MIN_FRAME_HEIGHT = 560;
 
 const SANDBOX =
   'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads';
-
-const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun';
 
 export interface KalyaBookingProps {
   attribution: BookingAttribution;
@@ -43,19 +45,27 @@ export function KalyaBooking({ attribution, eventType, className }: KalyaBooking
   const t = useTranslations('common.booking');
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [src, setSrc] = useState<string | null>(null);
+  const [night, setNight] = useState(false);
   const [state, dispatch] = useReducer(kalyaEmbedReducer, INITIAL_EMBED_STATE);
   const trackedBooking = useRef<string | null>(null);
 
   const { utm_source, utm_medium, utm_campaign, utm_content, utm_term } = attribution;
   const plainUrl = kalyaBookingUrl(attribution);
 
-  // The embed URL names this page's origin and path, so it is built on the client.
+  // The embed URL names this page's origin and path, so it is built on the
+  // client, in the colours the page is showing when the dialog first opens.
   useEffect(() => {
+    const isNightNow = isNight(
+      document.documentElement,
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    );
+    setNight(isNightNow);
     setSrc(
       kalyaEmbedUrl({
         hostOrigin: window.location.origin,
         ref: window.location.pathname,
         attribution: { utm_source, utm_medium, utm_campaign, utm_content, utm_term },
+        theme: isNightNow ? MADFAM_EMBED_THEME_NIGHT : MADFAM_EMBED_THEME,
         eventType,
       })
     );
@@ -87,49 +97,29 @@ export function KalyaBooking({ attribution, eventType, className }: KalyaBooking
   return (
     <div className={cn('relative', className)}>
       {state.booked && (
-        <div
-          role="status"
-          className="mb-4 flex items-start gap-3 rounded-xl border border-leaf/40 bg-leaf/10 px-4 py-3 text-pearl"
-        >
-          <CalendarCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-leaf" />
-          <p className="text-base leading-snug">
-            <span className="block font-semibold">{t('bookedTitle')}</span>
-            <span className="block text-sm text-pearl/70">{t('bookedDetails')}</span>
+        <div role="status" className={s.booked}>
+          <CalendarCheck aria-hidden="true" />
+          <p>
+            <strong>{t('bookedTitle')}</strong> {t('bookedDetails')}
           </p>
         </div>
       )}
 
       {state.status === 'failed' ? (
-        <div className="flex flex-col items-center gap-4 rounded-xl border border-white/15 bg-white/5 px-6 py-10 text-center">
-          <p className="text-base text-pearl/80">{t('failed')}</p>
-          <a
-            href={plainUrl}
-            target="_blank"
-            rel="noopener"
-            className={`inline-flex min-h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-leaf to-sun px-6 py-3 text-base font-bold text-obsidian transition-[filter] duration-200 hover:brightness-110 ${focusRing}`}
-          >
+        <div className={s.frameFailed}>
+          <p>{t('failed')}</p>
+          <a href={plainUrl} target="_blank" rel="noopener" className={g.button}>
             {t('openInKalya')}
-            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4" />
             <span className="sr-only">{t('newTab')}</span>
           </a>
         </div>
       ) : (
         state.status === 'loading' && (
-          <div
-            aria-live="polite"
-            className="absolute inset-x-0 top-0 z-10 flex min-h-[560px] flex-col items-center justify-center gap-4 text-center"
-          >
-            <span
-              aria-hidden="true"
-              className="h-10 w-10 rounded-full border-2 border-white/15 border-t-leaf motion-safe:animate-spin"
-            />
-            <p className="text-base text-pearl/80">{t('loading')}</p>
-            <a
-              href={plainUrl}
-              target="_blank"
-              rel="noopener"
-              className={`text-sm font-medium text-pearl/70 underline decoration-lavender/60 underline-offset-4 hover:text-pearl ${focusRing}`}
-            >
+          <div aria-live="polite" className={s.frameWait}>
+            <span aria-hidden="true" className={s.waitMark} />
+            <p>{t('loading')}</p>
+            <a href={plainUrl} target="_blank" rel="noopener" className={g.textLink}>
               {t('notLoading')}
               <span className="sr-only"> {t('newTab')}</span>
             </a>
@@ -147,12 +137,17 @@ export function KalyaBooking({ attribution, eventType, className }: KalyaBooking
           referrerPolicy="strict-origin-when-cross-origin"
           onError={() => dispatch({ type: 'error' })}
           className={cn(
-            'block w-full border-0 bg-transparent scheme-dark transition-opacity duration-300',
-            state.status === 'ready' ? 'opacity-100' : 'pointer-events-none opacity-0',
+            s.frame,
+            state.status !== 'ready' && s.frameHidden,
             state.status === 'failed' && 'hidden'
           )}
-          // The one inline style: the height the frame reports, not a design value.
-          style={{ height: `${state.height ?? MIN_FRAME_HEIGHT}px` }}
+          // Inline on purpose: the height the frame reports, and the colour scheme of
+          // the colours it was sent (a frame whose scheme differs from its page
+          // paints an opaque canvas behind a transparent calendar).
+          style={{
+            height: `${state.height ?? MIN_FRAME_HEIGHT}px`,
+            colorScheme: night ? 'dark' : 'light',
+          }}
         />
       )}
       {!src && <div aria-hidden="true" className="min-h-[560px]" />}
