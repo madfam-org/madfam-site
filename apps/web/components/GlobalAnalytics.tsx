@@ -3,6 +3,7 @@
 import { useAnalytics } from '@madfam-site/analytics';
 import { useLocale } from 'next-intl';
 import { useEffect, useRef } from 'react';
+import { contactStep } from '@/lib/contact-step';
 
 export function GlobalAnalytics() {
   const analytics = useAnalytics();
@@ -18,6 +19,25 @@ export function GlobalAnalytics() {
     }
     initialLocale.current = locale;
   }, [locale, analytics]);
+
+  // A contact button pressed: any link that leads to this site's contact page.
+  // One listener for the whole page, so a new button needs no wiring of its own.
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      const step = contactStep(
+        link.getAttribute('href') ?? '',
+        window.location.origin,
+        window.location.pathname
+      );
+      if (step) analytics.track('cta_click', step);
+    };
+
+    document.addEventListener('click', handleClick, true);
+    return () => document.removeEventListener('click', handleClick, true);
+  }, [analytics]);
 
   // Track page visibility changes
   useEffect(() => {

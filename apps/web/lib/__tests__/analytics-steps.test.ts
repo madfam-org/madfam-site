@@ -24,6 +24,19 @@ describe('what the site sends to the counting script', () => {
     expect([...pkg.STEPS]).toEqual([...SITE_STEPS]);
   });
 
+  it('sends a contact button pressed as «cta click», with the product when the link names one', () => {
+    pkg.analytics.track('cta_click', { target: 'contact', product: 'karafiel' });
+    pkg.analytics.track('cta_click', { target: 'contact' });
+    expect(track).toHaveBeenNthCalledWith(1, 'cta_click', {
+      product: 'karafiel',
+      target: 'contact',
+    });
+    expect(track).toHaveBeenNthCalledWith(2, 'cta_click', {
+      product: 'madfam-site',
+      target: 'contact',
+    });
+  });
+
   it('sends a lead as «lead sent», with slugs only', () => {
     pkg.useFormTracking().trackLeadCaptured({
       source: 'marketing_contact',
