@@ -17,16 +17,21 @@ export const PATHNAME_HEADER = 'x-madfam-pathname';
 export const LOCALE_HEADER = 'x-next-intl-locale';
 
 /**
- * The site-wide share image (public/images/og-default.jpg, 1200x630). A page
+ * The site-wide share image (public/images/og-madfam.png, 1200x630): the
+ * company's card of the link-preview family, the mark on the sky ground with
+ * the tagline and the entity line. It is drawn from one manifest with every
+ * platform's card; to change it, render it again there and replace the file
+ * under a new name, since a preview fetcher keeps what it has seen. A page
  * that sets its own `openGraph` replaces the parent's whole object, so every
  * `openGraph` block includes it explicitly. Relative URLs resolve against
  * `metadataBase` (app/layout.tsx).
  */
 export const DEFAULT_OG_IMAGE = {
-  url: '/images/og-default.jpg',
+  url: '/images/og-madfam.png',
   width: 1200,
   height: 630,
-  alt: 'MADFAM — Innovaciones MADFAM S.A.S. de C.V.',
+  type: 'image/png',
+  alt: 'MADFAM: tecnología que devuelve más de lo que toma. Innovaciones MADFAM S.A.S. de C.V., Cuernavaca, México.',
 };
 
 /** Normalise a locale-less path: '' for the home page, '/x/y' otherwise. */

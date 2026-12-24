@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { SITE_URL, localizedAlternates, localizedUrl } from './seo-urls';
+import { DEFAULT_OG_IMAGE, SITE_URL, localizedAlternates, localizedUrl } from './seo-urls';
 import { getPlatformsWithDetailPages, isComingSoon } from '@/lib/data/platforms';
 
 export * from './seo-urls';
@@ -30,7 +30,7 @@ export class SEOService {
 
   constructor() {
     this.baseUrl = SITE_URL;
-    this.defaultImage = `${this.baseUrl}/images/og-default.jpg`;
+    this.defaultImage = `${this.baseUrl}${DEFAULT_OG_IMAGE.url}`;
     this.defaultLocale = 'es';
     this.siteName = 'MADFAM';
     this.twitterHandle = '@madfam_io';
