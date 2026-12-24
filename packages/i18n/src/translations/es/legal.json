@@ -6,7 +6,7 @@
   "privacy": {
     "title": "Política de Privacidad",
     "lastUpdated": "Última actualización: {date}",
-    "lastUpdatedDate": "23 de septiembre de 2026",
+    "lastUpdatedDate": "24 de diciembre de 2026",
     "intro": {
       "title": "1. Introducción",
       "content": "Innovaciones MADFAM S.A.S. de C.V. («MADFAM», «nosotros»), con domicilio en Cuernavaca, Morelos, México, es la responsable del tratamiento de los datos personales que recabamos a través de madfam.io. Esta política describe qué datos recabamos, para qué los usamos, cómo los protegemos y cómo puedes ejercer tus derechos."
@@ -25,11 +25,15 @@
       "automaticInfo": {
         "title": "2.2 Información recopilada automáticamente",
         "items": [
-          "Dirección IP y ubicación aproximada",
-          "Tipo de navegador y dispositivo",
-          "Páginas visitadas y tiempo de permanencia",
-          "Fuente de referencia (cómo llegaste a nuestro sitio)"
+          "Tu dirección IP y datos técnicos de tu navegador y dispositivo, que nuestro proveedor de red (Cloudflare) procesa para entregarte el sitio y protegerlo contra tráfico automatizado",
+          "Si nos envías un formulario: tu dirección IP, el tipo de navegador y dispositivo, la página desde la que lo enviaste, el sitio desde el que llegaste y, si llegaste desde un enlace de campaña, sus etiquetas (utm)",
+          "Lo que describe el apartado 2.3 sobre la medición de visitas"
         ]
+      },
+      "visitCounting": {
+        "title": "2.3 Medición de visitas",
+        "content": "Contamos las visitas a madfam.io con Umami, un programa de código abierto que operamos nosotros mismos en nuestra propia infraestructura. No usa cookies ni guarda nada en tu navegador. Por cada página que abres registramos su ruta y su título, el sitio desde el que llegaste (solo su dominio), las etiquetas de campaña del enlace (utm), tu país, el tipo de navegador, de sistema y de dispositivo, el tamaño de pantalla y el idioma; y, si ocurre, que pulsaste un botón de contacto, que empezaste o enviaste un formulario o que agendaste una cita, sin su contenido. Tu dirección IP y la identificación de tu navegador se usan solo en ese momento, para deducir el país y para calcular un código anónimo que cambia cada día; no las guardamos. Ese código no contiene tu dirección, no lo usamos para identificarte y no permite reconocerte al día siguiente ni en otro sitio. No registramos lo que escribes, no grabamos tu sesión, no unimos esta medición con los formularios que nos envías, y no la vendemos ni la compartimos. La usamos para saber qué páginas sirven y cómo nos encuentran, y así mejorar el sitio: es una finalidad secundaria, que no es necesaria para atenderte. Los registros de cada visita se borran pasados 90 días; después conservamos solo totales, hasta por 25 meses. Si no quieres que contemos tus visitas, activa en tu navegador «No rastrear» (Do Not Track) o el «Control de privacidad global» (Global Privacy Control): nuestra medición lo respeta y no registra nada de tu visita.",
+        "edgeProvider": "Hasta el 31 de marzo de 2027, a más tardar, también está activa en este sitio la medición de nuestro proveedor de red, Cloudflare Web Analytics, que retiraremos en cuanto la nuestra la sustituya. Según Cloudflare, no usa cookies ni el almacenamiento de tu navegador y no sigue a las personas de un sitio a otro; registra tiempos de carga, páginas, sitio de procedencia, país, navegador, sistema y tipo de dispositivo. Cloudflare no indica que atienda las dos opciones de tu navegador mencionadas arriba: para evitar esa medición puedes bloquear el script de static.cloudflareinsights.com."
       }
     },
     "dataUse": {
@@ -67,11 +71,7 @@
     "cookies": {
       "title": "6. Cookies y Tecnologías Similares",
       "description": "Utilizamos cookies y tecnologías similares para:",
-      "items": [
-        "Mantener tus preferencias",
-        "Analizar el tráfico del sitio (mediante Plausible Analytics)",
-        "Mejorar la funcionalidad del sitio"
-      ],
+      "items": ["Mantener tus preferencias", "Mejorar la funcionalidad del sitio"],
       "note": "Puedes configurar tu navegador para rechazar cookies, aunque esto puede afectar la funcionalidad del sitio."
     },
     "userRights": {

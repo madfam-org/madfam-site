@@ -12,19 +12,24 @@ import g from '@/components/garden/garden.module.css';
  *
  * The site's own cookie policy (`/[locale]/cookies`, `cookies` namespace) lists
  * only strictly necessary cookies (the next-intl locale cookie and Cloudflare's
- * bot-management cookie) and preference storage (language, theme). Analytics
- * is self-hosted Plausible, which sets no cookie (ruling R41), and there are no
- * marketing or advertising cookies. So there is nothing to opt in to: no
- * analytics or marketing toggle, no "accept all", and no "by continuing you
- * consent" wording (finding M1-030). If the site ever adds a non-essential
- * cookie, it needs a real opt-in here first, and the policy page updated.
+ * bot-management cookie) and preference storage (language, theme). Visits are
+ * counted by self-hosted Umami, which sets no cookie and stores nothing in the
+ * browser (ruling R41 as amended), and there are no marketing or advertising
+ * cookies. So there is nothing to opt in to: no analytics or marketing toggle,
+ * no "accept all", and no "by continuing you consent" wording (finding
+ * M1-030). If the site ever adds a non-essential cookie, it needs a real
+ * opt-in here first, and the policy page updated.
+ *
+ * This notice is also where the site says, at the point of contact, that
+ * visits are counted and how to refuse it. `NOTICE_VERSION` changes whenever
+ * that text does, so a returning visitor sees it once more.
  *
  * The dismissal is kept in localStorage under `NOTICE_KEY`. The legacy
  * `cookie-consent` entry, written by the previous banner, recorded "consent"
  * to analytics/marketing cookies that never existed; it is removed on load.
  */
 const NOTICE_KEY = 'cookie-notice';
-const NOTICE_VERSION = '2026-10-01';
+const NOTICE_VERSION = '2026-12-24';
 const LEGACY_CONSENT_KEY = 'cookie-consent';
 
 function readStorage(key: string): string | null {

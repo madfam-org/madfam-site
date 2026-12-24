@@ -1,11 +1,11 @@
 {
   "title": "Cookie Policy",
   "lastUpdated": "Last updated: {date}",
-  "lastUpdatedDate": "September 23, 2026",
+  "lastUpdatedDate": "December 24, 2026",
   "sections": {
     "whatAreCookies": {
       "title": "What are cookies?",
-      "description": "Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better experience by remembering your preferences and analyzing how you use our site."
+      "description": "Cookies are small text files that are stored on your device when you visit our website. They make the site work and remember your preferences."
     },
     "howWeUse": {
       "title": "How we use cookies",
@@ -15,7 +15,7 @@
       "preference": "Preference Cookies",
       "marketing": "Marketing Cookies",
       "essentialDescription": "These make the site work: page navigation, your chosen language and protection against automated traffic.",
-      "analyticsDescription": "We do not use analytics cookies today: the site analytics (Plausible, self-hosted) work without cookies or persistent identifiers.",
+      "analyticsDescription": "We do not use analytics cookies today: we count visits with Umami, which we run ourselves and which works without cookies or anything stored in your browser. The details, and how to avoid it, are in section 2.3 of our Privacy Policy.",
       "preferenceDescription": "These remember your preferences, such as language.",
       "marketingDescription": "We do not use marketing or advertising cookies today."
     },
@@ -67,7 +67,7 @@
   },
   "banner": {
     "title": "Cookies on this site",
-    "description": "We only use necessary and preference cookies. We use no analytics or advertising cookies: our analytics (Plausible, self-hosted) works without cookies.",
+    "description": "We only use necessary and preference cookies. We use no analytics or advertising cookies: we count visits with Umami, which we run ourselves and which works without cookies. You can avoid it by turning on «Do Not Track» in your browser.",
     "necessary": {
       "title": "Necessary",
       "description": "keep the site working and protect it from automated traffic."

@@ -1,11 +1,11 @@
 {
   "title": "Política de Cookies",
   "lastUpdated": "Última actualización: {date}",
-  "lastUpdatedDate": "23 de septiembre de 2026",
+  "lastUpdatedDate": "24 de diciembre de 2026",
   "sections": {
     "whatAreCookies": {
       "title": "¿Qué son las cookies?",
-      "description": "Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas nuestro sitio web. Nos ayudan a brindarte una mejor experiencia recordando tus preferencias y analizando cómo usas nuestro sitio."
+      "description": "Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas nuestro sitio web. Hacen que el sitio funcione y recuerdan tus preferencias."
     },
     "howWeUse": {
       "title": "Cómo usamos las cookies",
@@ -15,7 +15,7 @@
       "preference": "Cookies de Preferencia",
       "marketing": "Cookies de Marketing",
       "essentialDescription": "Hacen que el sitio funcione: navegación entre páginas, idioma elegido y protección contra tráfico automatizado.",
-      "analyticsDescription": "Hoy no usamos cookies analíticas: la analítica del sitio (Plausible, alojado por nosotros) funciona sin cookies ni identificadores persistentes.",
+      "analyticsDescription": "Hoy no usamos cookies analíticas: contamos las visitas con Umami, que operamos nosotros mismos y funciona sin cookies ni nada guardado en tu navegador. Los detalles, y cómo evitarlo, están en el apartado 2.3 de nuestra Política de Privacidad.",
       "preferenceDescription": "Recuerdan tus preferencias, como el idioma.",
       "marketingDescription": "Hoy no usamos cookies de marketing ni de publicidad."
     },
@@ -67,7 +67,7 @@
   },
   "banner": {
     "title": "Cookies en este sitio",
-    "description": "Solo usamos cookies necesarias y de preferencia. No usamos cookies analíticas ni de publicidad: nuestra analítica (Plausible, alojado por nosotros) funciona sin cookies.",
+    "description": "Solo usamos cookies necesarias y de preferencia. No usamos cookies analíticas ni de publicidad: contamos las visitas con Umami, que operamos nosotros mismos y funciona sin cookies. Puedes evitarlo activando «No rastrear» en tu navegador.",
     "necessary": {
       "title": "Necesarias",
       "description": "hacen que el sitio funcione y lo protegen contra tráfico automatizado."

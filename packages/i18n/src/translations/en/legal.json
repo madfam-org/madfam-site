@@ -6,7 +6,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "lastUpdated": "Last updated: {date}",
-    "lastUpdatedDate": "September 23, 2026",
+    "lastUpdatedDate": "December 24, 2026",
     "intro": {
       "title": "1. Introduction",
       "content": "Innovaciones MADFAM S.A.S. de C.V. (\"MADFAM\", \"we\"), with its registered address in Cuernavaca, Morelos, Mexico, is the controller of the personal data we collect through madfam.io. This policy describes what data we collect, what we use it for, how we protect it and how you can exercise your rights."
@@ -25,11 +25,15 @@
       "automaticInfo": {
         "title": "2.2 Information collected automatically",
         "items": [
-          "IP address and approximate location",
-          "Browser type and device",
-          "Pages visited and time spent",
-          "Referral source (how you reached our site)"
+          "Your IP address and technical data about your browser and device, which our network provider (Cloudflare) processes to deliver the site to you and to protect it against automated traffic",
+          "If you send us a form: your IP address, the type of browser and device, the page you sent it from, the site you came from and, if you arrived from a campaign link, its tags (utm)",
+          "What section 2.3 describes about counting visits"
         ]
+      },
+      "visitCounting": {
+        "title": "2.3 Counting visits",
+        "content": "We count visits to madfam.io with Umami, an open-source program that we run ourselves on our own infrastructure. It uses no cookies and stores nothing in your browser. For each page you open we record its path and title, the site you came from (its domain only), the campaign tags of the link (utm), your country, the type of browser, system and device, the screen size and the language; and, if it happens, that you pressed a contact button, started or sent a form, or booked a call, without its content. Your IP address and your browser identification are used only at that moment, to work out the country and to compute an anonymous code that changes every day; we do not keep them. That code does not contain your address, we do not use it to identify you, and it cannot be used to recognise you the next day or on another site. We do not record what you type, we do not record your session, we do not join this count to the forms you send us, and we do not sell or share it. We use it to learn which pages are useful and how people find us, and so improve the site: this is a secondary purpose, not needed to serve you. The records of each visit are deleted after 90 days; after that we keep only totals, for up to 25 months. If you do not want your visits counted, turn on «Do Not Track» or «Global Privacy Control» in your browser: our count honours it and records nothing of your visit.",
+        "edgeProvider": "Until March 31, 2027 at the latest, the count of our network provider, Cloudflare Web Analytics, is also active on this site; we will remove it as soon as ours replaces it. According to Cloudflare, it uses no cookies and no browser storage and does not follow people from one site to another; it records loading times, pages, the referring site, country, browser, system and device type. Cloudflare does not say that it honours the two browser options above: to avoid that count you can block the script from static.cloudflareinsights.com."
       }
     },
     "dataUse": {
@@ -67,11 +71,7 @@
     "cookies": {
       "title": "6. Cookies and Similar Technologies",
       "description": "We use cookies and similar technologies to:",
-      "items": [
-        "Maintain your preferences",
-        "Analyze site traffic (via Plausible Analytics)",
-        "Improve site functionality"
-      ],
+      "items": ["Maintain your preferences", "Improve site functionality"],
       "note": "You can configure your browser to reject cookies, although this may affect site functionality."
     },
     "userRights": {
