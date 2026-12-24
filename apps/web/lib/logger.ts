@@ -4,7 +4,11 @@ import { createLogger, LogLevel } from '@madfam-site/core';
 export const appLogger = createLogger({
   level: process.env.NODE_ENV === 'development' ? LogLevel.DEBUG : LogLevel.INFO,
   enableConsole: true,
-  enableRemote: process.env.NODE_ENV === 'production' || process.env.NEXT_PUBLIC_ENV === 'staging',
+  // Browsers only: the server's console is already its log, and it cannot
+  // resolve a path like /api/logs.
+  enableRemote:
+    typeof window !== 'undefined' &&
+    (process.env.NODE_ENV === 'production' || process.env.NEXT_PUBLIC_ENV === 'staging'),
   remoteEndpoint: '/api/logs',
   environment:
     (process.env.NEXT_PUBLIC_ENV as 'development' | 'staging' | 'production') || 'development',
