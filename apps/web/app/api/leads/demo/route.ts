@@ -6,6 +6,7 @@ import { withCsrfProtection } from '@/lib/csrf';
 import { apiLogger } from '@/lib/logger';
 import { prisma } from '@/lib/prisma';
 import { withRateLimit } from '@/lib/rate-limit';
+import { visitorAddress } from '@/lib/visitor-key';
 
 // Demo prep lead schema
 const demoLeadSchema = z.object({
@@ -137,10 +138,7 @@ async function handlePOST(request: NextRequest) {
     const tags = getProductTags(validatedData.product, validatedData.useCase);
 
     const userAgent = request.headers.get('user-agent') || undefined;
-    const ipAddress =
-      request.headers.get('x-forwarded-for')?.split(',')[0] ||
-      request.headers.get('x-real-ip') ||
-      undefined;
+    const ipAddress = visitorAddress(request.headers);
 
     // Split name if provided
     const nameParts = validatedData.name?.split(' ') || [];

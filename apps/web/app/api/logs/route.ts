@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { describeError } from '@/lib/describe-error';
+import { withRateLimit } from '@/lib/rate-limit';
+import { visitorKey } from '@/lib/visitor-key';
 
 const logEntrySchema = z.object({
   timestamp: z.string(),
@@ -26,7 +29,7 @@ const logsRequestSchema = z.object({
   version: z.string().optional(),
 });
 
-export async function POST(request: NextRequest) {
+async function handlePOST(request: NextRequest) {
   try {
     const body = await request.json();
     const { logs, environment } = logsRequestSchema.parse(body);
@@ -34,7 +37,8 @@ export async function POST(request: NextRequest) {
     // In production, you might want to send these to a proper logging service
     // like DataDog, New Relic, Sentry, or a custom logging pipeline
 
-    if (environment === 'development') {
+    // The sender says which environment it is; production never prints entries.
+    if (environment === 'development' && process.env.NODE_ENV !== 'production') {
       // In development, just log to console with formatting
       logs.forEach(log => {
         // Development logging would go here
@@ -92,7 +96,7 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
-    console.error('Error processing logs:', error);
+    console.error('Error processing logs:', describeError(error));
 
     return NextResponse.json(
       {
@@ -104,6 +108,13 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+export const POST = withRateLimit(handlePOST, {
+  windowMs: 60_000,
+  maxRequests: 60, // a browser tab sends about two batches a minute
+  // Its own counter: background logging never uses up a visitor's form submissions.
+  keyGenerator: request => `logs:${visitorKey(request)}`,
+});
 
 // Health check endpoint
 export async function GET() {
