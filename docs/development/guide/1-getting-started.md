@@ -50,7 +50,7 @@ cp apps/web/.env.example apps/web/.env
 
 # 4. Initialize database
 cd apps/web
-npx prisma db push
+npx prisma migrate deploy
 npx prisma db seed  # Optional: adds sample data
 
 # 5. Start development server

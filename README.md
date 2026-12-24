@@ -77,10 +77,11 @@ pnpm test:e2e         # Run E2E tests with Playwright
 pnpm test:a11y        # Run accessibility tests
 pnpm test:security    # Run security audits
 
-# Database
-pnpm db:push          # Push Prisma schema to database
-pnpm db:studio        # Open Prisma Studio
-pnpm db:generate      # Generate Prisma Client
+# Database (in apps/web)
+pnpm --filter @madfam-site/web db:migrate   # Create a migration after changing schema.prisma (local database)
+pnpm --filter @madfam-site/web db:deploy    # Apply pending migrations (production runs this on every deploy)
+pnpm --filter @madfam-site/web db:studio    # Open Prisma Studio
+pnpm --filter @madfam-site/web db:generate  # Generate Prisma Client
 
 # Analysis
 pnpm analyze          # Analyze bundle size

@@ -47,6 +47,28 @@ ENV NEXT_PUBLIC_ENV=${NEXT_PUBLIC_ENV}
 # Build the web app
 RUN pnpm turbo build --filter=@madfam-site/web
 
+# Migrations: the pinned Prisma CLI (from the lockfile install) + the migrations.
+# The Next standalone output carries neither, so before this the image could not
+# create a table. k8s/production/madfam-web-migrate-job.yaml runs migrate.mjs
+# from the runner image, which copies /app/migrate from here.
+FROM deps AS migrate-files
+RUN set -eu; \
+    cli="$(dirname "$(readlink -f apps/web/node_modules/prisma)")"; \
+    engines="$(dirname "$(dirname "$(readlink -f "$cli/@prisma/engines")")")"; \
+    mkdir -p /migrate/node_modules; \
+    cp -RL "$cli/." "$engines/." /migrate/node_modules/
+COPY apps/web/prisma/schema.prisma apps/web/prisma/migrate.mjs /migrate/
+COPY apps/web/prisma/migrations /migrate/migrations
+
+# Same base as the runner, and no network at run time: the build fails here if
+# the CLI or its engine cannot run on it. CI runs this target on a real Postgres.
+FROM node:22-alpine AS migrator
+COPY --from=migrate-files /migrate /app/migrate
+RUN CHECKPOINT_DISABLE=1 node /app/migrate/node_modules/prisma/build/index.js migrate diff \
+    --from-empty --to-schema-datamodel /app/migrate/schema.prisma --script > /dev/null
+USER node
+CMD ["node", "/app/migrate/migrate.mjs"]
+
 # Runner stage
 FROM node:22-alpine AS runner
 WORKDIR /app
@@ -61,6 +83,7 @@ RUN adduser --system --uid 1001 nextjs
 COPY --from=builder /app/apps/web/public ./apps/web/public
 COPY --from=builder /app/apps/web/.next/standalone ./
 COPY --from=builder /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=migrator /app/migrate ./migrate
 
 USER nextjs
 

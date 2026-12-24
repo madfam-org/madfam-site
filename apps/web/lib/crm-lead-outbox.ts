@@ -38,7 +38,7 @@ import { prisma } from './prisma';
  * goes out on the first replay after both are set. In production a missing
  * variable is one error line at start-up.
  *
- * If the table cannot be written (schema not pushed yet, database error), the
+ * If the table cannot be written (migration not applied, database error), the
  * capture falls back to the direct send (deliverLeadToCrm) and logs it.
  */
 

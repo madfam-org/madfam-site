@@ -45,7 +45,9 @@ only deployment path.
      (`deploy(web): update digest to <sha>`),
    - reports the lifecycle event to Enclii (a failed callback is a visible warning, not a failure).
 3. ArgoCD watches `k8s/production` (see `infra/argocd/config.json`) with automated sync, prune and
-   self-heal, and rolls the Deployment to the new digest.
+   self-heal. Before each sync it runs the `madfam-web-migrate` Job from the new image, which applies
+   pending `apps/web/prisma/migrations`; then it rolls the Deployment to the new digest. If the Job
+   fails, the sync stops and the old pods keep serving.
 4. The workflow's **verify** job polls `https://madfam.io/api/version` until it answers the merged
    commit. If production does not serve it within 15 minutes, the job fails and opens (or comments
    on) the issue "Deploy Web: madfam.io is not serving the deployed commit".
@@ -61,6 +63,7 @@ next change that deploys.
 ```
 kustomization.yaml          # Kustomize entrypoint; image digests are written here by CI
 namespace.yaml              # madfam-site namespace
+madfam-web-migrate-job.yaml # database migrations, before each sync
 madfam-web-deployment.yaml  # Next.js web app
 madfam-web-service.yaml     # ClusterIP service (80 -> 3000)
 madfam-web-hpa.yaml         # Horizontal Pod Autoscaler
@@ -100,6 +103,7 @@ images.
   - `/api/health/live` — process only, no downstream calls (liveness/startup probes).
   - `/api/health` — readiness: always 200 while the process answers; downstream services are
     informational (`unknown` when not configured) and never fail it.
+    `crmLeadIntake.outbox.available` must be `true`; `false` with `P2021` means a table is missing.
 - Enclii shows the new revision healthy.
 
 To exercise the verify job without deploying, dispatch Deploy Web with `verify_only: true` and an
@@ -118,6 +122,9 @@ Roll back through Enclii. In GitOps terms a rollback is restoring the previous i
    answers the previous commit.
 4. Revert or fix the offending source change on `main` too. Otherwise the next Deploy Web run builds
    `main` again and re-pins the bad code.
+
+A rollback does not undo migrations: the older image runs on the newer schema. The migrate Job finds
+nothing to apply and does not block it.
 
 Do not `kubectl set image` in production — self-heal reverts it.
 

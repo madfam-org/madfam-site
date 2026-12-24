@@ -192,9 +192,27 @@ foundry's public copy and opens an issue when this site falls behind.
   `context.timeframe` and `context.site_score`, plus the same values as note
   lines at the end of `lead.message`. The CRM's lead intake has no columns for
   them yet; it keeps the raw event, and the message becomes the lead's note.
-- This app has no migrations directory. `CrmLeadDelivery` reaches a database
-  through `prisma db push` (an operator step). Until then, the capture falls
-  back to the direct 3-attempt send.
+- `CrmLeadDelivery`, like every table, reaches a database only through a
+  migration ("Database schema" below). If the table is missing, the capture
+  falls back to the direct 3-attempt send and `/api/health` answers
+  `crmLeadIntake.outbox.available: false`.
+
+## Database schema (migrations, 2026-12-24)
+
+- Production's schema comes from `apps/web/prisma/migrations`, never from
+  `prisma db push`. Until 2026-12-24 there were no migrations: the schema
+  depended on a manual `db push` that no deploy ran, and tables the code uses
+  did not exist in production.
+- To change the schema: edit `schema.prisma`, run
+  `pnpm --filter @madfam-site/web db:migrate --name <what-changes>` against a
+  local database, and commit both. CI ("Database migrations") fails a schema
+  change that has no migration.
+- Each deploy applies pending migrations before its pods roll: the
+  `madfam-web-migrate` Job (Argo CD PreSync) runs `prisma/migrate.mjs` from the
+  image being deployed. A failed migration stops that deploy; the old pods keep
+  serving. Write migrations the previous image can also run on.
+- Never run `prisma db push` or `migrate reset` against production: both can
+  drop tables that `schema.prisma` does not list.
 
 ## Commercial pipeline state (2026-11-26)
 

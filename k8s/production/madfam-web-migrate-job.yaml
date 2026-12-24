@@ -1,0 +1,92 @@
+# Boundary checkpoint (2026-12-24, madfam-site): public-safe manifest shape only; no node
+# identity, IPs or secret values belong here (public sink). Policy:
+# internal-devops/docs/repo-boundary-contract.md
+---
+# Applies apps/web/prisma/migrations before each deploy, from the image being
+# deployed (the kustomize `images` entry pins this reference too). If it fails,
+# Argo CD stops the sync and the old pods keep serving; Deploy Web's verify job
+# then fails and opens an issue. Read the result with
+# `enclii ops pods logs <madfam-web-migrate pod> -n madfam-site`.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: madfam-web-migrate
+  labels:
+    app: madfam-web-migrate
+    app.kubernetes.io/name: madfam-web-migrate
+    app.kubernetes.io/component: migrate
+    app.kubernetes.io/part-of: madfam-platform
+    enclii.dev/managed-by: switchyard
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        # Its own `app`, so the madfam-web Service never selects this pod;
+        # `part-of` is what the namespace's egress policies select.
+        app: madfam-web-migrate
+        app.kubernetes.io/name: madfam-web-migrate
+        app.kubernetes.io/component: migrate
+        app.kubernetes.io/part-of: madfam-platform
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: ghcr-credentials
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: migrate
+          image: ghcr.io/madfam-org/madfam-site/web:latest
+          # Images built before 2026-12-24 carry no migrations. Rolling back to
+          # one must not be blocked by this hook, so there it does nothing.
+          command:
+            - sh
+            - -c
+            - |
+              if [ ! -f /app/migrate/migrate.mjs ]; then
+                echo "This image carries no migrations (built before 2026-12-24); nothing applied."
+                exit 0
+              fi
+              exec node /app/migrate/migrate.mjs
+          env:
+            - name: HOME
+              value: /tmp
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: madfam-site-secrets
+                  key: DATABASE_URL
+            # Used only when DATABASE_URL points at the transaction pooler,
+            # which cannot run migrations.
+            - name: MIGRATE_DIRECT_HOST
+              value: "postgres.data.svc.cluster.local:5432"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            privileged: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
