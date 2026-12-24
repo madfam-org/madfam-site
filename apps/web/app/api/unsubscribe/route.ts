@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { withRateLimit } from '@/lib/rate-limit';
 import { readUnsubscribeToken, saveOptOut } from '@/lib/unsubscribe';
+
+const optOutSchema = z.object({ token: z.string().min(1) });
+const optOutFormSchema = optOutSchema.extend({
+  locale: z.enum(['es', 'en', 'pt']).optional().catch(undefined),
+});
 
 /**
  * POST /api/unsubscribe `{ "token": "…" }`
@@ -16,19 +22,18 @@ import { readUnsubscribeToken, saveOptOut } from '@/lib/unsubscribe';
  * There is no GET: mail scanners open every link in an email, and opening one
  * must not opt anybody out.
  */
-async function optOut(token: unknown): Promise<200 | 400 | 503> {
+async function optOut(token: string | undefined): Promise<200 | 400 | 503> {
   const link = readUnsubscribeToken(token);
   if (link.status === 'invalid') return 400;
   return link.status === 'valid' && (await saveOptOut(link.email)) ? 200 : 503;
 }
 
 /** Back to the page in the language it was read in, with the link and the result. */
-function backToPage(form: FormData, saved: boolean): NextResponse {
-  const locale = ['es', 'en', 'pt'].find(l => l === form.get('locale'));
-  const query = new URLSearchParams({
-    t: String(form.get('token') ?? ''),
-    result: saved ? 'saved' : 'error',
-  });
+async function handleForm(request: NextRequest): Promise<NextResponse> {
+  const form = optOutFormSchema.safeParse(Object.fromEntries(await request.formData()));
+  const { token = '', locale = undefined } = form.data ?? {};
+  const saved = (await optOut(token)) === 200;
+  const query = new URLSearchParams({ t: token, result: saved ? 'saved' : 'error' });
   // Relative on purpose: behind the proxy, the request's own host is internal.
   const location = `${locale ? `/${locale}` : ''}/unsubscribe?${query}`;
   return new NextResponse(null, { status: 303, headers: { Location: location } });
@@ -36,13 +41,10 @@ function backToPage(form: FormData, saved: boolean): NextResponse {
 
 async function handler(request: NextRequest): Promise<NextResponse> {
   if (request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) {
-    const form = await request.formData();
-    return backToPage(form, (await optOut(form.get('token'))) === 200);
+    return handleForm(request);
   }
-
-  const body: unknown = await request.json().catch(() => null);
-  const token = typeof body === 'object' && body !== null && 'token' in body ? body.token : null;
-  const status = await optOut(token);
+  const body = optOutSchema.safeParse(await request.json().catch(() => null));
+  const status = await optOut(body.data?.token);
   if (status === 200) return NextResponse.json({ success: true });
   return NextResponse.json({ error: status === 400 ? 'invalid_link' : 'not_saved' }, { status });
 }
