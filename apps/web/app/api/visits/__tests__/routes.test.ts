@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const SITE = '11111111-1111-4111-8111-111111111111';
+const SITE = '11111111-1111-4111-8111-111111111111'; // public-hygiene-allow: an invented website id for these tests, not a tunnel id
 const ENGINE = 'http://engine.test:3000';
 
 const page = (body: unknown, headers: Record<string, string> = {}) =>

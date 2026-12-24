@@ -12,7 +12,7 @@ import {
   refuses,
 } from '../visits-collect';
 
-const SITE = '11111111-1111-4111-8111-111111111111';
+const SITE = '11111111-1111-4111-8111-111111111111'; // public-hygiene-allow: an invented website id for these tests, not a tunnel id
 // What the route does with a posted text: read it, check its outer shape, clean it.
 type Result = ReturnType<typeof cleanMessage>;
 const cleanBody = (raw: string, websiteId: string): Result => {
