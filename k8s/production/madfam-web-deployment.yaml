@@ -71,6 +71,16 @@ spec:
                   name: madfam-site-phynd-crm-lead-intake
                   key: PHYND_CRM_LEAD_INTAKE_SECRET
                   optional: true
+            # The CRM's consent key, from its own dedicated Secret: it checks the
+            # signed opt-out links and signs what /api/unsubscribe saves in the
+            # CRM. Optional: without it the pod starts and the page says it
+            # cannot save. Read at container start.
+            - name: PHYND_CONSENT_EVENTS_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: madfam-site-phynd-consent
+                  key: PHYND_CONSENT_EVENTS_SECRET
+                  optional: true
           envFrom:
             - secretRef:
                 name: madfam-site-secrets

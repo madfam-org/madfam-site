@@ -1,80 +1,56 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-
-const unsubscribeSchema = z.object({
-  email: z.string().trim().toLowerCase().email(),
-});
+import { withRateLimit } from '@/lib/rate-limit';
+import { readUnsubscribeToken, saveOptOut } from '@/lib/unsubscribe';
 
 /**
- * POST /api/unsubscribe
+ * POST /api/unsubscribe `{ "token": "…" }`
  *
- * Processes email unsubscribe requests. Records the opt-out and
- * optionally notifies PhyndCRM to suppress future marketing sends.
+ * Opts out the address in a signed link from a marketing email
+ * (`lib/unsubscribe.ts`). It answers 200 only when PhyndCRM has saved the
+ * opt-out: 400 for a link that is missing or not ours, 503 when it was not
+ * saved and is worth trying again.
  *
- * CAN-SPAM / LFPDPPP compliant: accepts email, logs the preference,
- * returns success. The actual suppression is enforced at send-time
- * by checking the suppression list before dispatching via Resend.
+ * The page's form also posts here by itself when its script has not loaded; the
+ * answer is then a redirect back to the page, which shows the result.
+ *
+ * There is no GET: mail scanners open every link in an email, and opening one
+ * must not opt anybody out.
  */
-export async function POST(request: NextRequest) {
-  try {
-    const parsed = unsubscribeSchema.safeParse(await request.json());
-
-    if (!parsed.success) {
-      return NextResponse.json({ error: 'Valid email address is required' }, { status: 400 });
-    }
-
-    const { email } = parsed.data;
-
-    // Log the unsubscribe (server-side, always succeeds).
-    // Strip CR/LF/control chars before logging to prevent log-injection (CWE-117).
-    // Use `%s` format directive so the value can never be parsed as a format string.
-    const sanitizeForLog = (s: string): string =>
-      // eslint-disable-next-line no-control-regex
-      s.replace(/[\x00-\x1F\x7F]/g, '');
-    const localPrefix = sanitizeForLog(email.slice(0, 3));
-    const domain = sanitizeForLog(email.split('@')[1] ?? '');
-    console.info('[unsubscribe] Email opt-out recorded: %s***@%s', localPrefix, domain);
-
-    // Notify PhyndCRM to suppress future sends (best-effort)
-    const crmUrl = process.env.PHYNE_CRM_URL;
-    const crmToken = process.env.PHYNE_CRM_TOKEN;
-    if (crmUrl && crmToken) {
-      try {
-        await fetch(`${crmUrl}/api/trpc/contacts.unsubscribe`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${crmToken}`,
-          },
-          body: JSON.stringify({ email }),
-          signal: AbortSignal.timeout(5000),
-        });
-      } catch {
-        // CRM notification is best-effort — unsubscribe succeeds regardless
-        console.warn('[unsubscribe] PhyndCRM notification failed (non-blocking)');
-      }
-    }
-
-    // Add to Resend suppression list if API key available
-    const resendKey = process.env.RESEND_API_KEY;
-    if (resendKey) {
-      try {
-        await fetch('https://api.resend.com/audiences/global/contacts', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ email, unsubscribed: true }),
-          signal: AbortSignal.timeout(5000),
-        });
-      } catch {
-        console.warn('[unsubscribe] Resend suppression failed (non-blocking)');
-      }
-    }
-
-    return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
+async function optOut(token: unknown): Promise<200 | 400 | 503> {
+  const link = readUnsubscribeToken(token);
+  if (link.status === 'invalid') return 400;
+  return link.status === 'valid' && (await saveOptOut(link.email)) ? 200 : 503;
 }
+
+/** Back to the page in the language it was read in, with the link and the result. */
+function backToPage(form: FormData, saved: boolean): NextResponse {
+  const locale = ['es', 'en', 'pt'].find(l => l === form.get('locale'));
+  const query = new URLSearchParams({
+    t: String(form.get('token') ?? ''),
+    result: saved ? 'saved' : 'error',
+  });
+  // Relative on purpose: behind the proxy, the request's own host is internal.
+  const location = `${locale ? `/${locale}` : ''}/unsubscribe?${query}`;
+  return new NextResponse(null, { status: 303, headers: { Location: location } });
+}
+
+async function handler(request: NextRequest): Promise<NextResponse> {
+  if (request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) {
+    const form = await request.formData();
+    return backToPage(form, (await optOut(form.get('token'))) === 200);
+  }
+
+  const body: unknown = await request.json().catch(() => null);
+  const token = typeof body === 'object' && body !== null && 'token' in body ? body.token : null;
+  const status = await optOut(token);
+  if (status === 200) return NextResponse.json({ success: true });
+  return NextResponse.json({ error: status === 400 ? 'invalid_link' : 'not_saved' }, { status });
+}
+
+export const POST = withRateLimit(handler, {
+  windowMs: 15 * 60 * 1000,
+  maxRequests: 20,
+  // Its own counter: reading the rest of the site never uses up an opt-out.
+  keyGenerator: request =>
+    `unsubscribe:${request.headers.get('x-forwarded-for')?.split(',')[0] || 'anonymous'}`,
+});

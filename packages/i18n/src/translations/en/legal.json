@@ -292,14 +292,17 @@
   },
   "unsubscribe": {
     "title": "Unsubscribe",
-    "description": "If you no longer wish to receive marketing emails from MADFAM, enter your email address below.",
-    "emailLabel": "Email address",
-    "emailPlaceholder": "you@example.com",
+    "description": "Do you want us to stop sending marketing emails to <address></address>?",
     "confirmButton": "Unsubscribe",
-    "processing": "Processing...",
+    "processing": "Saving…",
     "successTitle": "Done",
-    "successMessage": "Your request has been processed. You will no longer receive marketing emails from MADFAM.",
-    "errorMessage": "Something went wrong. Please try again or write to us through the contact form on madfam.io.",
+    "successMessage": "We saved your choice. We will no longer send marketing emails to <address></address>.",
+    "errorMessage": "We could not save your choice, and you are still subscribed. Please try again in a few minutes or <contact>write to us</contact>.",
+    "linkTitle": "Open the link in your email",
+    "linkMessage": "Every marketing email from MADFAM carries its own unsubscribe link. Use the one in your most recent email, because links in earlier emails may not work.",
+    "linkHelp": "No link that works? <contact>Write to us</contact> and tell us which address to remove.",
+    "unavailableTitle": "Please try again in a few minutes",
+    "unavailableMessage": "We cannot save your choice right now, and you are still subscribed. Your link will keep working.",
     "footer": "{entity} · This only applies to marketing emails. Transactional emails (invoices, security alerts) are not affected."
   }
 }

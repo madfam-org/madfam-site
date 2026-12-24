@@ -38,7 +38,11 @@ The MADFAM website API provides endpoints for lead capture, search, email opt-ou
 
 **POST** `/api/unsubscribe`
 
-- Records an email opt-out
+- Body `{ "token" }`: the `t` value of the signed link in a marketing email. An address alone is refused
+- `200 { "success": true }` only when PhyndCRM saved the opt-out; `400 { "error": "invalid_link" }` for a link that is
+  missing or not ours; `503 { "error": "not_saved" }` when it was not saved
+- A plain form post (`token`, `locale`) answers `303` back to `/unsubscribe`, which shows the result
+- 20 requests per 15 minutes per address of origin (`429` after that)
 
 ### 🚩 Feature Flags
 
