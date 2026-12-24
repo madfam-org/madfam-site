@@ -241,6 +241,15 @@ describe('the headers passed on', () => {
     });
   });
 
+  it('always name a country, so the engine never looks the address up for a region or a city', () => {
+    expect(from().get('cf-ipcountry')).toBe('XX');
+    expect(from({ 'cf-ipcountry': 'T1' }).get('cf-ipcountry')).toBe('XX');
+    expect(from({ 'cf-ipcountry': 'MX' }).get('cf-ipcountry')).toBe('MX');
+    for (const header of ['cf-region-code', 'cf-ipcity', 'cf-region', 'x-vercel-ip-city']) {
+      expect(from({ [header]: 'Mexico City' }).has(header)).toBe(false);
+    }
+  });
+
   it('take the first forwarded address when the edge header is absent', () => {
     const headers = forwardHeaders(
       new Headers({ 'user-agent': 'Mozilla/5.0 test', 'x-forwarded-for': '203.0.113.8, 10.0.0.1' })
@@ -258,7 +267,7 @@ describe('the headers passed on', () => {
       'eyJhbGci.eyJ3ZWIi.c2ln-_'
     );
     expect(from({ 'x-umami-cache': 'not a token; drop table' }).has('x-umami-cache')).toBe(false);
-    expect(from({ 'cf-ipcountry': 'mexico' }).has('cf-ipcountry')).toBe(false);
+    expect(from({ 'cf-ipcountry': 'mexico' }).get('cf-ipcountry')).toBe('XX');
   });
 });
 

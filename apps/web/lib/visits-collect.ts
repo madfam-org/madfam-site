@@ -13,6 +13,8 @@ const TYPES = ['event', 'performance'] as const;
 type CollectType = (typeof TYPES)[number];
 
 const MAX_BODY_BYTES = 8_000;
+/** The edge's own code for a country it could not tell. */
+const UNKNOWN_COUNTRY = 'XX';
 const VITALS = ['lcp', 'inp', 'cls', 'fcp', 'ttfb'] as const;
 
 export type Cleaned =
@@ -160,8 +162,13 @@ export function visitorAddress(headers: Headers): string | undefined {
 
 /**
  * The headers passed on with a message. The engine makes its anonymous daily
- * hash from the address and the browser, and stores neither. Of the place, only
- * the country is passed on: given a region or a city header it would keep them.
+ * hash from the address and the browser, and stores neither.
+ *
+ * Of the place, only the country is passed on, and it is always passed on: the
+ * edge's two-letter code, or `XX` (the edge's own code for «unknown») when the
+ * edge gave none. Given a region or a city header the engine would keep them;
+ * given no country at all it would look the address up itself and keep a
+ * region and a city too.
  */
 export function forwardHeaders(headers: Headers): Headers | undefined {
   const address = visitorAddress(headers);
@@ -174,7 +181,7 @@ export function forwardHeaders(headers: Headers): Headers | undefined {
     'cf-connecting-ip': address,
   });
   const country = headers.get('cf-ipcountry');
-  if (country && /^[A-Z]{2}$/.test(country)) out.set('cf-ipcountry', country);
+  out.set('cf-ipcountry', country && /^[A-Z]{2}$/.test(country) ? country : UNKNOWN_COUNTRY);
   const cache = headers.get('x-umami-cache');
   if (cache && cache.length < 2_000 && /^[A-Za-z0-9._-]+$/.test(cache)) {
     out.set('x-umami-cache', cache);
