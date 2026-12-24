@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { DarkModeScript } from './dark-mode-script';
 import { garden } from '@/components/garden/garden-fonts';
-import { PLAUSIBLE_HOST } from '@/lib/plausible';
 import {
   LOCALE_HEADER,
   SEO_DEFAULT_LOCALE,
@@ -10,6 +9,13 @@ import {
   SITE_URL,
   type SeoLocale,
 } from '@/lib/seo-urls';
+import {
+  VISITS_BASE,
+  VISITS_BEFORE_SEND,
+  VISITS_HOOK,
+  VISITS_HOSTS,
+  VISITS_WEBSITE_ID,
+} from '@/lib/visits';
 import './globals.css';
 import '@/components/garden/garden.css';
 
@@ -44,28 +50,26 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const lang: SeoLocale = SEO_LOCALES.includes(requestLocale as SeoLocale)
     ? (requestLocale as SeoLocale)
     : SEO_DEFAULT_LOCALE;
-  const plausibleHost = PLAUSIBLE_HOST;
 
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
         <DarkModeScript nonce={nonce} />
-        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+        {/* Visit counting: first-party, self-hosted, no cookie (lib/visits.ts). Both
+            tags come from this origin and carry the nonce, so the policy names no
+            other host. Off unless this build was given a website id. */}
+        {VISITS_WEBSITE_ID && (
+          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: VISITS_HOOK }} />
+        )}
+        {VISITS_WEBSITE_ID && (
           <script
             defer
-            data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
-            src={`${plausibleHost}/js/script.js`}
+            src={`${VISITS_BASE}/script.js`}
+            data-website-id={VISITS_WEBSITE_ID}
+            data-domains={VISITS_HOSTS.join(',')}
+            data-do-not-track="true"
+            data-before-send={VISITS_BEFORE_SEND}
             nonce={nonce}
-          />
-        )}
-        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
-          <script
-            nonce={nonce}
-            dangerouslySetInnerHTML={{
-              __html:
-                `window.__PLAUSIBLE_DOMAIN__="${process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}";` +
-                `window.__PLAUSIBLE_HOST__="${plausibleHost}";`,
-            }}
           />
         )}
       </head>

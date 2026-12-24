@@ -1,12 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// MADFAM self-hosts Plausible; keep this in step with apps/web/lib/plausible.ts.
-const plausibleHostname = new URL(
-  process.env.NEXT_PUBLIC_PLAUSIBLE_HOST || 'https://plausible.madfam.io'
-).hostname.toLowerCase();
-
-// The smoke run has no database and no analytics host: the leads API is
-// answered locally and analytics beacons are intercepted, never sent.
+// The smoke run has no database and no analytics engine: the leads API is
+// answered locally, and the counting script is stood in for by a recorder, so
+// nothing is sent anywhere.
 async function mockLeadsApi(page: Page): Promise<void> {
   await page.route('**/api/leads', route =>
     route.fulfill({
@@ -56,16 +52,15 @@ test.describe('Lead Capture Flow', () => {
   });
 
   test('should track form interactions', async ({ page }) => {
-    // Turn the client's Plausible events on for this page and record the
-    // beacons instead of sending them: nothing reaches the analytics host.
+    // Stand in for the counting script (window.umami) and record the named
+    // steps the page sends it.
     await page.addInitScript(() => {
-      const w = window as unknown as { __PLAUSIBLE_DOMAIN__: string; __beacons: string[] };
-      w.__PLAUSIBLE_DOMAIN__ = 'madfam.io';
-      w.__beacons = [];
-      navigator.sendBeacon = (url: string | URL) => {
-        w.__beacons.push(String(url));
-        return true;
+      const w = window as unknown as {
+        __steps: Array<[string, Record<string, string> | undefined]>;
+        umami: { track: (name: string, data?: Record<string, string>) => void };
       };
+      w.__steps = [];
+      w.umami = { track: (name, data) => void w.__steps.push([name, data]) };
     });
     await mockLeadsApi(page);
 
@@ -73,15 +68,17 @@ test.describe('Lead Capture Flow', () => {
     await fillRequiredFields(page, 'Analytics Test', 'analytics@test.com');
     await page.click('button[type="submit"]');
 
-    const plausibleBeacons = () =>
-      page.evaluate(host => {
-        const beacons = (window as unknown as { __beacons: string[] }).__beacons;
-        return beacons.filter(url => {
-          const hostname = new URL(url, window.location.href).hostname.toLowerCase();
-          return hostname === host || hostname.endsWith(`.${host}`);
-        }).length;
-      }, plausibleHostname);
+    const steps = () =>
+      page.evaluate(() =>
+        (window as unknown as { __steps: Array<[string, unknown]> }).__steps.map(([name]) => name)
+      );
 
-    await expect.poll(plausibleBeacons, { timeout: 5000 }).toBeGreaterThan(0);
+    // Touching the form is «form started»; a stored lead is «lead sent». No
+    // other name reaches the script.
+    await expect.poll(steps, { timeout: 5000 }).toContain('lead_sent');
+    const sent = await steps();
+    expect(sent).toContain('form_started');
+    expect(sent.filter(name => name === 'form_started')).toHaveLength(1);
+    for (const name of sent) expect(['form_started', 'lead_sent']).toContain(name);
   });
 });

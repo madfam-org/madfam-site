@@ -128,9 +128,11 @@ describe('Content-Security-Policy', () => {
     }
   });
 
-  it('allows the Plausible origin only when the build renders Plausible', () => {
-    // NEXT_PUBLIC_PLAUSIBLE_DOMAIN is unset in tests (as in production until O49).
-    expect(csp).not.toContain('plausible');
+  it('names no analytics host: visit counting is served from this origin', () => {
+    expect(csp).toContain("connect-src 'self';");
+    expect(csp).not.toMatch(/plausible|umami|posthog|cloudflareinsights|google-analytics/i);
+    const script = csp.split(';').find(part => part.trim().startsWith('script-src')) ?? '';
+    expect(script).not.toMatch(/https?:/);
   });
 });
 
