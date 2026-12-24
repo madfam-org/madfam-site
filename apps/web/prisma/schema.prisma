@@ -279,9 +279,15 @@ model EmailQueue {
   subject    String
   template   String
   data       Json
-  status     String   @default("pending") // pending, sent, failed
+  status     String   @default("pending") // pending, sent, failed, skipped
   attempts   Int      @default(0)
   error      String?
+
+  // The sender (lib/welcome-email.ts): one email per address and day, when to
+  // try next, and which pod's claim holds the row until when.
+  dedupeKey     String?   @unique
+  nextAttemptAt DateTime  @default(now())
+  lockedUntil   DateTime?
 
   sentAt     DateTime?
   createdAt  DateTime @default(now())

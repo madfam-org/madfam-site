@@ -297,7 +297,7 @@ describe('Leads API', () => {
       expect(body.message).toContain('Thank you');
     });
 
-    it('queues welcome email with correct language', async () => {
+    it('queues the confirmation email in the language of the form', async () => {
       vi.mocked(prisma.lead.create).mockResolvedValue({
         id: 'lead-3',
         email: 'test@company.com',
@@ -309,7 +309,7 @@ describe('Leads API', () => {
 
       const req = makeRequest('http://localhost:3000/api/leads', {
         method: 'POST',
-        body: JSON.stringify(validLeadPayload({ preferredLanguage: 'es' })),
+        body: JSON.stringify(validLeadPayload({ preferredLanguage: 'pt' })),
         headers: { 'Content-Type': 'application/json' },
       });
 
@@ -319,8 +319,9 @@ describe('Leads API', () => {
         expect.objectContaining({
           data: expect.objectContaining({
             to: ['test@company.com'],
-            subject: 'Bienvenido a MADFAM',
             template: 'welcome',
+            data: { name: 'Maria Garcia', language: 'pt' },
+            dedupeKey: expect.stringMatching(/^welcome:\d{4}-\d{2}-\d{2}:test@company\.com$/),
           }),
         })
       );

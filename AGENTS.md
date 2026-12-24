@@ -176,7 +176,7 @@ foundry's public copy and opens an issue when this site falls behind.
 
 - `/api/leads` stores the `Lead` row, then starts `captureLeadForCrm`
   (`apps/web/lib/crm-lead-outbox.ts`) without awaiting it. The submission
-  succeeds once the lead is stored. The analytics and welcome-email writes
+  succeeds once the lead is stored. The analytics and confirmation-email writes
   after it are logged on failure; they never turn a stored lead into a 500.
 - The capture writes the signed `site.lead.captured` body to `CrmLeadDelivery`
   (one row per lead) before sending it. `instrumentation.ts` →
@@ -196,6 +196,25 @@ foundry's public copy and opens an issue when this site falls behind.
   migration ("Database schema" below). If the table is missing, the capture
   falls back to the direct 3-attempt send and `/api/health` answers
   `crmLeadIntake.outbox.available: false`.
+
+## Contact-form confirmation email (2026-12-24)
+
+- Owner ruling 2026-12-24: a contact-form lead gets one automatic confirmation,
+  template `welcome` (`packages/email`), from `MADFAM <hola@madfam.io>`. Its text
+  names no channel for the reply: the form also offers WhatsApp and a call.
+- `/api/leads` queues it in `EmailQueue`; `apps/web/lib/welcome-email.ts` is the
+  only sender, started by `instrumentation.ts` every minute on every pod. It
+  claims each row and sends it with an `Idempotency-Key`, so it goes out once.
+- One email per address and day, and 100 in 24 h in all: anyone can type a
+  stranger's address into the form, and the Resend account is shared. The
+  greeting drops a "name" that holds a link, a number or a long text.
+- Row states: `pending`, `sent`, `failed` (8 tries in about 2 h, or refused with
+  400/422), `skipped` (older than 12 h, or queued before the sender existed).
+  Never set old rows back to `pending`.
+- `GET /api/health` reports `welcomeEmail`: `configured` (`RESEND_API_KEY` is
+  present) and the queue's `pending` / `failed` / `skipped`. Information only.
+- To try it on the live site use Resend's own test inbox, `delivered@resend.dev`,
+  never a real person's address or `example.com`, which bounces.
 
 ## Database schema (migrations, 2026-12-24)
 
@@ -483,7 +502,7 @@ Optional (services activate when configured):
 REDIS_URL=                        # Multi-pod rate limiting & CMS cache
 NEXT_PUBLIC_PLAUSIBLE_DOMAIN=     # Plausible analytics
 RESEND_API_KEY=                   # Email sending via Resend
-RESEND_FROM_EMAIL=                # Sender address (default: hello@madfam.io)
+RESEND_FROM_EMAIL=                # Sender address (default: hola@madfam.io)
 CMS_WEBHOOK_SECRET=               # CMS cache invalidation webhook auth
 N8N_WEBHOOK_URL=                  # n8n workflow automation
 ```

@@ -1,3 +1,4 @@
+import { describeError } from './describe-error';
 import { apiLogger } from './logger';
 import {
   RETRY_DELAYS_MS,
@@ -191,16 +192,6 @@ export type CaptureOutcome =
   | 'skipped'
   /** Not stored and not delivered (outbox unavailable, direct send failed). */
   | 'failed';
-
-/** A Prisma error code (P2021 = table missing) or the error class; never data. */
-function describeError(error: unknown): string {
-  if (error !== null && typeof error === 'object') {
-    const { code } = error as { code?: unknown };
-    if (typeof code === 'string') return code;
-    if (error instanceof Error) return error.name;
-  }
-  return 'unknown';
-}
 
 function roundStatus(round: RoundResult): string {
   return round.status !== undefined ? `HTTP ${round.status}` : (round.reason ?? 'unknown');

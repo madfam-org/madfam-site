@@ -8,6 +8,7 @@ import { captureLeadForCrm } from '@/lib/crm-lead-outbox';
 import { prisma } from '@/lib/prisma';
 import { withRateLimit } from '@/lib/rate-limit';
 import { validateBearerToken } from '@/lib/security';
+import { queueWelcomeEmail } from '@/lib/welcome-email';
 
 // Lead schema validation
 const leadSchema = z.object({
@@ -170,24 +171,12 @@ async function handlePOST(request: NextRequest) {
       source: lead.source,
     });
 
-    // Queue welcome email. Same rule: the stored lead must not turn into a
-    // failed submission because a follow-up write failed.
-    try {
-      await prisma.emailQueue.create({
-        data: {
-          to: [lead.email],
-          subject:
-            validatedData.preferredLanguage === 'es' ? 'Bienvenido a MADFAM' : 'Welcome to MADFAM',
-          template: 'welcome',
-          data: {
-            name: validatedData.name,
-            language: validatedData.preferredLanguage,
-          },
-        },
-      });
-    } catch (error) {
-      apiLogger.error('Failed to queue welcome email', error as Error, { leadId: lead.id });
-    }
+    // Queue the confirmation email (lib/welcome-email.ts sends it). Same rule:
+    // it never throws, so a failure here cannot fail a stored lead.
+    await queueWelcomeEmail(lead, {
+      name: validatedData.name,
+      language: validatedData.preferredLanguage,
+    });
 
     // Trigger n8n webhook
     if (process.env.N8N_WEBHOOK_URL) {

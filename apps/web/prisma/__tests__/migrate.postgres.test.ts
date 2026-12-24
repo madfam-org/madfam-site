@@ -1,17 +1,19 @@
 import { execFile } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
 import path from 'node:path';
-import { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '@prisma/client';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import {
+  SERVER,
+  createDatabase,
+  dropCreatedDatabases,
+  migrate,
+  rows,
+  run,
+  sql,
+  urlFor,
+} from './postgres';
 
-/**
- * The migrations and the CRM lead outbox against a real Postgres.
- *
- * Needs TEST_POSTGRES_URL: a throwaway server and a role that may create
- * databases (CI: the "Database migrations" job). Skipped without it.
- */
-const SERVER = process.env.TEST_POSTGRES_URL;
-const MIGRATE = path.resolve(__dirname, '../migrate.mjs');
+/** The migrations and the CRM lead outbox against a real Postgres (./postgres.ts). */
 const TABLES = [
   'AnalyticsEvent',
   'Assessment',
@@ -31,34 +33,6 @@ vi.mock('@/lib/logger', () => ({
   apiLogger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-const run = randomBytes(4).toString('hex');
-const created: string[] = [];
-
-function urlFor(database: string): string {
-  const url = new URL(SERVER as string);
-  url.pathname = `/${database}`;
-  return url.href;
-}
-
-/** Runs statements one by one on a short-lived connection. */
-async function sql(database: string, ...statements: string[]): Promise<void> {
-  const client = new PrismaClient({ datasourceUrl: urlFor(database) });
-  try {
-    for (const statement of statements) await client.$executeRawUnsafe(statement);
-  } finally {
-    await client.$disconnect();
-  }
-}
-
-async function rows<T>(database: string, query: string): Promise<T[]> {
-  const client = new PrismaClient({ datasourceUrl: urlFor(database) });
-  try {
-    return await client.$queryRawUnsafe<T[]>(query);
-  } finally {
-    await client.$disconnect();
-  }
-}
-
 async function tables(database: string): Promise<string[]> {
   const found = await rows<{ name: string }>(
     database,
@@ -67,31 +41,13 @@ async function tables(database: string): Promise<string[]> {
   return found.map(t => t.name).sort();
 }
 
-async function createDatabase(name: string): Promise<string> {
-  const database = `outbox_${run}_${name}`;
-  await sql('postgres', `CREATE DATABASE "${database}"`);
-  created.push(database);
-  return database;
-}
-
-/** The migrator as production runs it: its own process, DATABASE_URL in env. */
-function migrate(url: string): Promise<{ code: number; output: string }> {
-  return new Promise(resolve => {
-    execFile(
-      process.execPath,
-      [MIGRATE],
-      { env: { ...process.env, DATABASE_URL: url } },
-      (error, stdout, stderr) =>
-        resolve({ code: error ? Number(error.code ?? 1) : 0, output: stdout + stderr })
-    );
-  });
-}
-
 /** Turns a migrated database into what a `prisma db push` from before 2026-11-20
- *  left behind: no history, no CrmLeadDelivery, no NEWSLETTER lead source. */
+ *  left behind: no history, no CrmLeadDelivery, no NEWSLETTER lead source, no
+ *  email sender columns. */
 const UNDO_TO_OLDER_PUSH = [
   'DROP TABLE "_prisma_migrations"',
   'DROP TABLE "CrmLeadDelivery"',
+  'ALTER TABLE "EmailQueue" DROP COLUMN "dedupeKey", DROP COLUMN "lockedUntil", DROP COLUMN "nextAttemptAt"',
   'ALTER TABLE "Lead" ALTER COLUMN source DROP DEFAULT, ALTER COLUMN source TYPE text',
   'DROP TYPE "LeadSource"',
   `CREATE TYPE "LeadSource" AS ENUM ('WEBSITE', 'REFERRAL', 'SOCIAL', 'EVENT', 'DIRECT', 'OTHER',
@@ -101,11 +57,7 @@ const UNDO_TO_OLDER_PUSH = [
 ];
 
 describe.skipIf(!SERVER)('prisma/migrate.mjs on Postgres', () => {
-  afterAll(async () => {
-    for (const database of created) {
-      await sql('postgres', `DROP DATABASE IF EXISTS "${database}" WITH (FORCE)`);
-    }
-  });
+  afterAll(dropCreatedDatabases);
 
   it.concurrent(
     'empty database: creates exactly schema.prisma; a second run does nothing',

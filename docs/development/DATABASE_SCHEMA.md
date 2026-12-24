@@ -361,18 +361,22 @@ model AnalyticsEvent {
 
 #### **EmailQueue Model**
 
-Asynchronous email processing and delivery tracking.
+The contact form's confirmation email. `apps/web/lib/welcome-email.ts` is its only sender.
 
 ```prisma
 model EmailQueue {
   id         String   @id @default(cuid())
-  to         Json     // ["email1@domain.com", "email2@domain.com"]
-  subject    String
-  template   String   // Template identifier
+  to         Json     // ["email@domain.com"]
+  subject    String   // Informational; the template sets the real subject
+  template   String   // "welcome"
   data       Json     // Template variables
-  status     String   @default("pending") // pending, sent, failed
+  status     String   @default("pending") // pending, sent, failed, skipped
   attempts   Int      @default(0)
-  error      String?  // Error message if failed
+  error      String?  // Status and name of the last error
+
+  dedupeKey     String?   @unique // One email per address and day
+  nextAttemptAt DateTime  @default(now())
+  lockedUntil   DateTime? // Held by one pod until then
 
   sentAt     DateTime?
   createdAt  DateTime @default(now())
@@ -382,14 +386,6 @@ model EmailQueue {
   @@index([createdAt])
 }
 ```
-
-**Email Templates:**
-
-- `welcome`: New lead welcome sequence
-- `assessment_results`: AI assessment report
-- `roi_report`: ROI calculation summary
-- `follow_up`: Automated nurture campaigns
-- `meeting_reminder`: Appointment confirmations
 
 ---
 

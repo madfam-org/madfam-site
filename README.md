@@ -260,13 +260,13 @@ The Docker configuration includes:
 
 The API lives in `apps/web/app/api/`:
 
-- `/api/leads` - Lead capture from the contact form; each lead is also sent to PhyndCRM as a signed `site.lead.captured` event through a durable outbox (`/api/leads/demo`, for the removed demo pages, is no longer called by the site)
+- `/api/leads` - Lead capture from the contact form; each lead is also sent to PhyndCRM as a signed `site.lead.captured` event through a durable outbox, and the person gets one confirmation email (`/api/leads/demo`, for the removed demo pages, is no longer called by the site)
 - `/api/search` - Site search
 - `/api/unsubscribe` - Email opt-out
 - `/api/feature-flags` - Environment-specific feature flags
 - `/api/logs` - Client log intake
 - `/api/webhook/n8n`, `/api/webhook/cms` - Webhook receivers (the CMS is retired, R52)
-- `/api/health` - Readiness; downstream services are informational and report `unknown` when unset
+- `/api/health` - Readiness; downstream services, the CRM outbox and the confirmation email queue are informational
 - `/api/health/live` - Liveness (process only)
 - `/api/version` - Deployed commit SHA and build time; the Deploy Web verify job waits for it to serve the new commit
 
