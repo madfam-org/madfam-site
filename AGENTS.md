@@ -131,12 +131,16 @@ node-identity class is deliberately not expressed in a public script.
   origin: `apps/web/lib/visits.ts` and the two routes under
   `apps/web/app/api/visits` serve the script and pass page views and a closed
   list of named steps on, so the content security policy names no analytics
-  host. It is switched off at build: `.github/workflows/deploy-web.yml` passes
-  `NEXT_PUBLIC_UMAMI_WEBSITE_ID` from a repository variable that is not set, so
-  `app/layout.tsx` renders no script. Turning it on is the owner's step, after
-  the privacy notice names the engine. Only the steps listed in
-  `lib/visits.ts` are ever sent; add a name there and in
-  `packages/analytics` together, never free text or a personal datum.
+  host. It has counted visits since 2026-12-24, on the owner's word:
+  `.github/workflows/deploy-web.yml` passes `NEXT_PUBLIC_UMAMI_WEBSITE_ID` from
+  the repository variable `UMAMI_WEBSITE_ID`, and with it empty
+  `app/layout.tsx` renders no script. The privacy notice (2.2, 2.3), the cookie
+  policy and the banner describe the count exactly: a change to what the site
+  sends or stores needs the notice changed with it, and that is the owner's
+  ruling. Only the steps listed in `lib/visits.ts` are ever sent; add a name
+  there and in `packages/analytics` together, never free text or a personal
+  datum. Sent today: a contact button pressed (any link to the contact page,
+  `lib/contact-step.ts`), a form started, a lead sent and a booking made.
 - **Retired names never render:** PENNY (→ Selva), SPARK, Primavera3D (→
   Primavera Maker Node), penny.onl, forgesight.quest (Forgesight is
   `forgesight.app`), Showtech, the "business units" / "AI consultancy" framing.
@@ -173,8 +177,8 @@ foundry's public copy and opens an issue when this site falls behind.
   carries offers or prices.
 - Above the fold, say what it is, who it is for and how to start; put prices
   only where the ruling allows.
-- State on 2026-11-26: AI crawlers are refused at the edge and no analytics
-  runs (see "Canonical sources and standing rulings" above and "Commercial
+- State on 2026-12-24: AI crawlers are refused at the edge, and visits are
+  counted by the site's own self-hosted engine (see "Canonical sources and standing rulings" above and "Commercial
   pipeline state" below).
 
 ## CRM lead intake (durable, 2026-11-20)
@@ -252,7 +256,7 @@ pipeline audit of that date in the private operations repo:
 
 - **Discovery.** madfam.io answers and serves its generated sitemap and
   robots file ("SEO / GEO checklist" above). AI crawlers get 403 at the edge
-  although `app/robots.ts` allows them, and no visitor analytics runs
+  although `app/robots.ts` allows them. Visits are counted since 2026-12-24
   ("Canonical sources and standing rulings" above).
 - **Prospecting.** The contact form stores each lead, scores it with a fixed
   rule set and sends it to PhyndCRM as a signed `site.lead.captured` event
@@ -318,7 +322,7 @@ madfam-site/
 │   │                  # (2026-07-25) rules theming and UI per-app, contracts shared.
 │   ├── core/          # Business logic, feature flags, logger
 │   ├── i18n/          # Translations (es, en, pt)
-│   ├── analytics/     # Tracking (Plausible integration)
+│   ├── analytics/     # The closed list of steps sent to the site's own counting script
 │   └── email/         # Email templates and Resend sender
 ├── docs/              # All documentation
 ├── README.md          # Project README
@@ -505,7 +509,8 @@ Optional (services activate when configured):
 
 ```env
 REDIS_URL=                        # Multi-pod rate limiting & CMS cache
-NEXT_PUBLIC_PLAUSIBLE_DOMAIN=     # Plausible analytics
+UMAMI_INTERNAL_URL=               # The counting engine's address inside the cluster
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=     # Build-time; empty switches visit counting off
 RESEND_API_KEY=                   # Email sending via Resend
 RESEND_FROM_EMAIL=                # Sender address (default: hola@madfam.io)
 CMS_WEBHOOK_SECRET=               # CMS cache invalidation webhook auth
