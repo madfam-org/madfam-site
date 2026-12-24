@@ -21,11 +21,13 @@ vi.mock('@/lib/csrf', () => ({
 vi.mock('@/lib/redis', () => ({ getRedisClient: () => null }));
 
 import { POST } from '../route';
+import { prisma } from '@/lib/prisma';
 
 it.each(['es', 'en', 'pt'])('stores a demo lead (%s) and promises no email', async language => {
   const response = await POST(
     new NextRequest('http://localhost:3000/api/leads/demo', {
       method: 'POST',
+      headers: { 'cf-connecting-ip': '203.0.113.7', 'x-forwarded-for': '198.51.100.1' },
       body: JSON.stringify({
         product: 'dhanam',
         email: 'persona@example.com',
@@ -38,4 +40,7 @@ it.each(['es', 'en', 'pt'])('stores a demo lead (%s) and promises no email', asy
   const body = await response.json();
   expect(body).toMatchObject({ success: true, leadId: 'lead-1' });
   expect(body.message).not.toMatch(/correo|e-?mail/i);
+  expect(prisma.lead.create).toHaveBeenLastCalledWith({
+    data: expect.objectContaining({ ipAddress: '203.0.113.7' }),
+  });
 });

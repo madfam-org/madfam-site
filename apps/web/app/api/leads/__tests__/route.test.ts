@@ -158,6 +158,33 @@ describe('Leads API', () => {
   // POST /api/leads
   // =========================================================================
 
+  it('stores the address Cloudflare reports, whatever the other headers say', async () => {
+    vi.mocked(prisma.lead.create).mockResolvedValue({ id: 'lead-ip', score: 70 } as never);
+    vi.mocked(prisma.analyticsEvent.create).mockResolvedValue({} as never);
+
+    const res = await POST(
+      makeRequest('http://localhost:3000/api/leads', {
+        method: 'POST',
+        body: JSON.stringify(validLeadPayload()),
+        headers: {
+          'Content-Type': 'application/json',
+          'cf-connecting-ip': '2001:db8:1:2::a',
+          'x-forwarded-for': '198.51.100.1, 198.51.100.2',
+          'x-real-ip': '198.51.100.3',
+        },
+      })
+    );
+
+    expect(res.status).toBe(200);
+    for (const create of [prisma.lead.create, prisma.analyticsEvent.create]) {
+      expect(create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ ipAddress: '2001:db8:1:2::a' }),
+        })
+      );
+    }
+  });
+
   describe('POST /api/leads → CRM capture', () => {
     it('hands the stored lead to the durable CRM capture, once, without awaiting it', async () => {
       const stored = { id: 'lead-crm', email: 'test@company.com', score: 70, source: 'WEBSITE' };

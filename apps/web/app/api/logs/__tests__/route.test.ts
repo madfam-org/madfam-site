@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { NextRequest } from 'next/server';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NextRequest, NextResponse } from 'next/server';
 
 // ---------------------------------------------------------------------------
 // Mocks
@@ -35,6 +35,9 @@ vi.mock('@madfam-site/core', () => ({
   LogLevel: { DEBUG: 0, INFO: 1, WARN: 2, ERROR: 3 },
 }));
 
+// Force the in-memory store.
+vi.mock('@/lib/redis', () => ({ getRedisClient: () => null }));
+
 vi.mock('@/lib/logger', () => ({
   apiLogger: {
     info: vi.fn(),
@@ -49,6 +52,7 @@ vi.mock('@/lib/logger', () => ({
 // ---------------------------------------------------------------------------
 
 import { GET, POST } from '../route';
+import { withRateLimit } from '@/lib/rate-limit';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -261,6 +265,57 @@ describe('Logs API', () => {
       );
 
       consoleSpy.mockRestore();
+    });
+
+    describe('from the internet', () => {
+      const postFrom = (address: string, body: unknown = validLogBatch()) => {
+        const req = makeRequest(body);
+        req.headers.set('cf-connecting-ip', address);
+        return POST(req);
+      };
+
+      beforeEach(() => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+      });
+      afterEach(() => {
+        vi.mocked(console.error).mockRestore();
+        vi.unstubAllEnvs();
+      });
+
+      it('takes 60 batches a minute from one visitor, on a counter of its own', async () => {
+        for (let i = 0; i < 60; i += 1) expect((await postFrom('203.0.113.7')).status).toBe(200);
+        expect((await postFrom('203.0.113.7')).status).toBe(429);
+        expect((await postFrom('203.0.113.8')).status).toBe(200);
+
+        // The same visitor still has every form submission left.
+        const form = withRateLimit(async () => NextResponse.json({}), { maxRequests: 10 });
+        const res = await form(
+          new NextRequest('http://localhost:3000/api/leads', {
+            headers: { 'cf-connecting-ip': '203.0.113.7' },
+          })
+        );
+        expect(res.headers.get('X-RateLimit-Remaining')).toBe('9');
+      });
+
+      it('prints no entry in production, even one that says it is from development', async () => {
+        vi.stubEnv('NODE_ENV', 'production');
+        const error = { name: 'Error', message: 'anything' };
+        const logs = [{ timestamp: '', level: 0, message: 'x', error }];
+        const res = await postFrom(
+          '203.0.113.9',
+          validLogBatch({ logs, environment: 'development' })
+        );
+
+        expect(res.status).toBe(200);
+        expect(console.error).not.toHaveBeenCalled();
+      });
+
+      it('names the problem with a bad batch without printing the batch', async () => {
+        expect((await postFrom('203.0.113.9', { logs: Array(500).fill('x') })).status).toBe(400);
+        expect(vi.mocked(console.error).mock.calls).toEqual([
+          ['Error processing logs:', 'ZodError'],
+        ]);
+      });
     });
   });
 });

@@ -8,7 +8,7 @@ import { isIP } from 'net';
  * another) it is the last `x-forwarded-for` entry: the one written by the hop
  * nearest to us, or by Next.js itself from the socket.
  */
-function visitorAddress(headers: Headers): string | undefined {
+export function visitorAddress(headers: Headers): string | undefined {
   const candidates = [
     headers.get('cf-connecting-ip'),
     headers.get('x-forwarded-for')?.split(',').at(-1),
