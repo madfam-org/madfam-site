@@ -140,6 +140,70 @@ jobs:
           SKIP_ENV_VALIDATION: true
           NODE_ENV: production
 
+  # Production's schema only ever comes from apps/web/prisma/migrations. This job
+  # fails when schema.prisma changes without one, runs the migrations and the CRM
+  # lead outbox against a real Postgres, and runs the image production migrates
+  # with. Always a hosted runner: it needs a service container.
+  database-migrations:
+    name: Database migrations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+        with:
+          version: 9.15.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22.x
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm --filter @madfam-site/web db:generate
+
+      - name: Migrations and lead outbox on Postgres
+        run: pnpm --filter @madfam-site/web exec vitest run prisma/
+        env:
+          NODE_ENV: test
+          TEST_POSTGRES_URL: postgresql://postgres@127.0.0.1:5432/postgres
+
+      # The same user, read-only root and dropped capabilities as the Job. Twice:
+      # the second run must find nothing to do.
+      - name: Run the migration image
+        run: |
+          set -euo pipefail
+          docker build --target migrator -f apps/web/Dockerfile -t migrator .
+          docker exec "${{ job.services.postgres.id }}" createdb -U postgres image_check
+          for expected in "successfully applied" "No pending migrations"; do
+            docker run --rm --network host --user 1001:1001 --read-only --tmpfs /tmp \
+              --cap-drop ALL --security-opt no-new-privileges -e HOME=/tmp \
+              -e DATABASE_URL=postgresql://postgres@127.0.0.1:5432/image_check \
+              migrator | tee run.log
+            grep -q "$expected" run.log
+          done
+
   security:
     name: Security Audit
     runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-24.04' || (vars.ARC_BOOTSTRAP_COMPLETE == 'true' && 'madfam-runners-blue' || 'ubuntu-24.04') }}

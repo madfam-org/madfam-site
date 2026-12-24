@@ -128,7 +128,7 @@ pnpm build --filter=@madfam/ui
 
 ```bash
 # Database connection issues
-npx prisma db push
+npx prisma migrate deploy
 npx prisma generate
 
 # Environment variable issues

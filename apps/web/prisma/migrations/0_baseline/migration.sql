@@ -1,0 +1,5 @@
+-- Deliberately empty. Prisma refuses to migrate a database that holds tables but
+-- no migration history (P3005). prisma/migrate.mjs answers that by marking THIS
+-- migration as applied, which only creates the history table; every later
+-- migration then really runs. Never add statements here: they would be skipped
+-- on such a database.

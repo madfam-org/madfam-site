@@ -8,6 +8,7 @@ namespace: madfam-site
 
 resources:
 - namespace.yaml
+- madfam-web-migrate-job.yaml
 - madfam-web-deployment.yaml
 - madfam-web-service.yaml
 - network-policies.yaml
