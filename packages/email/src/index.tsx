@@ -1,4 +1,4 @@
-import { render } from '@react-email/render';
+import { render, toPlainText } from '@react-email/render';
 import { WelcomeEmail } from './templates/WelcomeEmail';
 import { AssessmentResultsEmail } from './templates/AssessmentResultsEmail';
 import { ROIResultsEmail } from './templates/ROIResultsEmail';
@@ -50,6 +50,13 @@ export interface ROIResultsEmailData {
   language?: EmailLanguageTag;
 }
 
+/** The text/plain part: paragraphs and link targets kept, titles as written. */
+function plainText(html: string): string {
+  return toPlainText(html, {
+    selectors: ['h1', 'h2'].map(selector => ({ selector, options: { uppercase: false } })),
+  });
+}
+
 export class EmailService {
   private getSubject(template: string, data: any): string {
     const subjects = {
@@ -81,7 +88,7 @@ export class EmailService {
 
   async renderWelcomeEmail(data: WelcomeEmailData): Promise<EmailTemplate> {
     const html = await render(<WelcomeEmail {...data} />);
-    const text = this.htmlToText(html);
+    const text = plainText(html);
     const subject = this.getSubject('welcome', data);
 
     return { subject, html, text };
@@ -89,7 +96,7 @@ export class EmailService {
 
   async renderAssessmentResultsEmail(data: AssessmentResultsEmailData): Promise<EmailTemplate> {
     const html = await render(<AssessmentResultsEmail {...data} />);
-    const text = this.htmlToText(html);
+    const text = plainText(html);
     const subject = this.getSubject('assessment-results', data);
 
     return { subject, html, text };
@@ -97,7 +104,7 @@ export class EmailService {
 
   async renderROIResultsEmail(data: ROIResultsEmailData): Promise<EmailTemplate> {
     const html = await render(<ROIResultsEmail {...data} />);
-    const text = this.htmlToText(html);
+    const text = plainText(html);
     const subject = this.getSubject('roi-results', data);
 
     return { subject, html, text };
@@ -114,7 +121,7 @@ export class EmailService {
       <hr />
       <p><a href="${siteUrl()}">madfam.io</a><br />${ENTITY_LINE}</p>
     `;
-    const text = this.htmlToText(html);
+    const text = plainText(html);
     const subject = this.getSubject('project-estimate-results', data);
 
     return { subject, html, text };
@@ -133,48 +140,6 @@ export class EmailService {
       default:
         throw new Error(`Unknown email template: ${template}`);
     }
-  }
-
-  /**
-   * Convert HTML to a plain-text representation suitable for email clients
-   * that fall back to text/plain. Used only on email bodies we ourselves
-   * render via @react-email/render — there is no untrusted HTML path here,
-   * but we still sanitise carefully to satisfy CodeQL:
-   *   - js/incomplete-multi-character-sanitization: tag-stripping is
-   *     iterated to a fixed point so injected `<scr<script>ipt>` patterns
-   *     cannot survive a single pass.
-   *   - js/double-escaping: entity decoding runs once, AFTER tag removal,
-   *     so the resulting `&` characters are not re-fed to a tag stripper.
-   *   - js/polynomial-redos: the tag regex is bounded (no nested
-   *     quantifiers / alternation backtracking) and we cap iterations.
-   */
-  private htmlToText(html: string): string {
-    // 1. Strip tags. Iterate up to a small bound so that constructs like
-    //    `<scr<script>ipt>` (where naive single-pass removal would leave
-    //    `<script>`) are fully cleaned. The regex is linear: `[^<>]*`
-    //    cannot backtrack catastrophically because `<` and `>` are
-    //    excluded character-class members.
-    let stripped = html;
-    for (let i = 0; i < 5; i++) {
-      const next = stripped.replace(/<[^<>]*>/g, '');
-      if (next === stripped) break;
-      stripped = next;
-    }
-    // Remove any stray angle brackets that remained after tag stripping
-    // (e.g. unbalanced `<` from malformed input).
-    stripped = stripped.replace(/[<>]/g, '');
-
-    // 2. Decode entities exactly once. Order matters: decode `&amp;` LAST
-    //    so that an input of `&amp;lt;` yields `&lt;` (text), not `<`.
-    const decoded = stripped
-      .replace(/&nbsp;/g, ' ')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'")
-      .replace(/&amp;/g, '&');
-
-    return decoded.replace(/\s+/g, ' ').trim();
   }
 }
 

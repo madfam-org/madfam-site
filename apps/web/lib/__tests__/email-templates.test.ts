@@ -96,6 +96,45 @@ describe('email templates (M1-027)', () => {
     expect(html).toContain('https://madfam.io/pt/platforms');
   });
 
+  // The form lets people choose email, WhatsApp or a call (owner, 2026-12-24).
+  it('names no channel for the reply in the confirmation', async () => {
+    for (const language of ['es', 'en', 'pt']) {
+      const { text } = await service.renderTemplate('welcome', { name: 'Ana', language });
+      expect(text).not.toMatch(/correo|e-?mail|whatsapp/i);
+    }
+  });
+
+  it('sends a readable plain-text version', async () => {
+    const { text } = await service.renderTemplate('welcome', { name: 'Ana', language: 'es' });
+    expect(text).toBe(
+      [
+        'Gracias por escribirnos',
+        'Hola, Ana:',
+        'Recibimos tu mensaje. Una persona del equipo lo leerá y te responderá.',
+        'Mientras tanto, puedes conocer nuestras plataformas o agendar una llamada de descubrimiento.',
+        'Ver las plataformas https://madfam.io/es/platforms',
+        'Agendar una llamada https://kalya.app/madfam',
+        'Equipo MADFAM',
+        '-'.repeat(40),
+        `madfam.io https://madfam.io\n${ENTITY_LINE}`,
+      ].join('\n\n')
+    );
+  });
+
+  // Anyone can type any name and any address into the form.
+  it.each([
+    ['José Ángel  Núñez-O’Neill', 'Hola, José Ángel Núñez-O’Neill:'],
+    ['J.R. Pérez', 'Hola, J.R. Pérez:'],
+    ['Gana dinero en sitio.com', 'Hola:'],
+    ['https://sitio.example/x', 'Hola:'],
+    ['Llama al 55 1234 5678', 'Hola:'],
+    ['<b>Ana</b>', 'Hola:'],
+    ['Tu cuenta fue bloqueada '.repeat(4), 'Hola:'],
+  ])('greets %j as «%s»', async (name, greeting) => {
+    const { text } = await service.renderTemplate('welcome', { name, language: 'es' });
+    expect(text.split('\n\n')[1]).toBe(greeting);
+  });
+
   it('builds links from SITE_URL when it is set', async () => {
     vi.stubEnv('SITE_URL', 'https://staging.example.org/');
     const { html } = await service.renderTemplate('welcome', { name: 'Ana', language: 'es' });
@@ -137,6 +176,23 @@ describe('email sender (R46)', () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string);
     expect(body.from).toBe(R46_FROM);
     expect(body.html).not.toMatch(/localhost/);
+  });
+
+  it('passes the idempotency key and tags, and reports status and name of a refusal', async () => {
+    fetchMock.mockResolvedValue(
+      Response.json({ name: 'rate_limit_exceeded', message: 'slow down' }, { status: 429 })
+    );
+    const result = await new EmailSender().sendEmail({
+      to: ['ana@example.com'],
+      template: 'welcome',
+      data: { name: 'Ana', language: 'es' },
+      idempotencyKey: 'key-1',
+      tags: [{ name: 'stream', value: 'conversational' }],
+    });
+    expect(result).toMatchObject({ success: false, status: 429, code: 'rate_limit_exceeded' });
+    const init = fetchMock.mock.calls[0][1];
+    expect(init.headers['Idempotency-Key']).toBe('key-1');
+    expect(JSON.parse(init.body).tags).toEqual([{ name: 'stream', value: 'conversational' }]);
   });
 
   it('sends Janua-routed mail as hola@madfam.io / MADFAM by default', async () => {

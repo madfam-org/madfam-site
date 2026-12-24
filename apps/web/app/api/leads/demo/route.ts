@@ -1,10 +1,10 @@
 import { analytics } from '@madfam-site/analytics';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { LeadSource, LeadStatus } from '@prisma/client';
 import { withCsrfProtection } from '@/lib/csrf';
 import { apiLogger } from '@/lib/logger';
 import { prisma } from '@/lib/prisma';
-import { LeadSource, LeadStatus } from '@prisma/client';
 import { withRateLimit } from '@/lib/rate-limit';
 
 // Demo prep lead schema
@@ -208,22 +208,6 @@ async function handlePOST(request: NextRequest) {
       product: validatedData.product,
     });
 
-    // Queue product-specific welcome email
-    await prisma.emailQueue.create({
-      data: {
-        to: [lead.email],
-        subject: getEmailSubject(validatedData.product, validatedData.preferredLanguage),
-        template: `demo-welcome-${validatedData.product}`,
-        data: {
-          name: firstName,
-          product: validatedData.product,
-          role: validatedData.role,
-          useCase: validatedData.useCase,
-          language: validatedData.preferredLanguage,
-        },
-      },
-    });
-
     // Trigger CRM/n8n webhook with demo-specific data
     if (process.env.N8N_WEBHOOK_URL) {
       fetch(process.env.N8N_WEBHOOK_URL, {
@@ -288,33 +272,11 @@ async function handlePOST(request: NextRequest) {
   }
 }
 
-function getEmailSubject(product: string, lang: string): string {
-  const subjects: Record<string, Record<string, string>> = {
-    dhanam: {
-      es: '¡Bienvenido a Dhanam! Tu demo está lista',
-      en: 'Welcome to Dhanam! Your demo is ready',
-      pt: 'Bem-vindo ao Dhanam! Sua demo está pronta',
-    },
-    'forge-sight': {
-      es: '¡Bienvenido a Forgesight! Tu demo está lista',
-      en: 'Welcome to Forgesight! Your demo is ready',
-      pt: 'Bem-vindo ao Forgesight! Sua demo está pronta',
-    },
-    cotiza: {
-      es: '¡Bienvenido a Cotiza! Tu demo está lista',
-      en: 'Welcome to Cotiza! Your demo is ready',
-      pt: 'Bem-vindo ao Cotiza! Sua demo está pronta',
-    },
-  };
-
-  return subjects[product]?.[lang] || subjects[product]?.['en'] || 'Welcome! Your demo is ready';
-}
-
 function getSuccessMessage(lang: string): string {
   const messages: Record<string, string> = {
-    es: 'Gracias por tu interés. Tu demo personalizada está lista. Revisa tu correo para los próximos pasos.',
-    en: 'Thank you for your interest. Your personalized demo is ready. Check your email for next steps.',
-    pt: 'Obrigado pelo seu interesse. Sua demo personalizada está pronta. Verifique seu email para os próximos passos.',
+    es: 'Gracias por tu interés. Nos pondremos en contacto contigo pronto.',
+    en: 'Thank you for your interest. We will contact you soon.',
+    pt: 'Obrigado pelo seu interesse. Entraremos em contato em breve.',
   };
 
   return messages[lang] ?? messages['en'] ?? 'Thank you for your interest.';

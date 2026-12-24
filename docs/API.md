@@ -19,6 +19,7 @@ The MADFAM website API provides endpoints for lead capture, search, email opt-ou
 **POST** `/api/leads`
 
 - Captures leads from the contact form
+- The person gets one confirmation email per day at most, within about a minute
 
 **GET** `/api/leads`
 

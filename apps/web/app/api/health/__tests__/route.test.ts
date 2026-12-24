@@ -10,7 +10,17 @@ vi.mock('@/lib/crm-lead-outbox', () => ({
   ),
 }));
 
+vi.mock('@/lib/welcome-email', () => ({
+  welcomeEmailHealth: vi.fn(() =>
+    Promise.resolve({
+      configured: true,
+      queue: { available: true, pending: 1, failed: 2, skipped: 3, oldestPendingAt: null },
+    })
+  ),
+}));
+
 import { GET } from '../route';
+import { welcomeEmailHealth } from '@/lib/welcome-email';
 
 describe('GET /api/health', () => {
   afterEach(() => {
@@ -86,6 +96,22 @@ describe('GET /api/health', () => {
       configured: false,
       missing: ['PHYND_CRM_LEAD_INTAKE_SECRET'],
       outbox: { available: true, pending: 2, dead: 1, oldestPendingAt: '2026-11-20T10:00:00.000Z' },
+    });
+  });
+
+  it('reports the confirmation email queue, and answers even when it is slow to read', async () => {
+    vi.stubEnv('JANUA_API_URL', '');
+    vi.stubEnv('COTIZA_API_URL', '');
+    expect((await (await GET()).json()).welcomeEmail).toEqual({
+      configured: true,
+      queue: { available: true, pending: 1, failed: 2, skipped: 3, oldestPendingAt: null },
+    });
+
+    vi.mocked(welcomeEmailHealth).mockReturnValueOnce(new Promise(() => undefined));
+    const response = await GET();
+    expect(response.status).toBe(200);
+    expect((await response.json()).welcomeEmail).toEqual({
+      queue: { available: false, error: 'timeout' },
     });
   });
 });

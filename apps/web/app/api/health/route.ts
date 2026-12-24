@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { crmLeadIntakeHealth, type CrmLeadIntakeHealth } from '@/lib/crm-lead-outbox';
+import { welcomeEmailHealth, type WelcomeEmailHealth } from '@/lib/welcome-email';
 
 // Readiness + informational health (finding S1-008).
 //
@@ -39,23 +40,24 @@ export interface HealthResponse {
   /** Which CRM variables are missing (names only) and the lead outbox backlog.
    *  Informational like the services: it never changes the status code. */
   crmLeadIntake: CrmLeadIntakeHealth | { outbox: { available: false; error: 'timeout' } };
+  /** The contact form's confirmation email: is a key set, and the queue. */
+  welcomeEmail: WelcomeEmailHealth | { queue: { available: false; error: 'timeout' } };
 }
 
-/** The CRM lead detail within the same short budget as the services. */
-async function crmDetail(): Promise<HealthResponse['crmLeadIntake']> {
+/** A detail within the same short budget as the services. */
+async function withinBudget<T, F>(detail: Promise<T>, onTimeout: F): Promise<T | F> {
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<HealthResponse['crmLeadIntake']>(resolve => {
-    timer = setTimeout(
-      () => resolve({ outbox: { available: false, error: 'timeout' } }),
-      DOWNSTREAM_TIMEOUT_MS
-    );
+  const timeout = new Promise<F>(resolve => {
+    timer = setTimeout(() => resolve(onTimeout), DOWNSTREAM_TIMEOUT_MS);
   });
   try {
-    return await Promise.race([crmLeadIntakeHealth(), timeout]);
+    return await Promise.race([detail, timeout]);
   } finally {
     clearTimeout(timer);
   }
 }
+
+const TIMED_OUT = { available: false, error: 'timeout' } as const;
 
 async function checkService(url: string | undefined): Promise<ServiceHealth> {
   if (!url) {
@@ -95,10 +97,11 @@ function rollUp(statuses: ServiceStatus[]): ServiceStatus {
 }
 
 export async function GET() {
-  const [janua, cotiza, crmLeadIntake] = await Promise.all([
+  const [janua, cotiza, crmLeadIntake, welcomeEmail] = await Promise.all([
     checkService(process.env.JANUA_API_URL),
     checkService(process.env.COTIZA_API_URL),
-    crmDetail(),
+    withinBudget(crmLeadIntakeHealth(), { outbox: TIMED_OUT }),
+    withinBudget(welcomeEmailHealth(), { queue: TIMED_OUT }),
   ]);
 
   const body: HealthResponse = {
@@ -108,6 +111,7 @@ export async function GET() {
     dependencies: rollUp([janua.status, cotiza.status]),
     services: { janua, cotiza },
     crmLeadIntake,
+    welcomeEmail,
   };
 
   return NextResponse.json(body, {
