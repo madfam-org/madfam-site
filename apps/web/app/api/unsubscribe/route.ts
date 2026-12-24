@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { withRateLimit } from '@/lib/rate-limit';
 import { readUnsubscribeToken, saveOptOut } from '@/lib/unsubscribe';
+import { visitorKey } from '@/lib/visitor-key';
 
 const optOutSchema = z.object({ token: z.string().min(1) });
 const optOutFormSchema = optOutSchema.extend({
@@ -53,6 +54,5 @@ export const POST = withRateLimit(handler, {
   windowMs: 15 * 60 * 1000,
   maxRequests: 20,
   // Its own counter: reading the rest of the site never uses up an opt-out.
-  keyGenerator: request =>
-    `unsubscribe:${request.headers.get('x-forwarded-for')?.split(',')[0] || 'anonymous'}`,
+  keyGenerator: request => `unsubscribe:${visitorKey(request)}`,
 });
