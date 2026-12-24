@@ -8,7 +8,7 @@
 
 <!-- MADFAM-AGENTS-CANONICAL v1 -->
 
-> Last Updated: 2026-12-20
+> Last Updated: 2026-12-24
 
 This is the canonical instruction file for Claude, Codex, and any other LLM
 agent working in this repository. `CLAUDE.md` is kept only as a compatibility
@@ -126,12 +126,17 @@ node-identity class is deliberately not expressed in a public script.
   crawlers, but the site's Cloudflare edge answers them 403, `/llms.txt`
   included, so they cannot read this site.
 - **Analytics** must be self-hosted, first-party and cookieless, never a cloud
-  fallback (R41; amended 2026-11-12 so that the engine is self-hosted Umami if
-  its staging check passes, otherwise self-hosted Plausible). As of 2026-11-26
-  no analytics runs on madfam.io: the Plausible client is in the code but
-  switched off at build (`.github/workflows/deploy-web.yml` does not pass
-  `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`, so `app/layout.tsx` renders no script), and
-  `plausible.madfam.io` does not resolve.
+  fallback (R41, as amended 2026-11-12). The engine is self-hosted Umami: its
+  staging check passed on 2026-12-24. The site reaches it only through its own
+  origin: `apps/web/lib/visits.ts` and the two routes under
+  `apps/web/app/api/visits` serve the script and pass page views and a closed
+  list of named steps on, so the content security policy names no analytics
+  host. It is switched off at build: `.github/workflows/deploy-web.yml` passes
+  `NEXT_PUBLIC_UMAMI_WEBSITE_ID` from a repository variable that is not set, so
+  `app/layout.tsx` renders no script. Turning it on is the owner's step, after
+  the privacy notice names the engine. Only the steps listed in
+  `lib/visits.ts` are ever sent; add a name there and in
+  `packages/analytics` together, never free text or a personal datum.
 - **Retired names never render:** PENNY (→ Selva), SPARK, Primavera3D (→
   Primavera Maker Node), penny.onl, forgesight.quest (Forgesight is
   `forgesight.app`), Showtech, the "business units" / "AI consultancy" framing.

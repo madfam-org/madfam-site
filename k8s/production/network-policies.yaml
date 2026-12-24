@@ -112,6 +112,35 @@ spec:
         - protocol: TCP
           port: 443
 ---
+# Allow egress to the analytics engine, inside the cluster. The web pods pass
+# page views on to it from the routes under /api/visits (apps/web/lib/visits.ts),
+# so the collector needs no public address. Only the web pods, only that
+# service, only its port. The engine's own policy must admit these pods too.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-analytics-engine
+  labels:
+    app.kubernetes.io/part-of: madfam-platform
+    enclii.dev/managed-by: switchyard
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: madfam-web
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: telemetry
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: telemetry-umami
+      ports:
+        - protocol: TCP
+          port: 3000
+---
 # Allow intra-namespace traffic between madfam-platform pods
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

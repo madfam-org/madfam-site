@@ -35,8 +35,9 @@ const serverEnvSchema = z.object({
   // External APIs (optional)
   OPENAI_API_KEY: z.string().startsWith('sk-').optional(),
 
-  // Analytics (optional)
-  PLAUSIBLE_API_KEY: z.string().optional(),
+  // Visit counting (optional): where the self-hosted engine listens, on the
+  // private network. Unset means the two /api/visits routes answer 404.
+  UMAMI_INTERNAL_URL: z.union([z.literal(''), z.string().url()]).optional(),
 
   // Error Tracking (optional)
   SENTRY_DSN: z.string().url().optional(),
@@ -75,8 +76,10 @@ const clientEnvSchema = z.object({
     .optional()
     .default('true')
     .transform(val => val === 'true'),
-  NEXT_PUBLIC_PLAUSIBLE_DOMAIN: z.string().optional(),
-  NEXT_PUBLIC_PLAUSIBLE_HOST: z.string().url().optional(),
+  // The id this site is counted under. Build-time; unset or empty means no
+  // script tag. The image is built with it empty until the owner sets it, so
+  // an empty string is a valid value here, not a malformed id.
+  NEXT_PUBLIC_UMAMI_WEBSITE_ID: z.union([z.literal(''), z.string().uuid()]).optional(),
   NEXT_PUBLIC_SENTRY_DSN: z.string().url().optional(),
   NEXT_PUBLIC_RECAPTCHA_SITE_KEY: z.string().optional(),
   NEXT_PUBLIC_VERSION: z.string().optional(),
