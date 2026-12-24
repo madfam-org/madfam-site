@@ -84,6 +84,22 @@ export function cleanStepData(value: unknown): Record<string, string> | undefine
   return Object.keys(kept).length ? kept : undefined;
 }
 
+/** The outer shape of a message, as the route's schema has already checked it. */
+export interface Message {
+  type: string;
+  payload: Record<string, unknown>;
+}
+
+/** The text a page posted, as JSON; undefined when it is too long or is not JSON. */
+export function readMessage(raw: string): unknown {
+  if (raw.length > MAX_BODY_BYTES) return undefined;
+  try {
+    return JSON.parse(raw) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Rebuilds what a page sent into what may be passed on.
  *
@@ -92,24 +108,9 @@ export function cleanStepData(value: unknown): Record<string, string> | undefine
  * list. Never passed on, whatever the page sends: an address, a user-agent, a
  * device, a visitor id, a salt, or a time of the page's choosing.
  */
-export function cleanBody(raw: string, websiteId: string): Cleaned {
-  if (raw.length > MAX_BODY_BYTES) return { ok: false, reason: 'bad' };
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return { ok: false, reason: 'bad' };
-  }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    return { ok: false, reason: 'bad' };
-  }
-  const { type, payload } = parsed as { type?: unknown; payload?: unknown };
-  if (typeof type !== 'string') return { ok: false, reason: 'bad' };
+export function cleanMessage({ type, payload }: Message, websiteId: string): Cleaned {
   if (!(TYPES as readonly string[]).includes(type)) return { ok: false, reason: 'drop' };
-  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-    return { ok: false, reason: 'bad' };
-  }
-  const sent = payload as Record<string, unknown>;
+  const sent = payload;
   if (sent.website !== websiteId) return { ok: false, reason: 'bad' };
   const { hostname } = sent;
   if (!isHost(hostname)) return { ok: false, reason: 'bad' };
@@ -132,7 +133,7 @@ export function cleanBody(raw: string, websiteId: string): Cleaned {
         out[vital] = found;
       }
     }
-    return { ok: true, body: { type, payload: out } };
+    return { ok: true, body: { type: 'performance', payload: out } };
   }
 
   const referrer = cleanReferrer(sent.referrer, hostname);

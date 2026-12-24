@@ -64,7 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {VISITS_WEBSITE_ID && (
           <script
             defer
-            src={`${VISITS_BASE}/script.js`}
+            src={`${VISITS_BASE}/script`}
             data-website-id={VISITS_WEBSITE_ID}
             data-domains={VISITS_HOSTS.join(',')}
             data-do-not-track="true"

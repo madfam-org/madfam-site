@@ -1,7 +1,9 @@
 import { engineUrl } from '@/lib/visits-collect';
 import { VISITS_WEBSITE_ID } from '@/lib/visits';
 
-// The counting script, served from this site's own origin. It is the analytics
+// The counting script, served from this site's own origin at /api/visits/script.
+// The address has no file extension on purpose: the script finds its collector
+// beside wherever it was loaded from, whatever that is called. It is the analytics
 // engine's own script, fetched over the private network and kept for an hour,
 // so a page never asks a third-party host for it.
 export const dynamic = 'force-dynamic';

@@ -44,20 +44,28 @@ spec:
               protocol: TCP
           env:
             - name: NODE_ENV
-              value: "production"
+              value: 'production'
             - name: PORT
-              value: "3000"
+              value: '3000'
             - name: HOSTNAME
-              value: "0.0.0.0"
+              value: '0.0.0.0'
             - name: NEXT_TELEMETRY_DISABLED
-              value: "1"
+              value: '1'
+            # ── Visit counting (apps/web/lib/visits.ts) ─────────────────────
+            # Where the self-hosted analytics engine listens, inside the cluster.
+            # It switches nothing on by itself: both /api/visits routes answer
+            # 404 until the image is also built with a website id
+            # (NEXT_PUBLIC_UMAMI_WEBSITE_ID, see deploy-web.yml), which is the
+            # owner's step.
+            - name: UMAMI_INTERNAL_URL
+              value: 'http://telemetry-umami.telemetry.svc.cluster.local:3000'
             # ── CRM lead intake (apps/web/lib/phynd-crm.ts) ──────────────────
             # A contact-form lead the site accepts is also sent, HMAC-signed, to
             # the CRM's lead intake. The sender skips unless BOTH the base URL
             # and the key are set, so with the URL below and no key yet nothing
             # is sent and the form behaves exactly as before.
             - name: PHYND_CRM_BASE_URL
-              value: "https://crm.madfam.io"
+              value: 'https://crm.madfam.io'
             # The lead-intake signing key, from its own dedicated Secret (never
             # madfam-site-secrets, so a missing value cannot affect the site's
             # other keys). Optional: until the Secret exists the pod still

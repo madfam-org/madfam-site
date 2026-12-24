@@ -1,4 +1,11 @@
-import { cleanBody, engineUrl, forwardHeaders, refuses } from '@/lib/visits-collect';
+import { z } from 'zod';
+import {
+  cleanMessage,
+  engineUrl,
+  forwardHeaders,
+  readMessage,
+  refuses,
+} from '@/lib/visits-collect';
 import { VISITS_WEBSITE_ID } from '@/lib/visits';
 
 // The collector, on this site's own origin. A page posts a page view or a
@@ -7,6 +14,13 @@ import { VISITS_WEBSITE_ID } from '@/lib/visits';
 // engine and never fails a page: when the engine is away the visit is simply
 // not counted.
 export const dynamic = 'force-dynamic';
+
+// The outer shape of a message. What may be inside it, key by key, is for
+// lib/visits-collect.ts to say: the payload is rebuilt there from an allow-list.
+const messageSchema = z.object({
+  type: z.string().min(1).max(20),
+  payload: z.record(z.string(), z.unknown()),
+});
 
 const NOT_COUNTED = () =>
   new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
@@ -37,7 +51,9 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return new Response(null, { status: 400 });
   }
-  const cleaned = cleanBody(raw, VISITS_WEBSITE_ID);
+  const message = messageSchema.safeParse(readMessage(raw));
+  if (!message.success) return new Response(null, { status: 400 });
+  const cleaned = cleanMessage(message.data, VISITS_WEBSITE_ID);
   if (!cleaned.ok) {
     return cleaned.reason === 'bad' ? new Response(null, { status: 400 }) : NOT_COUNTED();
   }

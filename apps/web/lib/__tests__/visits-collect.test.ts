@@ -2,21 +2,40 @@ import vm from 'node:vm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { VISITS_HOOK } from '../visits';
 import {
-  cleanBody,
+  cleanMessage,
   cleanReferrer,
   cleanStepData,
   cleanUrl,
   engineUrl,
   forwardHeaders,
+  readMessage,
   refuses,
 } from '../visits-collect';
 
 const SITE = '11111111-1111-4111-8111-111111111111';
+// What the route does with a posted text: read it, check its outer shape, clean it.
+type Result = ReturnType<typeof cleanMessage>;
+const cleanBody = (raw: string, websiteId: string): Result => {
+  const read = readMessage(raw) as { type?: unknown; payload?: unknown } | undefined;
+  if (
+    !read ||
+    typeof read.type !== 'string' ||
+    !read.payload ||
+    typeof read.payload !== 'object' ||
+    Array.isArray(read.payload)
+  ) {
+    return { ok: false, reason: 'bad' };
+  }
+  return cleanMessage(
+    { type: read.type, payload: read.payload as Record<string, unknown> },
+    websiteId
+  );
+};
 const send = (type: string, payload: Record<string, unknown>) =>
   cleanBody(JSON.stringify({ type, payload }), SITE);
 const view = (extra: Record<string, unknown> = {}) =>
   send('event', { website: SITE, hostname: 'madfam.io', url: '/es', ...extra });
-const passedOn = (result: ReturnType<typeof cleanBody>) => {
+const passedOn = (result: Result) => {
   if (!result.ok) throw new Error(`not passed on: ${result.reason}`);
   return result.body.payload;
 };

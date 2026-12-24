@@ -27,7 +27,7 @@ async function load(env: Record<string, string | undefined>) {
   }
   return {
     send: await import('../api/send/route'),
-    script: await import('../script.js/route'),
+    script: await import('../script/route'),
   };
 }
 
