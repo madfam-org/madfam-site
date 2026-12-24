@@ -9,8 +9,15 @@ name: Dependabot Auto-Merge
 # event payload. `dependabot/fetch-metadata` then hard-failed with
 # "PR is not from Dependabot, nothing to do.", painting main permanently red.
 # It was also redundant — `gh pr merge --auto` already waits for checks.
+#
+# The trigger is `pull_request`, not `pull_request_target`: GitHub refuses the
+# latter on public repositories unless an Actions policy allows it, so since
+# 2026-12-06 every run ended in "Startup failure" on every pull request. This is
+# also the trigger GitHub documents for Dependabot auto-merge: the `permissions`
+# below apply to Dependabot's own runs, and a pull request from a fork still gets
+# a read-only token.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 permissions:
