@@ -35,6 +35,14 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             <h3>{t('privacy.dataCollection.automaticInfo.title')}</h3>
             <TranslationList t={t} translationKey="privacy.dataCollection.automaticInfo.items" />
 
+            {/* How visits are counted, and how to refuse it. The second paragraph
+                names the network provider's own count and goes when that count
+                does: delete it here and its `edgeProvider` key in the three
+                languages together. */}
+            <h3>{t('privacy.dataCollection.visitCounting.title')}</h3>
+            <p>{t('privacy.dataCollection.visitCounting.content')}</p>
+            <p>{t('privacy.dataCollection.visitCounting.edgeProvider')}</p>
+
             <h2>{t('privacy.dataUse.title')}</h2>
             <p>{t('privacy.dataUse.description')}</p>
             <TranslationList t={t} translationKey="privacy.dataUse.items" />
