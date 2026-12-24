@@ -292,14 +292,17 @@
   },
   "unsubscribe": {
     "title": "Cancelar inscrição",
-    "description": "Se você não deseja mais receber e-mails de marketing da MADFAM, insira seu endereço de e-mail abaixo.",
-    "emailLabel": "Endereço de e-mail",
-    "emailPlaceholder": "voce@exemplo.com",
+    "description": "Você quer que a gente pare de enviar e-mails de marketing para <address></address>?",
     "confirmButton": "Cancelar inscrição",
-    "processing": "Processando...",
+    "processing": "Salvando…",
     "successTitle": "Pronto",
-    "successMessage": "Sua solicitação foi processada. Você não receberá mais e-mails de marketing da MADFAM.",
-    "errorMessage": "Algo deu errado. Tente novamente ou escreva-nos pelo formulário de contato de madfam.io.",
+    "successMessage": "Salvamos sua escolha. Não enviaremos mais e-mails de marketing para <address></address>.",
+    "errorMessage": "Não conseguimos salvar sua escolha e sua inscrição continua ativa. Tente novamente em alguns minutos ou <contact>escreva para nós</contact>.",
+    "linkTitle": "Abra o link do seu e-mail",
+    "linkMessage": "Cada e-mail de marketing da MADFAM traz seu próprio link para cancelar a inscrição. Use o do e-mail mais recente, porque os links de e-mails anteriores podem não funcionar.",
+    "linkHelp": "Não tem um link que funcione? <contact>Escreva para nós</contact> e diga qual endereço devemos remover.",
+    "unavailableTitle": "Tente em alguns minutos",
+    "unavailableMessage": "Não podemos salvar sua escolha agora e sua inscrição continua ativa. Seu link continuará funcionando.",
     "footer": "{entity} · Isso se aplica apenas a e-mails de marketing. E-mails transacionais (faturas, alertas de segurança) não são afetados."
   }
 }

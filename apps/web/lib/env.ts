@@ -25,6 +25,8 @@ const serverEnvSchema = z.object({
   // are set. Server-only, never NEXT_PUBLIC_*.
   PHYND_CRM_BASE_URL: z.string().url().optional(),
   PHYND_CRM_LEAD_INTAKE_SECRET: z.string().optional(),
+  // Email opt-outs (lib/unsubscribe.ts): reads the links and saves to PhyndCRM.
+  PHYND_CONSENT_EVENTS_SECRET: z.string().optional(),
 
   // Email Service
   RESEND_API_KEY: z.string().startsWith('re_').optional(),

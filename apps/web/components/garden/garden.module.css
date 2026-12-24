@@ -241,6 +241,11 @@
   text-decoration-thickness: 4px;
 }
 
+/* An address may be one long word: it breaks anywhere, never past the edge. */
+.address {
+  overflow-wrap: anywhere;
+}
+
 /* A link or a button that follows a paragraph. */
 .after {
   margin-top: 1.75rem;

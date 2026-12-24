@@ -292,14 +292,17 @@
   },
   "unsubscribe": {
     "title": "Cancelar suscripción",
-    "description": "Si ya no deseas recibir correos de marketing de MADFAM, ingresa tu dirección de correo electrónico a continuación.",
-    "emailLabel": "Correo electrónico",
-    "emailPlaceholder": "tu@correo.com",
+    "description": "¿Quieres que dejemos de enviar correos de marketing a <address></address>?",
     "confirmButton": "Cancelar suscripción",
-    "processing": "Procesando...",
+    "processing": "Guardando…",
     "successTitle": "Listo",
-    "successMessage": "Tu solicitud ha sido procesada. Ya no recibirás correos de marketing de MADFAM.",
-    "errorMessage": "Ocurrió un error. Intenta de nuevo o escríbenos desde el formulario de contacto de madfam.io.",
+    "successMessage": "Guardamos tu elección. Ya no enviaremos correos de marketing a <address></address>.",
+    "errorMessage": "No pudimos guardar tu elección y tu suscripción sigue activa. Inténtalo de nuevo en unos minutos o <contact>escríbenos</contact>.",
+    "linkTitle": "Abre el enlace de tu correo",
+    "linkMessage": "Cada correo de marketing de MADFAM trae su propio enlace para cancelar la suscripción. Usa el del correo más reciente, porque los de correos anteriores pueden no funcionar.",
+    "linkHelp": "¿No tienes un enlace que funcione? <contact>Escríbenos</contact> y dinos qué dirección quieres dar de baja.",
+    "unavailableTitle": "Inténtalo en unos minutos",
+    "unavailableMessage": "Ahora no podemos guardar tu elección y tu suscripción sigue activa. Tu enlace seguirá funcionando.",
     "footer": "{entity} · Esta acción solo aplica a correos de marketing. Los correos transaccionales (facturas, alertas de seguridad) no se verán afectados."
   }
 }
