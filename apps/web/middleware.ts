@@ -2,7 +2,6 @@ import { i18nConfig } from '@madfam-site/i18n';
 import createIntlMiddleware from 'next-intl/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 import { KALYA_ORIGIN } from '@/lib/kalya-embed';
-import { PLAUSIBLE_DOMAIN, PLAUSIBLE_HOST } from '@/lib/plausible';
 import { PATHNAME_HEADER } from '@/lib/seo-urls';
 
 const intlMiddleware = createIntlMiddleware({
@@ -80,9 +79,9 @@ export default function middleware(request: NextRequest) {
  *   (browsers that support nonces ignore it).
  * - 'strict-dynamic' propagates trust to scripts loaded by nonced scripts.
  * - style-src keeps 'unsafe-inline' because Tailwind injects styles at runtime.
- * - No Vercel or Google origins (R0a/R41: no Vercel, Plausible only). The
- *   Plausible origin is allowed only when this build renders Plausible
- *   (NEXT_PUBLIC_PLAUSIBLE_DOMAIN set at build time).
+ * - No third-party script or connect origin at all. Visit counting is
+ *   first-party: its script and its collector are served from this origin
+ *   (lib/visits.ts), so 'self' covers both and no analytics host is named.
  * - Fonts are 'self' only: next/font self-hosts them at build time, so no page
  *   requests fonts.googleapis.com or fonts.gstatic.com.
  * - frame-src names exactly one origin: Kalya, for the in-page booking flow
@@ -90,14 +89,13 @@ export default function middleware(request: NextRequest) {
  *   wildcard, and is the same constant the iframe uses.
  */
 export function buildContentSecurityPolicy(nonce: string): string {
-  const analytics = PLAUSIBLE_DOMAIN ? ` ${PLAUSIBLE_HOST}` : '';
   return `
     default-src 'self';
-    script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-inline'${analytics};
+    script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
     img-src 'self' blob: data: https:;
     font-src 'self';
-    connect-src 'self'${analytics};
+    connect-src 'self';
     media-src 'self';
     object-src 'none';
     base-uri 'self';

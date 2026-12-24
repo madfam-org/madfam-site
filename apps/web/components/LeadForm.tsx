@@ -13,7 +13,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useFormTracking, useConversionTracking, useErrorTracking } from '@madfam-site/analytics';
 import { logger } from '@madfam-site/core';
 import { useTranslations, useLocale } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import g from '@/components/garden/garden.module.css';
@@ -67,7 +67,15 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
   const normalizedIntent = normalizeIntent(initialIntent);
 
   // Analytics hooks
-  const { trackContactStarted, trackContactCompleted, trackLeadCaptured } = useFormTracking();
+  const { trackFormStart, trackContactStarted, trackContactCompleted, trackLeadCaptured } =
+    useFormTracking();
+  // «Form started» is counted once, the first time the person touches the form.
+  const started = useRef(false);
+  const markStarted = () => {
+    if (started.current) return;
+    started.current = true;
+    trackFormStart(source);
+  };
   const { trackServiceFunnelStep } = useConversionTracking();
   const { trackError } = useErrorTracking();
 
@@ -219,7 +227,7 @@ export function LeadForm({ source = 'website', initialIntent, product, onSuccess
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={g.form}>
+    <form onSubmit={handleSubmit(onSubmit)} onFocusCapture={markStarted} className={g.form}>
       <div className={g.field}>
         <label htmlFor="name">{t('fields.name')} *</label>
         <input

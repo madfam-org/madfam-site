@@ -50,11 +50,9 @@ interface EnvironmentConfig {
 
   // External services
   services: {
-    plausible: {
-      /** Undefined when NEXT_PUBLIC_PLAUSIBLE_DOMAIN was unset at build time. */
-      domain?: string;
-      /** Self-hosted Plausible origin serving the script and receiving events. */
-      host: string;
+    visits: {
+      /** Undefined when NEXT_PUBLIC_UMAMI_WEBSITE_ID was unset at build time. */
+      websiteId?: string;
       enabled: boolean;
     };
     n8n: {
@@ -153,16 +151,13 @@ function createEnvironmentConfig(): EnvironmentConfig {
 
     // External services
     services: {
-      plausible: {
-        // No fabricated default: the render paths (app/layout.tsx and
-        // @madfam/analytics) inject nothing when the domain is unset, so
-        // claiming 'madfam.io' here reported analytics as configured on builds
-        // where it was inert. Both vars are NEXT_PUBLIC_* and therefore
-        // build-time — see apps/web/lib/plausible.ts.
-        domain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN,
-        host: process.env.NEXT_PUBLIC_PLAUSIBLE_HOST || 'https://plausible.madfam.io',
+      visits: {
+        // No fabricated default: app/layout.tsx renders no script when the id
+        // is unset. It is NEXT_PUBLIC_* and therefore build-time; see
+        // apps/web/lib/visits.ts.
+        websiteId: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || undefined,
         enabled:
-          !!process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN &&
+          !!process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID &&
           (!isDev || process.env.ENABLE_ANALYTICS_IN_DEV === 'true'),
       },
       n8n: {

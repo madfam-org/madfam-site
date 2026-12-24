@@ -2,6 +2,7 @@ import type Redis from 'ioredis';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getRedisClient } from './redis';
+import { visitorKey } from './visitor-key';
 
 interface RateLimitOptions {
   windowMs?: number;
@@ -112,14 +113,7 @@ export function rateLimit(options: RateLimitOptions = {}) {
   const {
     windowMs = parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000'), // 15 minutes default
     maxRequests = parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100'), // 100 requests default
-    keyGenerator = (req: NextRequest) => {
-      // Use IP address as default key
-      return (
-        req.headers.get('x-forwarded-for')?.split(',')[0] ||
-        req.headers.get('x-real-ip') ||
-        'anonymous'
-      );
-    },
+    keyGenerator = visitorKey,
   } = options;
 
   return async function rateLimitMiddleware(

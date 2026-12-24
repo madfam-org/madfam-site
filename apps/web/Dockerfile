@@ -31,14 +31,12 @@ RUN cd apps/web && npx prisma generate || echo "Prisma generation skipped"
 # Build-time env vars required by Janua auth (NEXT_PUBLIC_* are baked at build time)
 ARG NEXT_PUBLIC_JANUA_URL=https://auth.madfam.io
 ENV NEXT_PUBLIC_JANUA_URL=${NEXT_PUBLIC_JANUA_URL}
-# Analytics is also NEXT_PUBLIC_*, so it must be present at build time — setting
-# it in the runtime Secret or Deployment env does nothing (Next inlines it).
-# Empty by default: no Plausible tag until plausible.madfam.io exists (O49;
-# see the build-args note in deploy-web.yml).
-ARG NEXT_PUBLIC_PLAUSIBLE_DOMAIN=
-ENV NEXT_PUBLIC_PLAUSIBLE_DOMAIN=${NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
-ARG NEXT_PUBLIC_PLAUSIBLE_HOST=https://plausible.madfam.io
-ENV NEXT_PUBLIC_PLAUSIBLE_HOST=${NEXT_PUBLIC_PLAUSIBLE_HOST}
+# Visit counting is also NEXT_PUBLIC_*, so it must be present at build time:
+# setting it in the runtime Secret or Deployment env does nothing (Next inlines
+# it). Empty by default: no counting script is rendered until a website id is
+# given (see the build-args note in deploy-web.yml and apps/web/lib/visits.ts).
+ARG NEXT_PUBLIC_UMAMI_WEBSITE_ID=
+ENV NEXT_PUBLIC_UMAMI_WEBSITE_ID=${NEXT_PUBLIC_UMAMI_WEBSITE_ID}
 # This Dockerfile builds the production image only (Dockerfile.dev is the dev
 # one). Without it lib/environment.ts falls back to 'development' and
 # /api/feature-flags reported prod as development (finding S1-022).

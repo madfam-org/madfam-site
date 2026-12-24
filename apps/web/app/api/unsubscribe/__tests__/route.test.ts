@@ -187,6 +187,24 @@ describe('POST /api/unsubscribe', () => {
     }
   );
 
+  it('counts one visitor once, whatever their other headers say', async () => {
+    const postFrom = (address: string, forwarded: number) =>
+      route.POST(
+        new NextRequest('https://madfam.io/api/unsubscribe', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'cf-connecting-ip': address,
+            'x-forwarded-for': `198.51.100.${forwarded}`,
+          },
+          body: JSON.stringify({}),
+        })
+      );
+    for (let i = 1; i <= 20; i += 1) expect((await postFrom('203.0.113.7', i)).status).toBe(400);
+    expect((await postFrom('203.0.113.7', 21)).status).toBe(429);
+    expect((await postFrom('203.0.113.8', 21)).status).toBe(400);
+  });
+
   it('has no GET, so a mail scanner that opens links opts nobody out', () => {
     expect(Object.keys(route)).toEqual(['POST']);
   });

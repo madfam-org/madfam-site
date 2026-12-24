@@ -8,6 +8,7 @@ import { captureLeadForCrm } from '@/lib/crm-lead-outbox';
 import { prisma } from '@/lib/prisma';
 import { withRateLimit } from '@/lib/rate-limit';
 import { validateBearerToken } from '@/lib/security';
+import { visitorAddress } from '@/lib/visitor-key';
 import { queueWelcomeEmail } from '@/lib/welcome-email';
 
 // Lead schema validation
@@ -88,10 +89,7 @@ async function handlePOST(request: NextRequest) {
 
     // Extract user agent and IP for tracking
     const userAgent = request.headers.get('user-agent') || undefined;
-    const ipAddress =
-      request.headers.get('x-forwarded-for')?.split(',')[0] ||
-      request.headers.get('x-real-ip') ||
-      undefined;
+    const ipAddress = visitorAddress(request.headers);
 
     // Split name into firstName and lastName with null safety
     const nameParts = validatedData.name?.split(' ') || [];
@@ -253,8 +251,7 @@ async function handleGET(request: NextRequest) {
 
     if (!validateBearerToken(authHeader, apiSecret)) {
       apiLogger.warn('Unauthorized leads API access attempt', {
-        ip:
-          request.headers.get('x-forwarded-for')?.split(',')[0] || request.headers.get('x-real-ip'),
+        ip: visitorAddress(request.headers),
       });
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
