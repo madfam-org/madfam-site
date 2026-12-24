@@ -4,7 +4,7 @@
 
 The MADFAM website API provides endpoints for lead capture, search, email opt-out and deploy health. All API routes are Next.js route handlers in `apps/web/app/api/`.
 
-> The endpoint list below was checked against `apps/web/app/api/` on 2026-10-02. The base configuration, request format, rate-limit and environment sections are older and are due for review in batch S14 (public repo docs).
+> The endpoint list below was checked against `apps/web/app/api/` on 2026-10-02. The rate limits were checked on 2026-12-24. The base configuration, request format and environment sections are older and are due for review in batch S14 (public repo docs).
 
 ## Base Configuration
 
@@ -56,7 +56,8 @@ The MADFAM website API provides endpoints for lead capture, search, email opt-ou
 
 **POST** `/api/logs`
 
-- Client log intake (**GET** returns a health stub)
+- Log intake for browsers (**GET** returns a health stub). The server does not send its own entries here; its console is its log
+- In production the entries are checked and not printed
 
 ### 🔗 Webhooks
 
@@ -118,7 +119,8 @@ Authorization: Bearer {API_SECRET} (if required)
 
 A visitor is the address Cloudflare reports in `cf-connecting-ip`; IPv6 is
 counted per /64 network (`apps/web/lib/visitor-key.ts`). Over the limit, the
-answer is `429` with a `Retry-After` header.
+answer is `429` with a `Retry-After` header. Counts are shared between pods only
+when `REDIS_URL` is set.
 
 ## Security
 

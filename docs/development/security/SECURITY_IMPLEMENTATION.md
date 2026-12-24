@@ -19,25 +19,11 @@ echo "pnpm audit --audit-level moderate" >> .github/workflows/security.yml
 ```typescript
 // middleware/security.ts
 import { NextRequest, NextResponse } from 'next/server';
-import { rateLimit } from '@/lib/rate-limit';
-
-const limiter = rateLimit({
-  interval: 60 * 1000, // 1 minute
-  uniqueTokenPerInterval: 500, // Limit 500 users per minute
-});
 
 export async function securityMiddleware(request: NextRequest) {
   const origin = request.headers.get('origin');
-  const pathname = request.nextUrl.pathname;
 
-  // Rate limiting for API routes
-  if (pathname.startsWith('/api')) {
-    try {
-      await limiter.check(10, request.ip || 'anonymous'); // 10 requests per minute
-    } catch {
-      return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
-    }
-  }
+  // Rate limits are set in each route with withRateLimit (docs/API.md)
 
   // CORS handling
   if (request.method === 'OPTIONS') {
@@ -358,7 +344,7 @@ export async function POST(request: Request) {
   await AuditLogger.log({
     event: AuditEvent.LEAD_CREATED,
     userId: session?.user?.id,
-    ipAddress: request.headers.get('x-forwarded-for') || 'unknown',
+    ipAddress: visitorAddress(request.headers) ?? 'unknown', // lib/visitor-key.ts
     userAgent: request.headers.get('user-agent') || 'unknown',
     resource: 'lead',
     resourceId: lead.id,
@@ -375,7 +361,7 @@ export async function POST(request: Request) {
 export class SecurityMonitor {
   // Detect suspicious activity
   static async detectSuspiciousActivity(request: Request) {
-    const ip = request.headers.get('x-forwarded-for');
+    const ip = visitorAddress(request.headers); // lib/visitor-key.ts
     const userAgent = request.headers.get('user-agent');
 
     const suspiciousPatterns = [

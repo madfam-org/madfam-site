@@ -165,7 +165,7 @@ const newLead = await prisma.lead.create({
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { rateLimiter } from '@/lib/rate-limit';
+import { withRateLimit } from '@/lib/rate-limit';
 
 // Input validation schema
 const CreateSchema = z.object({
@@ -174,14 +174,8 @@ const CreateSchema = z.object({
   type: z.enum(['type1', 'type2']),
 });
 
-export async function POST(request: NextRequest) {
+async function handlePOST(request: NextRequest) {
   try {
-    // Rate limiting
-    const rateLimitResult = await rateLimiter.check(request);
-    if (!rateLimitResult.success) {
-      return NextResponse.json({ success: false, message: 'Too many requests' }, { status: 429 });
-    }
-
     // Parse and validate input
     const body = await request.json();
     const validatedData = CreateSchema.parse(body);
@@ -213,6 +207,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: false, message: 'Internal server error' }, { status: 500 });
   }
 }
+
+// 10 requests per minute and visitor
+export const POST = withRateLimit(handlePOST, { maxRequests: 10, windowMs: 60000 });
 
 export async function GET(request: NextRequest) {
   // Implementation for GET method

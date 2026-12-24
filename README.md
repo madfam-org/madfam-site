@@ -264,7 +264,7 @@ The API lives in `apps/web/app/api/`:
 - `/api/search` - Site search
 - `/api/unsubscribe` - Email opt-out
 - `/api/feature-flags` - Environment-specific feature flags
-- `/api/logs` - Client log intake
+- `/api/logs` - Log intake for browsers; the server's own log is its console
 - `/api/webhook/n8n`, `/api/webhook/cms` - Webhook receivers (the CMS is retired, R52)
 - `/api/health` - Readiness; downstream services, the CRM outbox and the confirmation email queue are informational
 - `/api/health/live` - Liveness (process only)
@@ -273,7 +273,7 @@ The API lives in `apps/web/app/api/`:
 ### Security Features
 
 - CSRF protection on all mutation endpoints
-- Rate limiting (configurable: 100 requests per 15 minutes)
+- Rate limits per visitor on the lead, unsubscribe and log routes ([limits](./docs/API.md#rate-limiting))
 - Input validation with Zod schemas
 - API authentication with secrets
 - CORS configuration

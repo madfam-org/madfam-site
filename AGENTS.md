@@ -225,6 +225,19 @@ foundry's public copy and opens an issue when this site falls behind.
 - To try it on the live site use Resend's own test inbox, `delivered@resend.dev`,
   never a real person's address or `example.com`, which bounces.
 
+## Visitor address, rate limits and logs (2026-12-24)
+
+- Read a visitor's address only with `visitorAddress(headers)`, and count
+  visitors only with `visitorKey(request)` (`apps/web/lib/visitor-key.ts`).
+  `withRateLimit` uses the second by default. Don't parse `x-forwarded-for` in a
+  new route.
+- A public `POST` route that stores or logs something needs its own limit with
+  `withRateLimit`; the current ones are in `docs/API.md`. Counts are shared
+  between pods only when `REDIS_URL` is set; without it each pod counts on its own.
+- `apps/web/lib/logger.ts` sends entries to `/api/logs` from browsers only. On the
+  server the console is the log: read it with `enclii ops pods logs`.
+- In production `/api/logs` checks what it receives and does not print it.
+
 ## Database schema (migrations, 2026-12-24)
 
 - Production's schema comes from `apps/web/prisma/migrations`, never from
@@ -558,7 +571,7 @@ pnpm test
 
 - Nonce-based CSP with `strict-dynamic` for script-src
 - Input validation with Zod
-- Redis-backed rate limiting (falls back to in-memory)
+- Rate limits per visitor: "Visitor address, rate limits and logs" above
 - No third-party error tracker: Sentry was removed (ruling PL-2, 2026-10-01)
 - No secrets in code
 - Sanitize user content
@@ -611,11 +624,11 @@ All detailed documentation is in `/docs/`:
 ## Infrastructure
 
 - **K8s**: HPA with 2-5 replicas, 70% CPU target
-- **Rate limiting**: Redis-backed (multi-pod safe) with in-memory fallback
+- **Rate limiting**: shared between pods through Redis when `REDIS_URL` is set; in memory per pod otherwise
 - **CMS cache**: Write-through Redis cache with webhook invalidation
 - **Search**: Server-side search API at `/api/search`
 - **Analytics**: `packages/analytics` sends by `sendBeacon` only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set; production does not set it, so nothing is sent (2026-11-26)
-- **Email**: Resend integration via email queue processor
+- **Email**: the contact form's confirmation, sent through Resend by `apps/web/lib/welcome-email.ts`
 
 ---
 

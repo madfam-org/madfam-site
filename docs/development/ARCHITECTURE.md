@@ -201,7 +201,7 @@ flowchart TD
 - **Input Validation**: Zod schemas on all forms
 - **XSS Prevention**: React's built-in protection
 - **CSRF Protection**: Next.js built-in
-- **Rate Limiting**: API route protection (planned)
+- **Rate Limiting**: Per visitor and route with `withRateLimit` ([limits](../API.md#rate-limiting))
 
 ## Deployment Architecture
 
