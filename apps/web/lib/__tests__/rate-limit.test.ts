@@ -183,18 +183,28 @@ describe('Rate Limiting', () => {
       expect(allowedRes.status).toBe(200);
     });
 
-    it('uses x-real-ip when x-forwarded-for is not present', async () => {
+    it('counts one visitor once, whatever their other headers say', async () => {
       const { rateLimit: freshRateLimit } = await import('../rate-limit');
 
-      const limiter = freshRateLimit({ maxRequests: 1, windowMs: 60000 });
+      const limiter = freshRateLimit({ maxRequests: 2, windowMs: 60000 });
+      const from = (visitor: string, forwarded: string) =>
+        limiter(
+          new NextRequest(new URL('http://localhost:3000/api/test'), {
+            headers: {
+              'cf-connecting-ip': visitor,
+              'x-forwarded-for': forwarded,
+              'x-real-ip': forwarded,
+            },
+          }),
+          successHandler
+        );
 
-      const req = new NextRequest(new URL('http://localhost:3000/api/test'), {
-        headers: { 'x-real-ip': '192.168.1.100' },
-      });
+      expect((await from('203.0.113.7', '198.51.100.1')).status).toBe(200);
+      expect((await from('203.0.113.7', '198.51.100.2')).status).toBe(200);
+      expect((await from('203.0.113.7', '198.51.100.3')).status).toBe(429);
 
-      const res = await limiter(req, successHandler);
-      expect(res.status).toBe(200);
-      expect(res.headers.get('X-RateLimit-Remaining')).toBe('0');
+      // Another visitor has a count of their own, even with the same other headers.
+      expect((await from('203.0.113.8', '198.51.100.3')).status).toBe(200);
     });
 
     it('falls back to "anonymous" when no IP headers are present', async () => {

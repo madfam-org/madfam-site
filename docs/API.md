@@ -109,8 +109,15 @@ Authorization: Bearer {API_SECRET} (if required)
 
 ## Rate Limiting
 
-- 100 requests per minute per IP
-- 1000 requests per hour per API key
+| Endpoint                                  | Limit per visitor |
+| ----------------------------------------- | ----------------- |
+| `POST /api/leads`, `POST /api/leads/demo` | 10 per minute     |
+| `GET /api/leads`                          | 100 per minute    |
+| `POST /api/unsubscribe`                   | 20 per 15 minutes |
+
+A visitor is the address Cloudflare reports in `cf-connecting-ip`; IPv6 is
+counted per /64 network (`apps/web/lib/visitor-key.ts`). Over the limit, the
+answer is `429` with a `Retry-After` header.
 
 ## Security
 
