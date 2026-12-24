@@ -1,10 +1,14 @@
+/** The part of a next-intl translator this list needs. */
+interface ListTranslator {
+  (key: string): string;
+  has: (key: string) => boolean;
+}
+
 interface TranslationListProps {
   /** Translation function (from getTranslations) */
-  t: (key: string) => string | Promise<string>;
+  t: ListTranslator;
   /** Translation key path to the array */
   translationKey: string;
-  /** Maximum number of items to attempt (default: 20) */
-  maxItems?: number;
   /** HTML element to render (default: 'ul') */
   as?: 'ul' | 'ol' | 'div';
   /** CSS classes for the container */
@@ -13,41 +17,18 @@ interface TranslationListProps {
   itemClassName?: string;
 }
 
-export async function TranslationList({
+export function TranslationList({
   t,
   translationKey,
-  maxItems = 20,
   as: Element = 'ul',
   className,
   itemClassName,
 }: TranslationListProps) {
-  // Dynamically build array items by trying each index
+  // Ask whether the next item exists. Translating a missing key instead returns
+  // the key itself and logs an error.
   const items: string[] = [];
-
-  for (let i = 0; i < maxItems; i++) {
-    const key = `${translationKey}.${i}`;
-
-    try {
-      const value = await t(key);
-
-      // Check if the translation resolved to something other than the key itself
-      // Next-intl returns the key path when translation is missing (e.g., "legal.terms.services.items.5")
-      if (
-        typeof value === 'string' &&
-        !value.startsWith('legal.') && // Check if it's a translation key path
-        !value.includes('.items.') && // Additional check for array item keys
-        !value.includes('Missing message') &&
-        value !== key
-      ) {
-        items.push(value);
-      } else {
-        // Stop when we reach a non-existent translation
-        break;
-      }
-    } catch {
-      // Stop on any translation error - most likely means we've reached the end of the array
-      break;
-    }
+  for (let i = 0; t.has(`${translationKey}.${i}`); i++) {
+    items.push(t(`${translationKey}.${i}`));
   }
 
   if (items.length === 0) {
