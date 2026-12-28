@@ -4,16 +4,16 @@
   "service": "madfam-site",
   "owner": "madfam-site",
   "coverage": "partial",
-  "source_revision": "58f165fd8d3b6f0a2b9f50272191389b68675f94",
-  "observed_at": "2026-12-09T13:18:21+00:00",
+  "source_revision": "1985eda29813b8c221f584d2507ec8a1a18a646c",
+  "observed_at": "2026-12-28T07:47:14+00:00",
   "capabilities": [
     {
       "id": "product-directory",
       "label": "Explorar los productos de MADFAM",
-      "job": "Localizar un producto en el directorio corporativo.",
-      "audience": "platform_users",
+      "job": "Localizar productos por área, revisar su descripción e identificar en qué etapa se encuentran.",
+      "audience": "public",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/58f165fd8d3b6f0a2b9f50272191389b68675f94/apps/web/app/[locale]/products/page.tsx",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/products/page.tsx#L66-L103",
       "surfaces": [
         {
           "kind": "browser",
@@ -21,7 +21,138 @@
           "action": "read",
           "access": "anonymous",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/58f165fd8d3b6f0a2b9f50272191389b68675f94/apps/web/app/[locale]/products/page.tsx"
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/products/page.tsx#L132-L155",
+          "first_action": "Buscar un producto entre los grupos del catálogo."
+        },
+        {
+          "kind": "browser",
+          "entry": "/es/platforms",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/platforms/page.tsx#L78-L118",
+          "first_action": "Revisar la etapa de una plataforma y seguir su enlace."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "platform-details",
+      "label": "Revisar las funciones de una plataforma",
+      "job": "Consultar el problema que resuelve una plataforma y las funciones descritas en su ficha.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/components/platforms/PlatformShowcase.tsx#L101-L142",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/es/platforms/{slug}",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/platforms/%5Bslug%5D/page.tsx#L63-L91",
+          "first_action": "Leer la descripción y revisar la lista de funciones.",
+          "setup": "Solo las plataformas con ficha propia tienen esta ruta. Las demás pueden enlazar a un sitio externo."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "program-comparison",
+      "label": "Comparar programas de trabajo",
+      "job": "Contrastar la duración y los principales entregables de los programas para elegir cuál investigar.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/components/corporate/ProgramCard.tsx#L39-L61",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/es/programs",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/programs/page.tsx#L136-L163",
+          "first_action": "Comparar las fichas de los programas."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "fabrication-guide",
+      "label": "Comparar procesos de fabricación",
+      "job": "Revisar los materiales descritos para impresión 3D, mecanizado CNC y corte láser, y conocer las etapas de un proyecto de fabricación.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/components/MakerNodePage.tsx#L76-L114",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/es/solutions/maker-node",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/solutions/maker-node/page.tsx#L49-L52",
+          "first_action": "Consultar los materiales indicados para cada proceso."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "ecosystem-questions",
+      "label": "Consultar preguntas sobre el ecosistema",
+      "job": "Aclarar cómo se conectan las plataformas y qué indica el sitio sobre la disponibilidad de la membresía.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/components/EcosystemPage.tsx#L143-L165",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/es/ecosystem",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/ecosystem/page.tsx#L34-L55",
+          "first_action": "Abrir una pregunta frecuente para leer su respuesta."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "impact-mapping",
+      "label": "Revisar los objetivos de desarrollo sostenible",
+      "job": "Identificar los objetivos que el sitio relaciona con cada producto reseñado y leer la explicación de esa relación.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/impact/page.tsx#L37-L76",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/es/impact",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/impact/page.tsx#L98-L137",
+          "first_action": "Buscar un producto en la lista de objetivos asociados."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "accessibility-guide",
+      "label": "Consultar las limitaciones de accesibilidad",
+      "job": "Revisar las pruebas descritas y los problemas conocidos del sitio para saber cómo comunicar una barrera de acceso.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/accessibility/page.tsx#L46-L69",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/es/accessibility",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/madfam-site/blob/1985eda29813b8c221f584d2507ec8a1a18a646c/apps/web/app/%5Blocale%5D/accessibility/page.tsx#L19-L39",
+          "first_action": "Leer la sección de problemas conocidos."
         }
       ],
       "offers": []
