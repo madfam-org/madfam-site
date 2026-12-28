@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -uo pipefail
+set -euo pipefail
 
 # Tests for scripts/public-hygiene-check.sh.
 #
@@ -16,25 +16,39 @@ SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/public-hygiene-check.sh
 passed=0
 failed=0
 
+# One private parent also covers a setup failure inside a command substitution.
+# Never let Git variables inherited from a caller point at its repository.
+unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_CONFIG
+base="$(CDPATH= cd -- "${TMPDIR:-/tmp}" && pwd -P)"
+suite="$(mktemp -d "${base%/}/site-hygiene.XXXXXXXXXX")"
+[[ "$suite" == "${base%/}"/site-hygiene.?????????? && -d "$suite" && ! -L "$suite" ]] || exit 1
+trap 'rm -rf -- "$suite"' EXIT
+
 make_repo() {
-  local dir
-  dir="$(mktemp -d)"
-  git -C "$dir" init -q
-  git -C "$dir" config user.email test@example.invalid
-  git -C "$dir" config user.name test
+  # Bash may clear errexit in $(...). Propagate each failure to the assignment.
+  local dir="$suite/case-$((passed + failed + 1))"
+  mkdir "$dir" || return 1
+  git -C "$dir" init -q --template= || return 1
+  [[ -d "$dir/.git" ]] || return 1
+  git -C "$dir" config --local user.email test@example.invalid || return 1
+  git -C "$dir" config --local user.name test || return 1
   printf '%s' "$dir"
 }
 
 track() {
-  git -C "$1" add -A >/dev/null 2>&1 || true
+  git -C "$1" add -A
 }
+
+check_fixture() (
+  cd "$1" || exit 3  # A setup error must not look like a finding (1) or an empty scan (2).
+  MADFAM_HYGIENE_PATTERNS="$2" bash "$SCRIPT" "$1" 2>&1
+)
 
 run_case() {
   local name="$1" dir="$2" expected="$3"
   shift 3
-  local output actual
-  output="$(cd "$dir" && MADFAM_HYGIENE_PATTERNS="${MADFAM_HYGIENE_PATTERNS:-/nonexistent/patterns.txt}" bash "$SCRIPT" "$dir" 2>&1)"
-  actual=$?
+  local output actual=0
+  output="$(check_fixture "$dir" "${MADFAM_HYGIENE_PATTERNS:-/nonexistent/patterns.txt}")" || actual=$?
   if [[ "$actual" == "$expected" ]]; then
     printf 'ok   %s (exit %s)\n' "$name" "$actual"
     passed=$((passed + 1))
@@ -42,7 +56,6 @@ run_case() {
     printf 'FAIL %s — expected exit %s, got %s\n%s\n' "$name" "$expected" "$actual" "$output"
     failed=$((failed + 1))
   fi
-  rm -rf "$dir"
 }
 
 # 1. A concrete npm registry auth value is the true-positive control.
@@ -53,12 +66,13 @@ run_case 'concrete _auth value is a finding' "$d" 1
 
 # 2. The four legitimate env-var forms must not fire.
 d="$(make_repo)"
-{
+write_placeholders() {
   printf '//npm.private.invalid/:_auth=${NPM_TOKEN}\n'
   printf '//npm.private.invalid/:_authToken=%%s\n'
   printf '//npm.private.invalid/:_auth=YOUR_TOKEN_GOES_HERE\n'
   printf '//npm.private.invalid/:_authToken=<REDACTED_TOKEN_VALUE>\n'
-} > "$d/.npmrc"
+}
+write_placeholders > "$d/.npmrc"
 track "$d"
 run_case 'placeholder _auth forms are not findings' "$d" 0
 
@@ -103,7 +117,7 @@ run_case 'untracked files are out of scope' "$d" 0
 d="$(make_repo)"
 printf 'clean\n' > "$d/tracked.md"
 track "$d"
-out="$(cd "$d" && MADFAM_HYGIENE_PATTERNS=/nonexistent/patterns.txt bash "$SCRIPT" "$d" 2>&1)"
+out="$(check_fixture "$d" /nonexistent/patterns.txt)"
 if [[ "$out" == *'classes_skipped=1'* && "$out" == *'node-identity class SKIPPED'* ]]; then
   printf 'ok   missing private pattern file reports classes_skipped=1\n'
   passed=$((passed + 1))
@@ -111,16 +125,15 @@ else
   printf 'FAIL missing private pattern file did not report classes_skipped=1\n%s\n' "$out"
   failed=$((failed + 1))
 fi
-rm -rf "$d"
 
 # 10. With a private pattern file, its patterns are enforced and nothing is skipped.
 d="$(make_repo)"
 printf 'host example-role-01 is up\n' > "$d/notes.md"
 track "$d"
-patterns="$(mktemp)"
+patterns="$suite/patterns.txt"
 printf '# one ERE per line\nexample-role-[0-9]{2}\n' > "$patterns"
-out="$(cd "$d" && MADFAM_HYGIENE_PATTERNS="$patterns" bash "$SCRIPT" "$d" 2>&1)"
-rc=$?
+rc=0
+out="$(check_fixture "$d" "$patterns")" || rc=$?
 if [[ "$rc" == 1 && "$out" == *'classes_skipped=0'* ]]; then
   printf 'ok   private pattern file is enforced (exit 1, classes_skipped=0)\n'
   passed=$((passed + 1))
@@ -128,7 +141,6 @@ else
   printf 'FAIL private pattern file was not enforced — exit %s\n%s\n' "$rc" "$out"
   failed=$((failed + 1))
 fi
-rm -rf "$d" "$patterns"
 
 printf '\npublic-hygiene tests: passed=%s failed=%s\n' "$passed" "$failed"
 [[ "$failed" -eq 0 ]]
