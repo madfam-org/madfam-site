@@ -38,6 +38,12 @@ export const CAMPAIGN_TAGS = [
 ] as const;
 
 /**
+ * A campaign tag names a campaign, never a person: what follows `__` is
+ * dropped, here and in the browser's hook below.
+ */
+export const campaignLabel = (value: string): string => value.split('__', 1)[0] ?? '';
+
+/**
  * The closed list of named steps a landing may send, the same on every MADFAM
  * landing, so one funnel is the same question on every host. A step carries a
  * product, a plan and a target, each a short slug, and never a personal datum.
@@ -63,7 +69,7 @@ export const SLUG = /^[a-z0-9][a-z0-9_-]{0,39}$/;
  * Runs in the browser before anything is sent (the script's `data-before-send`).
  * It sends nothing for a browser that states the global privacy signal, cuts a
  * referrer to its origin, and keeps only the campaign tags of the page's
- * address. The server applies the same rules again: this one keeps the data
+ * address, with the campaign cut at `__`. The server applies the same rules again: this one keeps the data
  * from leaving the browser at all.
  */
 export const VISITS_BEFORE_SEND = 'madfamVisitsBeforeSend';
@@ -74,6 +80,6 @@ export const VISITS_HOOK =
   `if(p.referrer){try{var r=new URL(p.referrer,location.href);` +
   `p.referrer=r.origin===location.origin?r.pathname:r.origin+'/'}catch(e){delete p.referrer}}` +
   `if(p.url){var u=new URL(p.url,location.href),k=new URLSearchParams();` +
-  `${JSON.stringify(CAMPAIGN_TAGS)}.forEach(function(n){var v=u.searchParams.get(n);if(v)k.set(n,v)});` +
+  `${JSON.stringify(CAMPAIGN_TAGS)}.forEach(function(n){var v=u.searchParams.get(n);if(v&&n==='utm_campaign')v=v.split('__')[0];if(v)k.set(n,v)});` +
   `var q=k.toString();p.url=u.pathname+(q?'?'+q:'')}` +
   `return p}catch(e){return null}};`;

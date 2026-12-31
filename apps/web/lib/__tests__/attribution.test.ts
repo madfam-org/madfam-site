@@ -37,6 +37,14 @@ describe('pickUtm', () => {
     });
   });
 
+  it('keeps the name of a campaign and never what follows «__»', () => {
+    expect(pickUtm('?utm_campaign=q4__0001&utm_content=a__b')).toEqual({
+      utm_campaign: 'q4',
+      utm_content: 'a__b',
+    });
+    expect(pickUtm('?utm_campaign=__0001')).toEqual({});
+  });
+
   it('drops empty values and caps long ones', () => {
     const utm = pickUtm(`?utm_source=%20%20&utm_campaign=${'x'.repeat(300)}`);
     expect(utm.utm_source).toBeUndefined();
