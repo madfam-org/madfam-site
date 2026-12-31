@@ -9,12 +9,15 @@
  * So the landing page's `utm_*` parameters are kept in sessionStorage for the
  * tab's session (first campaign touch wins, like Dhanam's set-once
  * attribution) and merged into the lead's metadata on submit. Only the five
- * standard campaign parameters are kept; nothing identifies the visitor.
+ * standard campaign parameters are kept; nothing identifies the visitor, so a
+ * campaign is cut at `__` (lib/visits.ts).
  *
  * The external page that sent the visitor (`document.referrer`) is kept the
  * same way, once per session: only when it is an http(s) URL on another origin,
  * reduced to origin + path (no query or fragment), and length-capped.
  */
+
+import { campaignLabel } from './visits';
 
 export const UTM_KEYS = [
   'utm_source',
@@ -37,7 +40,8 @@ export function pickUtm(search: string): Utm {
   const params = new URLSearchParams(search);
   const utm: Utm = {};
   for (const key of UTM_KEYS) {
-    const value = params.get(key)?.trim();
+    const sent = params.get(key)?.trim();
+    const value = sent && key === 'utm_campaign' ? campaignLabel(sent) : sent;
     if (value) utm[key] = value.slice(0, MAX_VALUE_LENGTH);
   }
   return utm;

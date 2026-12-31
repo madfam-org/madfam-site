@@ -6,7 +6,15 @@
  * Allow-list, never block-list: a payload is rebuilt from the keys named here,
  * so a key this file does not name never reaches the engine.
  */
-import { CAMPAIGN_TAGS, SLUG, STEPS, STEP_KEYS, VISITS_HOSTS, type Step } from './visits';
+import {
+  CAMPAIGN_TAGS,
+  SLUG,
+  STEPS,
+  STEP_KEYS,
+  VISITS_HOSTS,
+  campaignLabel,
+  type Step,
+} from './visits';
 
 /** A page view or a named step, and the page's loading times. Nothing else is passed on. */
 const TYPES = ['event', 'performance'] as const;
@@ -52,7 +60,8 @@ export function cleanUrl(value: unknown, hostname: string): string | undefined {
     const url = new URL(value, `https://${hostname}`);
     const kept = new URLSearchParams();
     for (const tag of CAMPAIGN_TAGS) {
-      const found = url.searchParams.get(tag);
+      const sent = url.searchParams.get(tag);
+      const found = sent && tag === 'utm_campaign' ? campaignLabel(sent) : sent;
       if (found) kept.set(tag, found.slice(0, 120));
     }
     const query = kept.toString();

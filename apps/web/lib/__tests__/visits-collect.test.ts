@@ -303,4 +303,13 @@ describe('the hook that runs in the browser before anything is sent', () => {
       })
     ).toEqual({ url: '/es/contacto?utm_campaign=q4', referrer: 'https://duckduckgo.com/' });
   });
+
+  it('keeps the name of a campaign and never what follows «__», here and on the server', () => {
+    const url = 'https://madfam.io/es?utm_source=selva&utm_campaign=q4__0001&utm_content=a__b';
+    const kept = '/es?utm_source=selva&utm_campaign=q4&utm_content=a__b';
+    expect(run({ url })).toEqual({ url: kept });
+    expect(cleanUrl(url, 'madfam.io')).toBe(kept);
+    expect(run({ url: '/es?utm_campaign=__0001' })).toEqual({ url: '/es' });
+    expect(cleanUrl('/es?utm_campaign=__0001', 'madfam.io')).toBe('/es');
+  });
 });
